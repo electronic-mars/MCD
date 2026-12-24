@@ -2159,4 +2159,94 @@
   <data name="UndoHideFromCapture" xml:space="preserve">
     <value>バーのキャプチャ表示の切り替え</value>
   </data>
+  <data name="WidgetClaudeName" xml:space="preserve">
+    <value>Claude 使用制限</value>
+  </data>
+  <data name="WidgetClaudeDescription" xml:space="preserve">
+    <value>Claude プランの使用制限（5 時間と 1 週間）の使用量を表示します。このコンピューターの Claude アプリのファイルを読み取ります。</value>
+  </data>
+  <data name="ClaudeSession" xml:space="preserve">
+    <value>5 時間</value>
+  </data>
+  <data name="ClaudeWeek" xml:space="preserve">
+    <value>1 週間</value>
+  </data>
+  <data name="ClaudeSessionShort" xml:space="preserve">
+    <value>5h</value>
+  </data>
+  <data name="ClaudeWeekShort" xml:space="preserve">
+    <value>7d</value>
+  </data>
+  <data name="ClaudeUsed" xml:space="preserve">
+    <value>{0} · 使用済み</value>
+  </data>
+  <data name="ClaudeLeft" xml:space="preserve">
+    <value>{0} · 残り</value>
+  </data>
+  <data name="ClaudeIdle" xml:space="preserve">
+    <value>次のメッセージから開始されます</value>
+  </data>
+  <data name="ClaudeRenewsUnknown" xml:space="preserve">
+    <value>リセット時間はまだ不明です</value>
+  </data>
+  <data name="ClaudeRenewed" xml:space="preserve">
+    <value>前回の確認以降にリセットされました</value>
+  </data>
+  <data name="ClaudeRenewsBy" xml:space="preserve">
+    <value>{0} までにリセットされます</value>
+  </data>
+  <data name="ClaudeRenewsAt" xml:space="preserve">
+    <value>リセット: {0}</value>
+  </data>
+  <data name="ClaudeWhich" xml:space="preserve">
+    <value>使用制限</value>
+  </data>
+  <data name="ClaudeBoth" xml:space="preserve">
+    <value>5 時間と 1 週間</value>
+  </data>
+  <data name="ClaudeShowLeft" xml:space="preserve">
+    <value>残りを表示</value>
+  </data>
+  <data name="ClaudeShowLeftHint" xml:space="preserve">
+    <value>使用量ではなく、残りを表示します。</value>
+  </data>
+  <data name="ClaudeWarnAt" xml:space="preserve">
+    <value>黄色にする使用率 (%)</value>
+  </data>
+  <data name="ClaudeCritAt" xml:space="preserve">
+    <value>赤にする使用率 (%)</value>
+  </data>
+  <data name="ClaudeNotify" xml:space="preserve">
+    <value>赤のときに通知します</value>
+  </data>
+  <data name="ClaudeNotifyHint" xml:space="preserve">
+    <value>リセットされるまで、制限ごとに Windows 通知を 1 回表示します。</value>
+  </data>
+  <data name="ClaudeNotice" xml:space="preserve">
+    <value>Claude · {0}: {1:0} % 使用済み</value>
+  </data>
+  <data name="ClaudeUnread" xml:space="preserve">
+    <value>データなし: Claude アプリのファイルが空か、このバージョンでは不明な形式です。</value>
+  </data>
+  <data name="ClaudeNothing" xml:space="preserve">
+    <value>まだデータがありません: このコンピューターで Claude アプリを開いてください。</value>
+  </data>
+  <data name="ClaudeChecked" xml:space="preserve">
+    <value>Claude アプリの最終確認: {0}</value>
+  </data>
+  <data name="ClaudeChecks" xml:space="preserve">
+    <value>開いている間、約 15 分ごとに確認します。</value>
+  </data>
+  <data name="ClaudeDayAgo" xml:space="preserve">
+    <value>24 時間前</value>
+  </data>
+  <data name="ClaudeWeekAgo" xml:space="preserve">
+    <value>7 日前</value>
+  </data>
+  <data name="ServiceRowOld" xml:space="preserve">
+    <value>プログラムに新しいバージョンのサービスが同梱されています。更新には管理者権限が必要です。</value>
+  </data>
+  <data name="ServiceUpdate" xml:space="preserve">
+    <value>サービスの更新…</value>
+  </data>
 </root>

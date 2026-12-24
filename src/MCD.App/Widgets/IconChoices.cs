@@ -21,6 +21,7 @@ public sealed class IconChoices(ImmutableDictionary<string, string> chosen)
         ("down", Loc.Tr("LabelReceive", "Receive"), "ArrowDown"),
         ("gpu", Loc.Tr("LabelGpu", "GPU"), "Gpu"),
         ("temp", Loc.Tr("LabelTemperature", "Temperature"), "Temperature"),
+        ("claude", Loc.Tr("WidgetClaudeName", "Claude limits"), "Hourglass"),
     ];
 
     /// <summary>The chosen icon, or the widget's own default when there is none.</summary>

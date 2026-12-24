@@ -6,15 +6,18 @@ using Windows.UI.Notifications;
 namespace Mcd.App;
 
 /// <summary>
-/// Windows notifications, for the two things worth interrupting somebody for:
-/// a part past its critical temperature, and an update that needs a yes.
+/// Windows notifications, for the things worth interrupting somebody for: a
+/// part past its critical temperature, an update that needs a yes, and a
+/// Claude limit about to run out.
 /// </summary>
 /// <remarks>
 /// <para>
-/// Both are off unless asked for. A button on a notification names an action
-/// registered here with <see cref="On"/>; the press arrives on a thread of
-/// Windows' own and is handed to the interface thread. It works while the
-/// program runs, which is the only time either notification is shown.
+/// The first two are off unless asked for; the third comes with a widget
+/// somebody put on a bar, and is switched off there. A button on a
+/// notification names an action registered here with <see cref="On"/>; the
+/// press arrives on a thread of Windows' own and is handed to the interface
+/// thread. It works while the program runs, which is the only time any of
+/// them is shown.
 /// </para>
 /// <para>
 /// Windows' own toast API rather than the App SDK's: the App SDK's needs its

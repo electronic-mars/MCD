@@ -190,6 +190,13 @@ public static class WidgetCatalog
             Loc.Tr("WidgetDeviceDescription", "Shows the battery charge of a wireless mouse, headset or keyboard."),
             "Bluetooth",
             (context, entry) => new DeviceWidget(context, entry)),
+
+        new(
+            ClaudeWidget.Type,
+            Loc.Tr("WidgetClaudeName", "Claude limits"),
+            Loc.Tr("WidgetClaudeDescription", "Shows how much of your Claude plan's limits is used: 5 hours and week. Reads the Claude app's own file on this computer."),
+            "Hourglass",
+            (context, entry) => new ClaudeWidget(context, entry)),
     ];
 
     /// <summary>
@@ -486,6 +493,19 @@ public static class WidgetCatalog
             () => WidgetConfig.New(MediaWidget.Type),
             entry => entry.TypeId == MediaWidget.Type,
             Sample: new WidgetSample(["Previous", "Play", "Next"]));
+
+        // Only where the Claude app has been: its file is all this reads.
+        if (ClaudeLimits.Here)
+        {
+            yield return new WidgetOffer(
+                Loc.Tr("WidgetClaudeName", "Claude limits"),
+                Loc.Tr("WidgetClaudeDescription", "Shows how much of your Claude plan's limits is used: 5 hours and week. Reads the Claude app's own file on this computer."),
+                "Hourglass",
+                () => WidgetConfig.New(ClaudeWidget.Type),
+                entry => entry.TypeId == ClaudeWidget.Type,
+                Chooses: "claude",
+                Sample: WidgetSample.Of("Hourglass", "34 %", Loc.Tr("ClaudeSession", "5 hours")));
+        }
     }
 
     /// <summary>What a reading typically says, for the gallery pictures.</summary>

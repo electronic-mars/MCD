@@ -302,6 +302,38 @@
             ContentTemplate="{StaticResource MetricTemplate}" />
     </DataTemplate>
 
+    <!-- The limits of a Claude plan, each named over its figure. Down the side
+         of a screen the names leave no room for an icon, and it goes on top. -->
+    <DataTemplate x:Key="mcd.claude" x:DataType="widgets:ClaudeWidget">
+        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+            <Viewbox
+                Width="{x:Bind HeadIconSize}"
+                Height="{x:Bind HeadIconSize}"
+                Visibility="{x:Bind HeadShown}">
+                <Canvas Width="24" Height="24">
+                    <Path
+                        Data="{x:Bind HeadIcon, Converter={StaticResource Icon}}"
+                        Stroke="{x:Bind Front.IconColour, Mode=OneWay}"
+                        StrokeEndLineCap="Round"
+                        StrokeLineJoin="Round"
+                        StrokeStartLineCap="Round"
+                        StrokeThickness="{x:Bind HeadStroke}" />
+                </Canvas>
+            </Viewbox>
+            <StackPanel HorizontalAlignment="Center" Orientation="{x:Bind Orientation}">
+                <ContentControl
+                    IsTabStop="False"
+                    Content="{x:Bind Front, Mode=OneWay}"
+                    ContentTemplate="{StaticResource MetricTemplate}" />
+                <ContentControl
+                    IsTabStop="False"
+                    Content="{x:Bind Second, Mode=OneWay}"
+                    ContentTemplate="{StaticResource MetricTemplate}"
+                    Visibility="{x:Bind SecondShown, Mode=OneWay}" />
+            </StackPanel>
+        </StackPanel>
+    </DataTemplate>
+
     <!-- Master Audio Switcher: the device the sound goes to, in its own outline. -->
     <DataTemplate x:Key="mcd.switcher" x:DataType="widgets:SwitcherWidget">
         <widgets:HoverChip

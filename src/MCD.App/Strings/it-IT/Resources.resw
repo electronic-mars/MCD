@@ -2159,4 +2159,94 @@
   <data name="UndoHideFromCapture" xml:space="preserve">
     <value>modifica della visibilità delle barre nell'acquisizione schermo</value>
   </data>
+  <data name="WidgetClaudeName" xml:space="preserve">
+    <value>Limiti Claude</value>
+  </data>
+  <data name="WidgetClaudeDescription" xml:space="preserve">
+    <value>Mostra quanto dei limiti del piano Claude è usato: 5 ore e settimana. Legge il file dell'app Claude in questo computer.</value>
+  </data>
+  <data name="ClaudeSession" xml:space="preserve">
+    <value>5 ore</value>
+  </data>
+  <data name="ClaudeWeek" xml:space="preserve">
+    <value>Settimana</value>
+  </data>
+  <data name="ClaudeSessionShort" xml:space="preserve">
+    <value>5h</value>
+  </data>
+  <data name="ClaudeWeekShort" xml:space="preserve">
+    <value>7d</value>
+  </data>
+  <data name="ClaudeUsed" xml:space="preserve">
+    <value>{0} · usato</value>
+  </data>
+  <data name="ClaudeLeft" xml:space="preserve">
+    <value>{0} · rimanente</value>
+  </data>
+  <data name="ClaudeIdle" xml:space="preserve">
+    <value>Inizia con il tuo prossimo messaggio</value>
+  </data>
+  <data name="ClaudeRenewsUnknown" xml:space="preserve">
+    <value>Orario di reimpostazione non ancora noto</value>
+  </data>
+  <data name="ClaudeRenewed" xml:space="preserve">
+    <value>Reimpostato dopo l'ultimo controllo</value>
+  </data>
+  <data name="ClaudeRenewsBy" xml:space="preserve">
+    <value>Si reimposta entro le {0}</value>
+  </data>
+  <data name="ClaudeRenewsAt" xml:space="preserve">
+    <value>Reimpostazione: {0}</value>
+  </data>
+  <data name="ClaudeWhich" xml:space="preserve">
+    <value>Limiti</value>
+  </data>
+  <data name="ClaudeBoth" xml:space="preserve">
+    <value>5 ore e settimana</value>
+  </data>
+  <data name="ClaudeShowLeft" xml:space="preserve">
+    <value>Mostra quanto rimane</value>
+  </data>
+  <data name="ClaudeShowLeftHint" xml:space="preserve">
+    <value>Invece di quanto usato.</value>
+  </data>
+  <data name="ClaudeWarnAt" xml:space="preserve">
+    <value>Giallo da (% usato)</value>
+  </data>
+  <data name="ClaudeCritAt" xml:space="preserve">
+    <value>Rosso da (% usato)</value>
+  </data>
+  <data name="ClaudeNotify" xml:space="preserve">
+    <value>Notifica al livello rosso</value>
+  </data>
+  <data name="ClaudeNotifyHint" xml:space="preserve">
+    <value>Una notifica di Windows per limite fino alla reimpostazione.</value>
+  </data>
+  <data name="ClaudeNotice" xml:space="preserve">
+    <value>Claude · {0}: {1:0} % usato</value>
+  </data>
+  <data name="ClaudeUnread" xml:space="preserve">
+    <value>Nessun dato: il file dell'app Claude è vuoto o in un formato che questa versione non conosce.</value>
+  </data>
+  <data name="ClaudeNothing" xml:space="preserve">
+    <value>Nessun dato ancora: apri l'app Claude in questo computer.</value>
+  </data>
+  <data name="ClaudeChecked" xml:space="preserve">
+    <value>Ultimo controllo dell'app Claude: {0}</value>
+  </data>
+  <data name="ClaudeChecks" xml:space="preserve">
+    <value>Controlla circa ogni 15 minuti mentre è aperta.</value>
+  </data>
+  <data name="ClaudeDayAgo" xml:space="preserve">
+    <value>24 ore fa</value>
+  </data>
+  <data name="ClaudeWeekAgo" xml:space="preserve">
+    <value>7 giorni fa</value>
+  </data>
+  <data name="ServiceRowOld" xml:space="preserve">
+    <value>Una versione più recente del servizio è arrivata con il programma. L'aggiornamento richiede i diritti di amministratore.</value>
+  </data>
+  <data name="ServiceUpdate" xml:space="preserve">
+    <value>Aggiorna servizio…</value>
+  </data>
 </root>

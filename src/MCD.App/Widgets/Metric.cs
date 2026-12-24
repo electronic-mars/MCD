@@ -88,6 +88,9 @@ public sealed partial class Metric : ObservableObject
     [ObservableProperty]
     public partial string Story { get; set; } = string.Empty;
 
+    /// <summary>The widget writes that line itself: a minute's range and a peak say nothing about its reading.</summary>
+    public bool OwnStory { get; init; }
+
     /// <summary>Whether the hover has a story line yet.</summary>
     [ObservableProperty]
     public partial Visibility StoryShown { get; set; } = Visibility.Collapsed;
@@ -688,7 +691,7 @@ public sealed partial class Metric : ObservableObject
         // The hover's second line: the minute's range and the session's
         // peak. Rebuilt every few seconds - it is read by a person hovering,
         // not by anyone at a glance.
-        if (++_storyBeat % 5 == 0 && _peak > double.MinValue)
+        if (!OwnStory && ++_storyBeat % 5 == 0 && _peak > double.MinValue)
         {
             ImmutableArray<double> minute = snapshot.Trend(Sensor.Key);
 

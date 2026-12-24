@@ -2159,4 +2159,94 @@
   <data name="UndoHideFromCapture" xml:space="preserve">
     <value>更改栏在屏幕捕获中的显示</value>
   </data>
+  <data name="WidgetClaudeName" xml:space="preserve">
+    <value>Claude 限额</value>
+  </data>
+  <data name="WidgetClaudeDescription" xml:space="preserve">
+    <value>显示 Claude 套餐限额已使用多少：5 小时和一周。读取此计算机上 Claude 应用的文件。</value>
+  </data>
+  <data name="ClaudeSession" xml:space="preserve">
+    <value>5 小时</value>
+  </data>
+  <data name="ClaudeWeek" xml:space="preserve">
+    <value>一周</value>
+  </data>
+  <data name="ClaudeSessionShort" xml:space="preserve">
+    <value>5h</value>
+  </data>
+  <data name="ClaudeWeekShort" xml:space="preserve">
+    <value>7d</value>
+  </data>
+  <data name="ClaudeUsed" xml:space="preserve">
+    <value>{0} · 已用</value>
+  </data>
+  <data name="ClaudeLeft" xml:space="preserve">
+    <value>{0} · 剩余</value>
+  </data>
+  <data name="ClaudeIdle" xml:space="preserve">
+    <value>从下一条消息开始</value>
+  </data>
+  <data name="ClaudeRenewsUnknown" xml:space="preserve">
+    <value>尚不知道重置时间</value>
+  </data>
+  <data name="ClaudeRenewed" xml:space="preserve">
+    <value>上次检查后已重置</value>
+  </data>
+  <data name="ClaudeRenewsBy" xml:space="preserve">
+    <value>最迟于 {0} 重置</value>
+  </data>
+  <data name="ClaudeRenewsAt" xml:space="preserve">
+    <value>重置：{0}</value>
+  </data>
+  <data name="ClaudeWhich" xml:space="preserve">
+    <value>限额</value>
+  </data>
+  <data name="ClaudeBoth" xml:space="preserve">
+    <value>5 小时和一周</value>
+  </data>
+  <data name="ClaudeShowLeft" xml:space="preserve">
+    <value>显示剩余</value>
+  </data>
+  <data name="ClaudeShowLeftHint" xml:space="preserve">
+    <value>代替已用量。</value>
+  </data>
+  <data name="ClaudeWarnAt" xml:space="preserve">
+    <value>黄色起始（已用 %）</value>
+  </data>
+  <data name="ClaudeCritAt" xml:space="preserve">
+    <value>红色起始（已用 %）</value>
+  </data>
+  <data name="ClaudeNotify" xml:space="preserve">
+    <value>红色级别时通知</value>
+  </data>
+  <data name="ClaudeNotifyHint" xml:space="preserve">
+    <value>每个限额重置前仅显示一条 Windows 通知。</value>
+  </data>
+  <data name="ClaudeNotice" xml:space="preserve">
+    <value>Claude · {0}: {1:0} % 已用</value>
+  </data>
+  <data name="ClaudeUnread" xml:space="preserve">
+    <value>无数据：Claude 应用文件为空，或采用此版本不认识的格式。</value>
+  </data>
+  <data name="ClaudeNothing" xml:space="preserve">
+    <value>暂无数据：在此计算机上打开 Claude 应用。</value>
+  </data>
+  <data name="ClaudeChecked" xml:space="preserve">
+    <value>Claude 应用上次检查时间：{0}</value>
+  </data>
+  <data name="ClaudeChecks" xml:space="preserve">
+    <value>打开时大约每 15 分钟检查一次。</value>
+  </data>
+  <data name="ClaudeDayAgo" xml:space="preserve">
+    <value>24 小时前</value>
+  </data>
+  <data name="ClaudeWeekAgo" xml:space="preserve">
+    <value>7 天前</value>
+  </data>
+  <data name="ServiceRowOld" xml:space="preserve">
+    <value>随程序提供了较新版本的服务。更新需要管理员权限。</value>
+  </data>
+  <data name="ServiceUpdate" xml:space="preserve">
+    <value>更新服务…</value>
+  </data>
 </root>

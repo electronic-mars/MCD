@@ -2159,4 +2159,94 @@
   <data name="UndoHideFromCapture" xml:space="preserve">
     <value>зміна видимості панелей при записі екрана</value>
   </data>
+  <data name="WidgetClaudeName" xml:space="preserve">
+    <value>Ліміти Claude</value>
+  </data>
+  <data name="WidgetClaudeDescription" xml:space="preserve">
+    <value>Показує, скільки використано лімітів підписки Claude: за 5 годин і за тиждень. Читає файл програми Claude на цьому комп'ютері.</value>
+  </data>
+  <data name="ClaudeSession" xml:space="preserve">
+    <value>5 годин</value>
+  </data>
+  <data name="ClaudeWeek" xml:space="preserve">
+    <value>Тиждень</value>
+  </data>
+  <data name="ClaudeSessionShort" xml:space="preserve">
+    <value>5г</value>
+  </data>
+  <data name="ClaudeWeekShort" xml:space="preserve">
+    <value>7д</value>
+  </data>
+  <data name="ClaudeUsed" xml:space="preserve">
+    <value>{0} · використано</value>
+  </data>
+  <data name="ClaudeLeft" xml:space="preserve">
+    <value>{0} · залишилось</value>
+  </data>
+  <data name="ClaudeIdle" xml:space="preserve">
+    <value>Почнеться з наступного повідомлення</value>
+  </data>
+  <data name="ClaudeRenewsUnknown" xml:space="preserve">
+    <value>Час оновлення поки невідомий</value>
+  </data>
+  <data name="ClaudeRenewed" xml:space="preserve">
+    <value>Після останньої перевірки вже оновився</value>
+  </data>
+  <data name="ClaudeRenewsBy" xml:space="preserve">
+    <value>Оновиться не пізніше {0}</value>
+  </data>
+  <data name="ClaudeRenewsAt" xml:space="preserve">
+    <value>Оновиться: {0}</value>
+  </data>
+  <data name="ClaudeWhich" xml:space="preserve">
+    <value>Ліміти</value>
+  </data>
+  <data name="ClaudeBoth" xml:space="preserve">
+    <value>5 годин і тиждень</value>
+  </data>
+  <data name="ClaudeShowLeft" xml:space="preserve">
+    <value>Показувати залишок</value>
+  </data>
+  <data name="ClaudeShowLeftHint" xml:space="preserve">
+    <value>Замість використаного.</value>
+  </data>
+  <data name="ClaudeWarnAt" xml:space="preserve">
+    <value>Жовтий від (% використання)</value>
+  </data>
+  <data name="ClaudeCritAt" xml:space="preserve">
+    <value>Червоний від (% використання)</value>
+  </data>
+  <data name="ClaudeNotify" xml:space="preserve">
+    <value>Сповіщати на червоному рівні</value>
+  </data>
+  <data name="ClaudeNotifyHint" xml:space="preserve">
+    <value>Одне сповіщення Windows на кожен ліміт до його оновлення.</value>
+  </data>
+  <data name="ClaudeNotice" xml:space="preserve">
+    <value>Claude · {0}: використано {1:0} %</value>
+  </data>
+  <data name="ClaudeUnread" xml:space="preserve">
+    <value>Немає даних: файл програми Claude порожній або у форматі, якого ця версія не знає.</value>
+  </data>
+  <data name="ClaudeNothing" xml:space="preserve">
+    <value>Даних ще немає: відкрийте програму Claude на цьому комп'ютері.</value>
+  </data>
+  <data name="ClaudeChecked" xml:space="preserve">
+    <value>Остання перевірка програмою Claude: {0}</value>
+  </data>
+  <data name="ClaudeChecks" xml:space="preserve">
+    <value>Перевіряє приблизно раз на 15 хвилин, поки програма відкрита.</value>
+  </data>
+  <data name="ClaudeDayAgo" xml:space="preserve">
+    <value>24 години тому</value>
+  </data>
+  <data name="ClaudeWeekAgo" xml:space="preserve">
+    <value>7 днів тому</value>
+  </data>
+  <data name="ServiceRowOld" xml:space="preserve">
+    <value>Разом із програмою прийшла новіша версія служби. Для оновлення потрібні права адміністратора.</value>
+  </data>
+  <data name="ServiceUpdate" xml:space="preserve">
+    <value>Оновити службу…</value>
+  </data>
 </root>

@@ -2159,4 +2159,94 @@
   <data name="UndoHideFromCapture" xml:space="preserve">
     <value>wijzigen of balken verschijnen bij schermopname</value>
   </data>
+  <data name="WidgetClaudeName" xml:space="preserve">
+    <value>Claude-limieten</value>
+  </data>
+  <data name="WidgetClaudeDescription" xml:space="preserve">
+    <value>Toont hoeveel van de limieten van je Claude-abonnement is gebruikt: 5 uur en week. Leest het eigen bestand van de Claude-app op deze computer.</value>
+  </data>
+  <data name="ClaudeSession" xml:space="preserve">
+    <value>5 uur</value>
+  </data>
+  <data name="ClaudeWeek" xml:space="preserve">
+    <value>Week</value>
+  </data>
+  <data name="ClaudeSessionShort" xml:space="preserve">
+    <value>5u</value>
+  </data>
+  <data name="ClaudeWeekShort" xml:space="preserve">
+    <value>7d</value>
+  </data>
+  <data name="ClaudeUsed" xml:space="preserve">
+    <value>{0} · gebruikt</value>
+  </data>
+  <data name="ClaudeLeft" xml:space="preserve">
+    <value>{0} · over</value>
+  </data>
+  <data name="ClaudeIdle" xml:space="preserve">
+    <value>Begint bij je volgende bericht</value>
+  </data>
+  <data name="ClaudeRenewsUnknown" xml:space="preserve">
+    <value>Resettijd nog onbekend</value>
+  </data>
+  <data name="ClaudeRenewed" xml:space="preserve">
+    <value>Is gereset sinds de laatste controle</value>
+  </data>
+  <data name="ClaudeRenewsBy" xml:space="preserve">
+    <value>Reset uiterlijk om {0}</value>
+  </data>
+  <data name="ClaudeRenewsAt" xml:space="preserve">
+    <value>Reset: {0}</value>
+  </data>
+  <data name="ClaudeWhich" xml:space="preserve">
+    <value>Limieten</value>
+  </data>
+  <data name="ClaudeBoth" xml:space="preserve">
+    <value>5 uur en week</value>
+  </data>
+  <data name="ClaudeShowLeft" xml:space="preserve">
+    <value>Toon wat er over is</value>
+  </data>
+  <data name="ClaudeShowLeftHint" xml:space="preserve">
+    <value>In plaats van wat is gebruikt.</value>
+  </data>
+  <data name="ClaudeWarnAt" xml:space="preserve">
+    <value>Oranje vanaf (% gebruikt)</value>
+  </data>
+  <data name="ClaudeCritAt" xml:space="preserve">
+    <value>Rood vanaf (% gebruikt)</value>
+  </data>
+  <data name="ClaudeNotify" xml:space="preserve">
+    <value>Melding bij rood</value>
+  </data>
+  <data name="ClaudeNotifyHint" xml:space="preserve">
+    <value>Eén Windows-melding per limiet tot deze wordt gereset.</value>
+  </data>
+  <data name="ClaudeNotice" xml:space="preserve">
+    <value>Claude · {0}: {1:0} % gebruikt</value>
+  </data>
+  <data name="ClaudeUnread" xml:space="preserve">
+    <value>Geen gegevens: het bestand van de Claude-app is leeg of in een indeling die deze versie niet kent.</value>
+  </data>
+  <data name="ClaudeNothing" xml:space="preserve">
+    <value>Nog geen gegevens: open de Claude-app op deze computer.</value>
+  </data>
+  <data name="ClaudeChecked" xml:space="preserve">
+    <value>Laatste controle van de Claude-app: {0}</value>
+  </data>
+  <data name="ClaudeChecks" xml:space="preserve">
+    <value>De app controleert ongeveer elke 15 minuten zolang deze open is.</value>
+  </data>
+  <data name="ClaudeDayAgo" xml:space="preserve">
+    <value>24 uur geleden</value>
+  </data>
+  <data name="ClaudeWeekAgo" xml:space="preserve">
+    <value>7 dagen geleden</value>
+  </data>
+  <data name="ServiceRowOld" xml:space="preserve">
+    <value>Een nieuwere versie van de service is meegeleverd met het programma. Het bijwerken ervan vereist beheerdersrechten.</value>
+  </data>
+  <data name="ServiceUpdate" xml:space="preserve">
+    <value>Service bijwerken…</value>
+  </data>
 </root>

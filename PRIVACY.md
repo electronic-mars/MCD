@@ -8,8 +8,8 @@ The details matter more than the promise, so here they are.
 
 - **Settings**: which screens have a bar, the widgets on each, pinned programs,
   folders and web addresses, saved layouts, theme, language and keys. In
-  `%LOCALAPPDATA%\MasterControlDock\config.json`, or, for the Microsoft Store
-  version, in the package's own folder under `%LOCALAPPDATA%\Packages`.
+  `%LOCALAPPDATA%\MCD\config.json`, or, for the Microsoft Store version, in the
+  package's own folder under `%LOCALAPPDATA%\Packages`.
 - **Icons** of pinned programs, cached beside the settings so the bar does not
   have to ask Windows for them at every start.
 - **A log**, kept so that a problem can be explained rather than guessed at. It
@@ -52,6 +52,11 @@ To draw the bar it asks Windows and the hardware for:
   headset this means sending its USB receiver the one request that asks for the
   charge, and nothing that changes any of its settings;
 - the screens connected, to put a bar on each.
+
+With the Claude limits widget on a bar, and only then, it also reads the file in
+which the Claude app keeps its own usage percentages,
+`%APPDATA%\Claude\plan-usage-history.json`. It does not touch your Claude
+sign-in and asks Claude's servers nothing.
 
 All of it is read to draw the bar and stored nowhere except as described above.
 

@@ -2159,4 +2159,94 @@
   <data name="UndoHideFromCapture" xml:space="preserve">
     <value>změna zobrazení lišt při snímání obrazovky</value>
   </data>
+  <data name="WidgetClaudeName" xml:space="preserve">
+    <value>Limity Claude</value>
+  </data>
+  <data name="WidgetClaudeDescription" xml:space="preserve">
+    <value>Zobrazuje, kolik z limitů vašeho tarifu Claude je použito: 5 hodin a týden. Čte vlastní soubor aplikace Claude v tomto počítači.</value>
+  </data>
+  <data name="ClaudeSession" xml:space="preserve">
+    <value>5 hodin</value>
+  </data>
+  <data name="ClaudeWeek" xml:space="preserve">
+    <value>Týden</value>
+  </data>
+  <data name="ClaudeSessionShort" xml:space="preserve">
+    <value>5 h</value>
+  </data>
+  <data name="ClaudeWeekShort" xml:space="preserve">
+    <value>7 d</value>
+  </data>
+  <data name="ClaudeUsed" xml:space="preserve">
+    <value>{0} · použito</value>
+  </data>
+  <data name="ClaudeLeft" xml:space="preserve">
+    <value>{0} · zbývá</value>
+  </data>
+  <data name="ClaudeIdle" xml:space="preserve">
+    <value>Začne s vaší další zprávou</value>
+  </data>
+  <data name="ClaudeRenewsUnknown" xml:space="preserve">
+    <value>Čas resetu zatím není znám</value>
+  </data>
+  <data name="ClaudeRenewed" xml:space="preserve">
+    <value>Resetováno od poslední kontroly</value>
+  </data>
+  <data name="ClaudeRenewsBy" xml:space="preserve">
+    <value>Resetuje se nejpozději v {0}</value>
+  </data>
+  <data name="ClaudeRenewsAt" xml:space="preserve">
+    <value>Resetuje se: {0}</value>
+  </data>
+  <data name="ClaudeWhich" xml:space="preserve">
+    <value>Limity</value>
+  </data>
+  <data name="ClaudeBoth" xml:space="preserve">
+    <value>5 hodin a týden</value>
+  </data>
+  <data name="ClaudeShowLeft" xml:space="preserve">
+    <value>Zobrazit zbývající</value>
+  </data>
+  <data name="ClaudeShowLeftHint" xml:space="preserve">
+    <value>Místo toho, co je použito.</value>
+  </data>
+  <data name="ClaudeWarnAt" xml:space="preserve">
+    <value>Žlutá od (% použito)</value>
+  </data>
+  <data name="ClaudeCritAt" xml:space="preserve">
+    <value>Červená od (% použito)</value>
+  </data>
+  <data name="ClaudeNotify" xml:space="preserve">
+    <value>Upozornit na červené úrovni</value>
+  </data>
+  <data name="ClaudeNotifyHint" xml:space="preserve">
+    <value>Jedno upozornění Windows na limit, dokud se neobnoví.</value>
+  </data>
+  <data name="ClaudeNotice" xml:space="preserve">
+    <value>Claude · {0}: {1:0} % použito</value>
+  </data>
+  <data name="ClaudeUnread" xml:space="preserve">
+    <value>Žádná data: soubor aplikace Claude je prázdný nebo je v podobě, kterou tato verze nezná.</value>
+  </data>
+  <data name="ClaudeNothing" xml:space="preserve">
+    <value>Zatím žádná data: otevřete aplikaci Claude v tomto počítači.</value>
+  </data>
+  <data name="ClaudeChecked" xml:space="preserve">
+    <value>Poslední kontrola aplikací Claude: {0}</value>
+  </data>
+  <data name="ClaudeChecks" xml:space="preserve">
+    <value>Kontroluje přibližně každých 15 minut, dokud je otevřená.</value>
+  </data>
+  <data name="ClaudeDayAgo" xml:space="preserve">
+    <value>Před 24 hodinami</value>
+  </data>
+  <data name="ClaudeWeekAgo" xml:space="preserve">
+    <value>Před 7 dny</value>
+  </data>
+  <data name="ServiceRowOld" xml:space="preserve">
+    <value>S programem přišla novější verze služby. Aktualizace vyžaduje práva správce.</value>
+  </data>
+  <data name="ServiceUpdate" xml:space="preserve">
+    <value>Aktualizovat službu…</value>
+  </data>
 </root>

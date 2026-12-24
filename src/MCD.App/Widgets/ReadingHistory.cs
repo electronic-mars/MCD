@@ -101,7 +101,7 @@ public static class ReadingHistory
     /// </summary>
     public static FrameworkElement Panel(IEnumerable<(string Name, SensorDescriptor Sensor)> readings)
     {
-        var stack = new StackPanel { Spacing = 14, Width = 280 };
+        var stack = new StackPanel { Spacing = 14, Width = Wide };
 
         foreach ((string name, SensorDescriptor sensor) in readings)
         {
@@ -109,6 +109,47 @@ public static class ReadingHistory
         }
 
         return stack;
+    }
+
+    /// <summary>How wide a panel of charts is.</summary>
+    internal const double Wide = 280;
+
+    /// <summary>What a chart is about, and the figure it stands at now.</summary>
+    internal static Grid Title(string name, string value) => Ends(
+        new TextBlock { Text = name, FontSize = 13, TextTrimming = TextTrimming.CharacterEllipsis },
+        new TextBlock { Text = value, FontSize = 13, FontWeight = Microsoft.UI.Text.FontWeights.SemiBold });
+
+    /// <summary>The ground a chart's line is drawn on.</summary>
+    internal static Canvas Field() => new()
+    {
+        Width = Wide,
+        Height = 64,
+        Background = Palette.Get("SubtleFillColorSecondaryBrush"),
+    };
+
+    internal static Microsoft.UI.Xaml.Shapes.Polyline Line() => new()
+    {
+        Stroke = Palette.Get("AccentFillColorDefaultBrush"),
+        StrokeThickness = 1.5,
+        StrokeLineJoin = PenLineJoin.Round,
+        StrokeStartLineCap = PenLineCap.Round,
+        StrokeEndLineCap = PenLineCap.Round,
+    };
+
+    /// <summary>Under a chart: how far back its left edge is, and "now" at the right one.</summary>
+    internal static Grid Axis(string start) => Ends(
+        new TextBlock { Text = start, FontSize = 11, Opacity = 0.6 },
+        new TextBlock { Text = Loc.Tr("HistoryNow", "now"), FontSize = 11, Opacity = 0.6 });
+
+    private static Grid Ends(TextBlock left, TextBlock right)
+    {
+        var line = new Grid();
+        line.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+        line.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+        Grid.SetColumn(right, 1);
+        line.Children.Add(left);
+        line.Children.Add(right);
+        return line;
     }
 
     private static FrameworkElement Chart(string name, SensorDescriptor sensor, float[] values)
@@ -120,31 +161,10 @@ public static class ReadingHistory
         // "69" ending one line and "°C" starting the next read as two things.
         string Say(double v) => Readable.Value(v, sensor.Unit).Replace(' ', ' ');
 
-        var title = new Grid();
-        title.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
-        title.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+        block.Children.Add(Title(name, known.Length > 0 ? Say(known[^1]) : "—"));
 
-        var label = new TextBlock { Text = name, FontSize = 13, TextTrimming = TextTrimming.CharacterEllipsis };
-        var now = new TextBlock
-        {
-            Text = known.Length > 0 ? Say(known[^1]) : "—",
-            FontSize = 13,
-            FontWeight = Microsoft.UI.Text.FontWeights.SemiBold,
-        };
-
-        Grid.SetColumn(now, 1);
-        title.Children.Add(label);
-        title.Children.Add(now);
-        block.Children.Add(title);
-
-        const double wide = 280, tall = 64;
-
-        var canvas = new Canvas
-        {
-            Width = wide,
-            Height = tall,
-            Background = Palette.Get("SubtleFillColorSecondaryBrush"),
-        };
+        Canvas canvas = Field();
+        double tall = canvas.Height;
 
         if (known.Length > 1)
         {
@@ -155,18 +175,13 @@ public static class ReadingHistory
             double floor = sensor.Kind == SensorKind.Load ? 0 : low - Math.Max(1, (high - low) * 0.15);
             double ceiling = sensor.Kind == SensorKind.Load ? Math.Max(100, high) : high + Math.Max(1, (high - low) * 0.15);
 
-            var line = new Microsoft.UI.Xaml.Shapes.Polyline
-            {
-                Stroke = Palette.Get("AccentFillColorDefaultBrush"),
-                StrokeThickness = 1.5,
-                StrokeLineJoin = PenLineJoin.Round,
-            };
+            Microsoft.UI.Xaml.Shapes.Polyline line = Line();
 
             // Over as much as there is: a program started ten minutes ago has
             // ten minutes to show, and squeezed into the last sixth of an
             // hour-wide box it looked like nothing at all. The right edge is
             // always "now"; the label on the left says how far back it goes.
-            double step = wide / (values.Length - 1);
+            double step = Wide / (values.Length - 1);
             double start = 0;
 
             for (int i = 0; i < values.Length; i++)
@@ -185,23 +200,8 @@ public static class ReadingHistory
 
         block.Children.Add(canvas);
 
-        var axis = new Grid();
-        axis.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
-        axis.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
-
         int minutes = Math.Max(1, (int)Math.Round(values.Length / 60.0));
-
-        var ago = new TextBlock
-        {
-            Text = string.Format(CultureInfo.CurrentCulture, Loc.Tr("HistoryAgo", "{0} min ago"), minutes),
-            FontSize = 11,
-            Opacity = 0.6,
-        };
-        var nowLabel = new TextBlock { Text = Loc.Tr("HistoryNow", "now"), FontSize = 11, Opacity = 0.6 };
-        Grid.SetColumn(nowLabel, 1);
-        axis.Children.Add(ago);
-        axis.Children.Add(nowLabel);
-        block.Children.Add(axis);
+        block.Children.Add(Axis(string.Format(CultureInfo.CurrentCulture, Loc.Tr("HistoryAgo", "{0} min ago"), minutes)));
 
         block.Children.Add(new TextBlock
         {

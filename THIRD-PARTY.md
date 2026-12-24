@@ -67,6 +67,13 @@ request's header, the command number and where the answer sits in the reply
 by Lennard Kittner, MIT licensed. No code is taken; the layout is
 re-implemented in `src/MCD.Interop/Machine/HyperXDongle.cs`.
 
+## Vorssaint
+
+The Claude app's file of usage percentages says nothing about when a limit
+resets. How that is worked out from the percentages alone follows
+[Vorssaint](https://github.com/vorssaint/vorssaint-utils), copyright 2026
+Vorssaint, GPL-3.0-or-later, rewritten in `src/MCD.Core/Usage/ClaudeUsage.cs`.
+
 ## Microsoft PowerToys
 
 Parts of the dock window, the AppBar protocol and the visual metrics are adapted

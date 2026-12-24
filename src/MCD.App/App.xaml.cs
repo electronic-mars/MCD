@@ -36,6 +36,7 @@ public partial class App : Application
     private HotKeys? _keys;
     private AutoUpdate? _autoUpdate;
     private HeatWatch? _heat;
+    private LimitWatch? _limits;
 
     /// <summary>The processor's profile and the programs kept to one kind of core.</summary>
     private Mcd.Core.Processor.CpuControl? _cpu;
@@ -215,6 +216,11 @@ public partial class App : Application
             () => { Shutdown(); Exit(); });
         Mcd.App.Widgets.ReadingHistory.Start(_services.GetRequiredService<SensorHub>());
         _heat = new HeatWatch(
+            start,
+            _services.GetRequiredService<SettingsService>(),
+            _services.GetRequiredService<SensorHub>(),
+            _uiQueue!);
+        _limits = new LimitWatch(
             start,
             _services.GetRequiredService<SettingsService>(),
             _services.GetRequiredService<SensorHub>(),
@@ -1131,6 +1137,16 @@ public partial class App : Application
             {
                 Later(100000, () => log.LogInformation(
                     "selftest.history pressed={Count}", _docks?.Press(Mcd.App.Widgets.GaugeWidget.Type)));
+
+                return;
+            }
+
+            // A press on the Claude limits, whatever they are read from: see
+            // MCD_CLAUDE_USAGE in ClaudeLimits.
+            if (Environment.GetEnvironmentVariable("MCD_SELFTEST_FLIP") == "claude")
+            {
+                Later(4000, () => log.LogInformation(
+                    "selftest.claude pressed={Count}", _docks?.Press(Mcd.App.Widgets.ClaudeWidget.Type)));
 
                 return;
             }

@@ -79,10 +79,10 @@ CJK = {"zh-Hans", "ja-JP", "ko-KR"}
 KEEP = ["Master Control Dock", "Master Audio Switcher", "Windows", "GitHub",
         "PawnIO", "PowerToys", "Microsoft", "GPL-3.0-or-later", "MIT", "ACPI",
         "Program Files", "Ctrl+Z", "Ctrl", "Alt", "Win", "Esc", "Enter",
-        "Caps Lock", "Wi-Fi", "CPU", "GPU", "RAM", "°C"]
+        "Caps Lock", "Wi-Fi", "CPU", "GPU", "RAM", "°C", "Claude"]
 
 # A caption under a figure on the bar: a few letters wide.
-BAR = re.compile(r"^(Label\w+|Group(Storage|Board))$")
+BAR = re.compile(r"^(Label\w+|Group(Storage|Board)|Claude(Session|Week)(Short)?)$")
 # Segments, tabs, navigation, buttons and the gallery's captions: little room.
 TIGHT = re.compile(r"^(Short\w+|Seg\w+|Nav\w+\.Text|Part\w+|Mode(Pinned|Hide|Desktop)|BarSize(Compact|Normal|Large)"
                    r"|Edge(Left|Top|Right|Bottom)|SensorKind\w+|\w+Button(One)?|\w+Button\.Content|Lamp\w+)$")
@@ -96,7 +96,9 @@ Bars, Widgets, Appearance, General, Sensors and About. The KEY of each entry hin
 appears: *Hint is a one-line explanation under a setting, *Tip is a tooltip on the bar, Undo* is the
 name of an action after "Undo -", Seg*/Mode*/Edge*/BarSize* are segments of a segmented control,
 Nav* are the page names in the side menu, Sense* describe a sensor reading, Label* is a tiny caption
-under a number on the bar.
+under a number on the bar. Claude* belong to a widget that shows how much of the usage limits of a
+Claude AI subscription is used - one for 5 hours, one for a week - and when they reset, so that the
+person can go on; ClaudeSessionShort and ClaudeWeekShort are "5 h" and "7 d" in three characters.
 
 Rules:
 - Return a JSON object with exactly the same keys. Translate every value.

@@ -2159,4 +2159,94 @@
   <data name="UndoHideFromCapture" xml:space="preserve">
     <value>Ekran yakalamasında çubukların görünürlüğünü değiştirme</value>
   </data>
+  <data name="WidgetClaudeName" xml:space="preserve">
+    <value>Claude sınırları</value>
+  </data>
+  <data name="WidgetClaudeDescription" xml:space="preserve">
+    <value>Claude planının sınırlarından ne kadarının kullanıldığını gösterir: 5 saat ve hafta. Bu bilgisayardaki Claude uygulamasının kendi dosyasını okur.</value>
+  </data>
+  <data name="ClaudeSession" xml:space="preserve">
+    <value>5 saat</value>
+  </data>
+  <data name="ClaudeWeek" xml:space="preserve">
+    <value>Hafta</value>
+  </data>
+  <data name="ClaudeSessionShort" xml:space="preserve">
+    <value>5 sa</value>
+  </data>
+  <data name="ClaudeWeekShort" xml:space="preserve">
+    <value>7 g</value>
+  </data>
+  <data name="ClaudeUsed" xml:space="preserve">
+    <value>{0} · kullanılan</value>
+  </data>
+  <data name="ClaudeLeft" xml:space="preserve">
+    <value>{0} · kalan</value>
+  </data>
+  <data name="ClaudeIdle" xml:space="preserve">
+    <value>Bir sonraki mesajınızla başlar</value>
+  </data>
+  <data name="ClaudeRenewsUnknown" xml:space="preserve">
+    <value>Sıfırlama zamanı henüz bilinmiyor</value>
+  </data>
+  <data name="ClaudeRenewed" xml:space="preserve">
+    <value>Son kontrolden sonra sıfırlandı</value>
+  </data>
+  <data name="ClaudeRenewsBy" xml:space="preserve">
+    <value>En geç {0} sıfırlanır</value>
+  </data>
+  <data name="ClaudeRenewsAt" xml:space="preserve">
+    <value>Sıfırlama: {0}</value>
+  </data>
+  <data name="ClaudeWhich" xml:space="preserve">
+    <value>Sınırlar</value>
+  </data>
+  <data name="ClaudeBoth" xml:space="preserve">
+    <value>5 saat ve hafta</value>
+  </data>
+  <data name="ClaudeShowLeft" xml:space="preserve">
+    <value>Kalanı göster</value>
+  </data>
+  <data name="ClaudeShowLeftHint" xml:space="preserve">
+    <value>Kullanılan yerine.</value>
+  </data>
+  <data name="ClaudeWarnAt" xml:space="preserve">
+    <value>Sarı eşiği (% kullanım)</value>
+  </data>
+  <data name="ClaudeCritAt" xml:space="preserve">
+    <value>Kırmızı eşiği (% kullanım)</value>
+  </data>
+  <data name="ClaudeNotify" xml:space="preserve">
+    <value>Kırmızı seviyede bildir</value>
+  </data>
+  <data name="ClaudeNotifyHint" xml:space="preserve">
+    <value>Her sınır için sıfırlanana kadar tek bir Windows bildirimi.</value>
+  </data>
+  <data name="ClaudeNotice" xml:space="preserve">
+    <value>Claude · {0}: %{1:0} kullanıldı</value>
+  </data>
+  <data name="ClaudeUnread" xml:space="preserve">
+    <value>Veri yok: Claude uygulamasının dosyası boş veya bu sürümün tanımadığı bir biçimde.</value>
+  </data>
+  <data name="ClaudeNothing" xml:space="preserve">
+    <value>Henüz veri yok: bu bilgisayarda Claude uygulamasını açın.</value>
+  </data>
+  <data name="ClaudeChecked" xml:space="preserve">
+    <value>Claude uygulamasının son kontrolü: {0}</value>
+  </data>
+  <data name="ClaudeChecks" xml:space="preserve">
+    <value>Açık olduğu sürece yaklaşık her 15 dakikada bir kontrol eder.</value>
+  </data>
+  <data name="ClaudeDayAgo" xml:space="preserve">
+    <value>24 saat önce</value>
+  </data>
+  <data name="ClaudeWeekAgo" xml:space="preserve">
+    <value>7 gün önce</value>
+  </data>
+  <data name="ServiceRowOld" xml:space="preserve">
+    <value>Programla birlikte hizmetin daha yeni bir sürümü geldi. Güncelleştirmek için yönetici hakları gerekiyor.</value>
+  </data>
+  <data name="ServiceUpdate" xml:space="preserve">
+    <value>Hizmeti güncelleştir…</value>
+  </data>
 </root>

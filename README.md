@@ -14,6 +14,8 @@ and live readings of how the machine is doing. What can go on it:
 - **Charge** of a wireless mouse and headset, and of the laptop's battery.
 - **Load and temperature** of the processor, graphics, memory and drives, and
   the network. Press any reading to see its last hour.
+- **Claude limits**: how much of a Claude plan's five hours and week is used,
+  with a notification before one runs out. For computers with the Claude app.
 - **The keyboard language and Caps Lock, Wi-Fi and the clock.**
 - **Pinned programs, folders and web addresses**, one click away.
 
