@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using Mcd.SensorHost;
+using Mcd.Sensors.Host;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
@@ -43,7 +44,7 @@ namespace Mcd.SensorHost
     /// </remarks>
     internal static class ServiceInstaller
     {
-        public const string ServiceName = "MasterControlDockSensors";
+        public const string ServiceName = HostService.Name;
 
         /// <summary>Where the service runs from: writable by administrators only, like everything under Program Files.</summary>
         private static string Home => Path.Combine(
@@ -52,15 +53,20 @@ namespace Mcd.SensorHost
         public static int Install()
         {
             string own = Environment.ProcessPath ?? throw new InvalidOperationException("no own path");
-            string from = Path.GetDirectoryName(own)!;
             string exe = Path.Combine(Home, Path.GetFileName(own));
 
-            // Stopped first, or its files are held open and cannot be replaced.
-            Sc($"stop {ServiceName}");
-
-            if (!string.Equals(Path.GetFullPath(from), Path.GetFullPath(Home), StringComparison.OrdinalIgnoreCase))
+            // Stopped first, or its file is held open and cannot be replaced,
+            // and the new one cannot be started.
+            if (!Stop())
             {
-                Copy(from, Home);
+                return ServiceDidNotStop;
+            }
+
+            if (!string.Equals(own, exe, StringComparison.OrdinalIgnoreCase))
+            {
+                Clear();
+                Directory.CreateDirectory(Home);
+                File.Copy(own, exe, overwrite: true);
             }
 
             // Quoted inside the argument: sc takes the outer quotes off, and a
@@ -86,45 +92,60 @@ namespace Mcd.SensorHost
 
         public static int Uninstall()
         {
-            Sc($"stop {ServiceName}");
+            Stop();
             int deleted = Sc($"delete {ServiceName}");
-
-            try
-            {
-                // Not the folder this is running from, when it is that one:
-                // Windows will not delete a running program.
-                if (Directory.Exists(Home)
-                    && !Path.GetFullPath(AppContext.BaseDirectory).StartsWith(Path.GetFullPath(Home), StringComparison.OrdinalIgnoreCase))
-                {
-                    Directory.Delete(Home, recursive: true);
-                }
-            }
-            catch (Exception e) when (e is IOException or UnauthorizedAccessException)
-            {
-                // Left behind is harmless: only administrators can change it.
-            }
-
+            Clear();
             return deleted;
         }
 
-        /// <summary>Everything in one folder into another, replacing what is there.</summary>
-        private static void Copy(string from, string to)
+        /// <summary>ERROR_SERVICE_REQUEST_TIMEOUT, for whoever reads the exit code.</summary>
+        private const int ServiceDidNotStop = 1053;
+
+        /// <summary>Stops the service and waits for its process to end: sc answers as soon as the stop has been asked for.</summary>
+        /// <remarks>
+        /// Watched by the file the service is registered with, wherever that
+        /// is: versions before 0.1.19 ran it from the program's own folder.
+        /// Windows lets nobody write to a program that is running.
+        /// </remarks>
+        /// <returns>False when it is still running half a minute later.</returns>
+        private static bool Stop()
         {
-            if (Directory.Exists(to))
+            Sc($"stop {ServiceName}");
+
+            string? file = HostService.RunsFrom;
+
+            for (int tries = 0; File.Exists(file); tries++)
             {
-                Directory.Delete(to, recursive: true);
+                try
+                {
+                    using var held = new FileStream(file, FileMode.Open, FileAccess.Write, FileShare.None);
+                    return true;
+                }
+                catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+                {
+                    if (tries == 120)
+                    {
+                        return false;
+                    }
+
+                    Thread.Sleep(250);
+                }
             }
 
-            foreach (string dir in Directory.GetDirectories(from, "*", SearchOption.AllDirectories))
+            return true;
+        }
+
+        /// <summary>Removes the service's folder, whatever version filled it.</summary>
+        private static void Clear()
+        {
+            try
             {
-                Directory.CreateDirectory(Path.Combine(to, Path.GetRelativePath(from, dir)));
+                Directory.Delete(Home, recursive: true);
             }
-
-            Directory.CreateDirectory(to);
-
-            foreach (string file in Directory.GetFiles(from, "*", SearchOption.AllDirectories))
+            catch (Exception e) when (e is IOException or UnauthorizedAccessException)
             {
-                File.Copy(file, Path.Combine(to, Path.GetRelativePath(from, file)), overwrite: true);
+                // Not there, or something in it is held. Left behind it is
+                // harmless: only administrators can change it.
             }
         }
 

@@ -191,7 +191,9 @@ and a panel behind it showing every sensor with a minute of history.
 ## Building
 
 Needs the .NET 10 SDK and the Windows 11 SDK (10.0.26100). No Visual Studio
-workload is required.
+workload is required to build and run the program. Publishing the optional
+sensor service (`src/MCD.SensorHost`) compiles it to native code, which also
+takes the Visual C++ build tools ("Desktop development with C++").
 
 ```
 dotnet build

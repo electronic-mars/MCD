@@ -11,7 +11,31 @@
     <SelfContained>true</SelfContained>
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
     <ApplicationIcon>..\MCD.App\Assets\icon.ico</ApplicationIcon>
+
+    <!-- Published as one native file of 7 MB: with a .NET of its own beside
+         it the service was 230 files and 106 MB. -->
+    <PublishAot>true</PublishAot>
+
+    <!-- Said, but not a reason to stop. IL2104 and IL3053 are the native
+         compiler on two libraries: BlackSharp.Core, whose delegates rd.xml
+         names, and System.Management, which is asked only for drivers this
+         service does not load. NU190x is a security notice about the native
+         compiler itself, which comes with the .NET SDK on the computer;
+         releases are built on the server with the newest. -->
+    <WarningsNotAsErrors>$(WarningsNotAsErrors);IL2104;IL3053;NU1901;NU1902;NU1903;NU1904</WarningsNotAsErrors>
+
+    <!-- Its own version, not the program's: see Directory.Version.props. -->
+    <Version>$(McdServiceVersion)</Version>
+    <AssemblyVersion>$(McdServiceVersion).0</AssemblyVersion>
+    <FileVersion>$(McdServiceVersion).0</FileVersion>
   </PropertyGroup>
+
+  <!-- What the native compiler cannot see for itself. Without it the build
+       passes and the memory modules' temperatures are gone. -->
+  <ItemGroup>
+    <RdXmlFile Include="rd.xml" />
+    <IlcArg Include="--substitution:$(MSBuildProjectDirectory)\leftout.xml" />
+  </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\MCD.Interop\MCD.Interop.csproj" />

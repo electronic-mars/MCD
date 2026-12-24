@@ -12,10 +12,36 @@ following components; every version is pinned exactly in
 | CommunityToolkit.Mvvm | 8.4.2 | MIT |
 | Microsoft.Extensions.DependencyInjection | 10.0.0 | MIT |
 | Microsoft.Extensions.Logging | 10.0.0 | MIT |
+| Microsoft.Extensions.Hosting | 10.0.0 | MIT |
+| Microsoft.Extensions.Hosting.WindowsServices | 10.0.0 | MIT |
+| System.Management | 10.0.11 | MIT |
+| RAMSPDToolkit | 1.6.1 | MPL-2.0 |
+| BlackSharp.Core (brought by RAMSPDToolkit) | 1.2.0 | MPL-2.0 |
 | Microsoft.CodeAnalysis.BannedApiAnalyzers | 4.14.0 | MIT |
 | xunit | 2.9.3 | Apache-2.0 |
 | Shouldly | 4.3.0 | BSD-3-Clause |
 | Microsoft.Extensions.TimeProvider.Testing | 9.10.0 | MIT |
+
+## The sensor service
+
+`MasterControlDock.Sensors.exe` is a single file with everything it uses
+compiled into it:
+
+- [RAMSPDToolkit](https://github.com/Blacktempel/RAMSPDToolkit) and
+  [BlackSharp.Core](https://github.com/Blacktempel/BlackSharp), copyright
+  Florian K., which read the memory modules. Their code is used unchanged and
+  is available at those addresses under the
+  [Mozilla Public License 2.0](https://www.mozilla.org/MPL/2.0/). The WinRing0
+  driver that RAMSPDToolkit carries is left out.
+- `IntelMSR`, a module of
+  [PawnIO.Modules](https://github.com/namazso/PawnIO.Modules) by namazso, which
+  reads the processor's temperature and power. Unchanged and signed by its
+  author, LGPL-2.1; it is kept with its licence in
+  `src/MCD.SensorHost/Resources/PawnIO`. The modules for the memory bus come
+  inside RAMSPDToolkit.
+
+The PawnIO driver itself is not included. Whoever wants these readings installs
+it from [its author's page](https://pawnio.eu/).
 
 ## Hugeicons
 

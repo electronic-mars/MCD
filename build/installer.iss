@@ -8,6 +8,7 @@
 
 #define AppName "Master Control Dock"
 #define AppExe "MasterControlDock.exe"
+#define ServiceExe "MasterControlDock.Sensors.exe"
 #define AppPublisher "electronic-mars"
 #define AppUrl "https://github.com/electronic-mars/MCD"
 #ifndef AppVersion
@@ -15,6 +16,9 @@
 #endif
 #ifndef SourceDir
   #define SourceDir "..\build\app"
+#endif
+#ifndef ServiceDir
+  #define ServiceDir "..\build\service"
 #endif
 
 [Setup]
@@ -108,14 +112,42 @@ zh.KeepSettings=保留我的设置
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; Flags: unchecked
 Name: "autostart"; Description: "{cm:Autostart}"
 
+; What earlier versions installed and this one does not. Setup only ever adds
+; and replaces, so a file that a version stops bringing stays for good. This
+; runs before anything is copied: a name here that is still needed comes back.
+; When a package is dropped or a file renamed, its name goes here.
+[InstallDelete]
+; .NET's debugging library, named after its exact build: one more is left
+; behind by every update of .NET.
+Type: files; Name: "{app}\mscordaccore_amd64_amd64_*.dll"
+; The parts of the Windows App SDK nobody calls, dropped in 0.1.14.
+Type: files; Name: "{app}\DirectML.dll"
+Type: files; Name: "{app}\onnxruntime.dll"
+Type: files; Name: "{app}\Microsoft.ML.OnnxRuntime.dll"
+Type: files; Name: "{app}\Microsoft.Graphics.Imaging*"
+Type: files; Name: "{app}\Microsoft.Graphics.Internal.Imaging.winmd"
+Type: files; Name: "{app}\Microsoft.Windows.AI.*"
+Type: files; Name: "{app}\Microsoft.Windows.ImageCreationInternal.winmd"
+Type: files; Name: "{app}\Microsoft.Windows.Internal.*.winmd"
+Type: files; Name: "{app}\Microsoft.Windows.Private*.winmd"
+Type: files; Name: "{app}\Microsoft.Windows.Search.*"
+Type: files; Name: "{app}\Microsoft.Windows.SemanticSearch*.winmd"
+Type: files; Name: "{app}\Microsoft.Windows.Vision*.winmd"
+Type: files; Name: "{app}\Microsoft.Windows.Widgets.*"
+Type: files; Name: "{app}\Microsoft.Windows.Workloads.*"
+Type: files; Name: "{app}\NPUDetect.dll"
+Type: files; Name: "{app}\PerceptiveStreaming.dll"
+Type: files; Name: "{app}\SessionHandleIPCProxyStub.dll"
+Type: files; Name: "{app}\System.Numerics.Tensors.dll"
+Type: files; Name: "{app}\workloads*.json"
+
 [Files]
-; The sensor service ships here only to be installed from: its own button,
-; with its own prompt, copies it into a folder under Program Files that only
-; administrators can change, and runs it from there as the system. Its files
-; are left alone while a service registered by an older version still runs
-; from this folder.
-Source: "{#SourceDir}\*"; Excludes: "SensorHost\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
-Source: "{#SourceDir}\SensorHost\*"; DestDir: "{app}\SensorHost"; Flags: ignoreversion recursesubdirs createallsubdirs skipifsourcedoesntexist; Check: not ServiceRunning
+Source: "{#SourceDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
+; The sensor service ships here only to be installed from: run with --install,
+; which takes rights, it copies itself into a folder under Program Files that
+; only administrators can change, and Windows runs it from there as the
+; system. So this file is never the one in use.
+Source: "{#ServiceDir}\{#ServiceExe}"; DestDir: "{app}"; Flags: ignoreversion
 
 [Icons]
 Name: "{group}\{#AppName}"; Filename: "{app}\{#AppExe}"
@@ -136,6 +168,11 @@ Root: HKCU; Subkey: "Software\Classes\AppUserModelId\ElectronicMars.MasterContro
     Flags: uninsdeletekey dontcreatekey
 
 [Run]
+; A sensor service that is already on the machine is brought up to date with
+; the program. Before, it stayed the version it was first installed as: its
+; files are in use for as long as Windows runs. An install for one person has
+; no rights to do this; there the program offers it, on its Sensors page.
+Filename: "{app}\{#ServiceExe}"; Parameters: "--install"; Flags: runhidden; Check: ServiceToUpdate
 ; runasoriginaluser: an install "for all users" runs Setup elevated, and a program
 ; started from it would inherit that. An elevated WinUI program cannot take part in
 ; drag and drop, so nothing could be dragged onto the bar.
@@ -151,16 +188,21 @@ Filename: "{app}\{#AppExe}"; Flags: nowait runasoriginaluser; Check: WasStartedB
 ; Only an uninstall for all users has the rights to take the service out; one
 ; for a single person cannot, and leaves it where it is harmless - under
 ; Program Files, where only administrators can change it.
-Filename: "{app}\SensorHost\MasterControlDock.Sensors.exe"; Parameters: "--uninstall";     Flags: runhidden skipifdoesntexist; RunOnceId: "RemoveSensorService"; Check: IsAdminInstallMode
+Filename: "{app}\{#ServiceExe}"; Parameters: "--uninstall"; Flags: runhidden skipifdoesntexist; RunOnceId: "RemoveSensorService"; Check: IsAdminInstallMode
 
 [Code]
-function ServiceRunning: Boolean;
-var
-  Code: Integer;
+{ The file the sensor service is registered to run from; empty when there is
+  no such service. }
+function ServiceFile: String;
 begin
-  Result := Exec(ExpandConstant('{cmd}'),
-    '/c sc query MasterControlDockSensors | find "RUNNING"',
-    '', SW_HIDE, ewWaitUntilTerminated, Code) and (Code = 0);
+  Result := '';
+  RegQueryStringValue(HKLM, 'SYSTEM\CurrentControlSet\Services\MasterControlDockSensors', 'ImagePath', Result);
+  Result := RemoveQuotes(Result);
+end;
+
+function ServiceToUpdate: Boolean;
+begin
+  Result := IsAdminInstallMode and (ServiceFile <> '');
 end;
 
 function WasStartedByTheProgram: Boolean;
@@ -198,6 +240,17 @@ function PrepareToInstall(var NeedsRestart: Boolean): String;
 begin
   StopRunningCopy;
   Result := '';
+end;
+
+{ Up to 0.1.25 the service came as a folder of 230 files, and the oldest
+  versions ran it from there. The folder goes unless one still does. }
+procedure CurStepChanged(CurStep: TSetupStep);
+var
+  Old: String;
+begin
+  Old := ExpandConstant('{app}\SensorHost');
+  if (CurStep = ssPostInstall) and (Pos(Lowercase(Old) + '\', Lowercase(ServiceFile)) = 0) then
+    DelTree(Old, True, True, True);
 end;
 
 procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);

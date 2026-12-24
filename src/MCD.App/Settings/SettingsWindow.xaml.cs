@@ -9,6 +9,7 @@ using Mcd.Core.Monitors;
 using Mcd.Core.Settings;
 using Mcd.Sensors;
 using Mcd.Sensors.Contracts;
+using Mcd.Sensors.Host;
 using Mcd.Sensors.Providers;
 using Microsoft.Extensions.Logging;
 using Mcd.Interop.AppBar;
@@ -4197,7 +4198,7 @@ public sealed partial class SettingsWindow : Window
         // without the program being closed and opened.
         string signature = string.Join(
             ";", roll.Select(s => $"{s.Id}:{s.Answering}:{s.Readings}"))
-            + $"|{Mcd.Interop.PawnIo.PawnIo.InstalledVersion()}|{_host.Connected}";
+            + $"|{Mcd.Interop.PawnIo.PawnIo.InstalledVersion()}|{_host.Connected}|{HostService.OlderThan(ServiceFile)}";
 
         if (signature == _sourcesShown)
         {
@@ -4283,7 +4284,7 @@ public sealed partial class SettingsWindow : Window
         // kernel driver this program does not carry; PawnIO is signed, open,
         // installed once, and the button goes to its author's page - the
         // program neither downloads nor runs anything itself.
-        if (roll.Any(s => s.Tier == Tier.Driver && !s.Answering))
+        if (roll.Any(s => s.Tier == Tier.Driver && !s.Answering) || HostService.OlderThan(ServiceFile))
         {
             SourcesList.Children.Add(DriverRow());
         }
@@ -4371,6 +4372,9 @@ public sealed partial class SettingsWindow : Window
     /// <summary>Whether the roll call of sources at the foot of the sensors page is open.</summary>
     private bool _sourcesOpen;
 
+    /// <summary>The sensor service as it comes with the program: installed from, never run from.</summary>
+    private static string ServiceFile => Path.Combine(AppContext.BaseDirectory, "MasterControlDock.Sensors.exe");
+
     /// <summary>
     /// The two steps between a bare machine and the processor's temperature,
     /// whichever is next: the driver, then the service that reads through it.
@@ -4409,11 +4413,9 @@ public sealed partial class SettingsWindow : Window
         }
         else if (!_host.Connected)
         {
-            string service = Path.Combine(AppContext.BaseDirectory, "SensorHost", "MasterControlDock.Sensors.exe");
-
             row = Braun.Row(
                 Loc.Tr("ServiceRow", "Sensor service"),
-                File.Exists(service)
+                File.Exists(ServiceFile)
                     ? string.Format(
                         CultureInfo.CurrentCulture,
                         Loc.Tr("ServiceRowHint", "PawnIO {0} is installed. The sensor service reads data through it and needs administrator rights to install."),
@@ -4421,7 +4423,17 @@ public sealed partial class SettingsWindow : Window
                     : Loc.Tr("ServiceRowMissing", "The sensor service is not included in this build."),
                 Braun.Action(
                     Loc.Tr("ServiceInstall", "Install service…"),
-                    () => InstallService(service),
+                    InstallService,
+                    "Gear"));
+        }
+        else if (HostService.OlderThan(ServiceFile))
+        {
+            row = Braun.Row(
+                Loc.Tr("ServiceRow", "Sensor service"),
+                Loc.Tr("ServiceRowOld", "A newer version of the service came with the program. Updating it needs administrator rights."),
+                Braun.Action(
+                    Loc.Tr("ServiceUpdate", "Update service…"),
+                    InstallService,
                     "Gear"));
         }
         else
@@ -4437,11 +4449,11 @@ public sealed partial class SettingsWindow : Window
     }
 
     /// <summary>Runs the service's own installer, elevated. The UAC prompt is the person's to answer.</summary>
-    private void InstallService(string service)
+    private void InstallService()
     {
         try
         {
-            Process.Start(new ProcessStartInfo(service, "--install")
+            Process.Start(new ProcessStartInfo(ServiceFile, "--install")
             {
                 UseShellExecute = true,
                 Verb = "runas",

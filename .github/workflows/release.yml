@@ -88,7 +88,11 @@ jobs:
         run: |
           dotnet publish src/MCD.App/MCD.App.csproj -c Release -r win-x64 --self-contained true -o build/app
           if ($LASTEXITCODE -ne 0) { throw "publish failed" }
-          dotnet publish src/MCD.SensorHost/MCD.SensorHost.csproj -c Release -r win-x64 --self-contained true -o build/app/SensorHost
+          # The service is compiled to native code, which takes the Visual C++
+          # linker. Some editions of the build tools cannot find it unless
+          # vswhere is on the path.
+          $env:PATH += ";${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer"
+          dotnet publish src/MCD.SensorHost/MCD.SensorHost.csproj -c Release -r win-x64 -o build/service
           if ($LASTEXITCODE -ne 0) { throw "publish of the service failed" }
 
       - name: Build the installer
@@ -96,7 +100,7 @@ jobs:
         run: |
           $iscc = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
           if (-not (Test-Path $iscc)) { choco install innosetup --no-progress -y }
-          & $iscc "/DAppVersion=$env:VERSION" "/DSourceDir=$PWD\build\app" "/O$PWD" build\installer.iss
+          & $iscc "/DAppVersion=$env:VERSION" "/DSourceDir=$PWD\build\app" "/DServiceDir=$PWD\build\service" "/O$PWD" build\installer.iss
           if ($LASTEXITCODE -ne 0) { throw "the installer did not build" }
 
       - name: Checksums

@@ -34,6 +34,7 @@ assets/icons-selected.json
 
 /.update-signing-key.pem
 /build/app/
+/build/service/
 /build/out/
 tools/untranslated/
 review.log

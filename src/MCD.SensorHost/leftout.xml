@@ -1,0 +1,12 @@
+<!-- Parts of others that stay out of the service. RAMSPDToolkit carries the
+     WinRing0 driver for programs that use it. This service reads through
+     PawnIO only, and WinRing0 has a known hole (CVE-2020-14979) that
+     antivirus programs look for. -->
+<linker>
+  <assembly fullname="RAMSPDToolkit">
+    <resource name="RAMSPDToolkit.Resources.WinRing0.dll.gz" action="remove" />
+    <resource name="RAMSPDToolkit.Resources.WinRing0.sys.gz" action="remove" />
+    <resource name="RAMSPDToolkit.Resources.WinRing0x64.dll.gz" action="remove" />
+    <resource name="RAMSPDToolkit.Resources.WinRing0x64.sys.gz" action="remove" />
+  </assembly>
+</linker>

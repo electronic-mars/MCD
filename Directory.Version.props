@@ -4,5 +4,11 @@
        which refuses a release whose git tag disagrees with this number. -->
   <PropertyGroup>
     <McdVersion>0.1.25</McdVersion>
+
+    <!-- The sensor service's own version: the program's version when the
+         service last changed. Updating the service takes an administrator's
+         yes where the program was installed for one person, so it is asked
+         for only when there is something new in it. -->
+    <McdServiceVersion>0.1.26</McdServiceVersion>
   </PropertyGroup>
 </Project>

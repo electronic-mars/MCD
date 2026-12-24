@@ -1,0 +1,14 @@
+<!-- RAMSPDToolkit calls PawnIO's library through delegates it asks for by type,
+     and the native compiler cannot tell which. Each one is named here; one that
+     is missing fails when the service calls it, not when it is built. -->
+<Directives>
+  <Application>
+    <Assembly Name="RAMSPDToolkit">
+      <Type Name="RAMSPDToolkit.Windows.Driver.Implementations.PawnIO.Interop.PawnIOLib+_PawnIOVersion" MarshalDelegate="Required All" />
+      <Type Name="RAMSPDToolkit.Windows.Driver.Implementations.PawnIO.Interop.PawnIOLib+_PawnIOOpen" MarshalDelegate="Required All" />
+      <Type Name="RAMSPDToolkit.Windows.Driver.Implementations.PawnIO.Interop.PawnIOLib+_PawnIOLoad" MarshalDelegate="Required All" />
+      <Type Name="RAMSPDToolkit.Windows.Driver.Implementations.PawnIO.Interop.PawnIOLib+_PawnIOExecute" MarshalDelegate="Required All" />
+      <Type Name="RAMSPDToolkit.Windows.Driver.Implementations.PawnIO.Interop.PawnIOLib+_PawnIOClose" MarshalDelegate="Required All" />
+    </Assembly>
+  </Application>
+</Directives>
