@@ -320,6 +320,15 @@
   <data name="UndoOptions" xml:space="preserve">
     <value>modification des options du widget</value>
   </data>
+  <data name="UndoWidgetShown" xml:space="preserve">
+    <value>affichage de {0}</value>
+  </data>
+  <data name="UndoWidgetHidden" xml:space="preserve">
+    <value>masquage de {0}</value>
+  </data>
+  <data name="UndoWidgetReset" xml:space="preserve">
+    <value>réinitialisation d'un widget</value>
+  </data>
   <data name="UndoRemovedOne" xml:space="preserve">
     <value>suppression d'un widget</value>
   </data>
@@ -562,6 +571,9 @@
   </data>
   <data name="WidgetOptions" xml:space="preserve">
     <value>Paramètres du widget</value>
+  </data>
+  <data name="WidgetReset" xml:space="preserve">
+    <value>Rétablir</value>
   </data>
   <data name="RemoveRow" xml:space="preserve">
     <value>Retirer de la barre</value>
@@ -872,6 +884,24 @@
   <data name="ListRemove" xml:space="preserve">
     <value>Retirer de la barre</value>
   </data>
+  <data name="ListHide" xml:space="preserve">
+    <value>Masquer en gardant sa place et ses réglages</value>
+  </data>
+  <data name="ListShow" xml:space="preserve">
+    <value>Afficher sur la barre</value>
+  </data>
+  <data name="ListHidden" xml:space="preserve">
+    <value>Masqué</value>
+  </data>
+  <data name="ListLoad" xml:space="preserve">
+    <value>charge</value>
+  </data>
+  <data name="ListTemperature" xml:space="preserve">
+    <value>température</value>
+  </data>
+  <data name="ListBoth" xml:space="preserve">
+    <value>charge et température</value>
+  </data>
   <data name="ListEmpty" xml:space="preserve">
     <value>Cette barre n’a aucun widget.</value>
   </data>
@@ -931,6 +961,12 @@
   </data>
   <data name="SensorRename.[using:Microsoft.UI.Xaml.Controls]ToolTipService/ToolTip" xml:space="preserve">
     <value>Renommer ce relevé.</value>
+  </data>
+  <data name="SensorToBar.AutomationProperties.Name" xml:space="preserve">
+    <value>Ajouter à une barre</value>
+  </data>
+  <data name="SensorToBar.[using:Microsoft.UI.Xaml.Controls]ToolTipService/ToolTip" xml:space="preserve">
+    <value>Ajouter à une barre.</value>
   </data>
   <data name="ForgetRow" xml:space="preserve">
     <value>Supprimer cet écran</value>
@@ -1553,6 +1589,87 @@
   <data name="AwakeSummaryOff" xml:space="preserve">
     <value>L'ordinateur peut se mettre en veille</value>
   </data>
+  <data name="AwakeMenu15" xml:space="preserve">
+    <value>Le garder éveillé pendant 15 minutes</value>
+  </data>
+  <data name="AwakeMenu240" xml:space="preserve">
+    <value>Le garder éveillé pendant quatre heures</value>
+  </data>
+  <data name="AwakeMenu480" xml:space="preserve">
+    <value>Le garder éveillé pendant huit heures</value>
+  </data>
+  <data name="AwakeMenuUntil" xml:space="preserve">
+    <value>Le garder éveillé jusqu'à une heure précise</value>
+  </data>
+  <data name="AwakeWhileProgram" xml:space="preserve">
+    <value>Éveillé tant que {0} est en cours d'exécution</value>
+  </data>
+  <data name="AwakeWhileSecond" xml:space="preserve">
+    <value>Éveillé tant qu'un second écran est connecté</value>
+  </data>
+  <data name="AwakeWhileMains" xml:space="preserve">
+    <value>Éveillé tant que l'ordinateur est branché sur secteur</value>
+  </data>
+  <data name="AwakeScreenTip" xml:space="preserve">
+    <value>L'écran peut s'éteindre</value>
+  </data>
+  <data name="AwakePausedTip" xml:space="preserve">
+    <value>Désactivé à la main jusqu'à ce que la condition se présente à nouveau</value>
+  </data>
+  <data name="AwakeLowTip" xml:space="preserve">
+    <value>La batterie est à {0} % ou moins</value>
+  </data>
+  <data name="AwakePressHeader" xml:space="preserve">
+    <value>Un clic garde l'ordinateur éveillé</value>
+  </data>
+  <data name="AwakePressForever" xml:space="preserve">
+    <value>Jusqu'à la désactivation</value>
+  </data>
+  <data name="AwakeHoursOnly" xml:space="preserve">
+    <value>{0} h</value>
+  </data>
+  <data name="AwakeScreenHeader" xml:space="preserve">
+    <value>Laisser l'écran s'éteindre</value>
+  </data>
+  <data name="AwakeScreenHint" xml:space="preserve">
+    <value>L'ordinateur reste éveillé et l'écran s'éteint selon les réglages de Windows. Les applications de messagerie peuvent alors vous indiquer comme absent.</value>
+  </data>
+  <data name="AwakeTimeHeader" xml:space="preserve">
+    <value>Afficher le temps restant sur la barre</value>
+  </data>
+  <data name="AwakeTimeHint" xml:space="preserve">
+    <value>Heures et minutes à côté de la tasse, ou ∞ si aucune fin n'est fixée.</value>
+  </data>
+  <data name="AwakeBatteryHeader" xml:space="preserve">
+    <value>Désactiver quand la batterie est faible</value>
+  </data>
+  <data name="AwakeBatteryNever" xml:space="preserve">
+    <value>Ne pas désactiver</value>
+  </data>
+  <data name="AwakeBatteryHint" xml:space="preserve">
+    <value>Uniquement sur batterie. Un clic permet toujours de réactiver.</value>
+  </data>
+  <data name="AwakeConditionsHeader" xml:space="preserve">
+    <value>Activer automatiquement</value>
+  </data>
+  <data name="AwakeConditionsHint" xml:space="preserve">
+    <value>Un point dans la tasse signifie qu'une condition garde l'ordinateur éveillé ; survolez-la pour voir laquelle. Si une condition est définie, la tasse ne s'active plus au démarrage du programme.</value>
+  </data>
+  <data name="AwakeProgramHeader" xml:space="preserve">
+    <value>Tant qu'un programme est en cours d'exécution</value>
+  </data>
+  <data name="AwakeProgramNone" xml:space="preserve">
+    <value>Aucun programme</value>
+  </data>
+  <data name="AwakeProgramPick" xml:space="preserve">
+    <value>Choisir un fichier…</value>
+  </data>
+  <data name="AwakeSecondHeader" xml:space="preserve">
+    <value>Tant qu'un second écran est connecté</value>
+  </data>
+  <data name="AwakeMainsHeader" xml:space="preserve">
+    <value>Tant que l'ordinateur est branché sur secteur</value>
+  </data>
   <data name="MicOffTip" xml:space="preserve">
     <value>Microphone coupé · Cliquez pour le réactiver</value>
   </data>
@@ -1724,6 +1841,39 @@
   <data name="ShortBoth" xml:space="preserve">
     <value>Chg + temp</value>
   </data>
+  <data name="ShortActivity" xml:space="preserve">
+    <value>Activité</value>
+  </data>
+  <data name="ShortRead" xml:space="preserve">
+    <value>Lecture</value>
+  </data>
+  <data name="ShortWrite" xml:space="preserve">
+    <value>Écriture</value>
+  </data>
+  <data name="ShortVram" xml:space="preserve">
+    <value>VRAM</value>
+  </data>
+  <data name="ShortVramClock" xml:space="preserve">
+    <value>Fréq. VRAM</value>
+  </data>
+  <data name="ShortClock" xml:space="preserve">
+    <value>Fréquence</value>
+  </data>
+  <data name="ShortPower" xml:space="preserve">
+    <value>Puissance</value>
+  </data>
+  <data name="ShortFan" xml:space="preserve">
+    <value>Ventilateur</value>
+  </data>
+  <data name="ShortFree" xml:space="preserve">
+    <value>Libre</value>
+  </data>
+  <data name="ShortUsed" xml:space="preserve">
+    <value>Utilisée</value>
+  </data>
+  <data name="ShortCommitted" xml:space="preserve">
+    <value>Allouée</value>
+  </data>
   <data name="TempMissingRow" xml:space="preserve">
     <value>Température du CPU et de la mémoire</value>
   </data>
@@ -1804,6 +1954,24 @@
   </data>
   <data name="HistoryNothing" xml:space="preserve">
     <value>Aucune donnée pour l'instant.</value>
+  </data>
+  <data name="ProgramsProcessor" xml:space="preserve">
+    <value>Utilisent le plus le processeur</value>
+  </data>
+  <data name="ProgramsMemory" xml:space="preserve">
+    <value>Utilisent le plus de mémoire</value>
+  </data>
+  <data name="ProgramsCounting" xml:space="preserve">
+    <value>Calcul en cours…</value>
+  </data>
+  <data name="ProgramsIdle" xml:space="preserve">
+    <value>Rien n’utilise le processeur.</value>
+  </data>
+  <data name="Uptime" xml:space="preserve">
+    <value>Ordinateur allumé depuis : {0}</value>
+  </data>
+  <data name="UptimeDays" xml:space="preserve">
+    <value>{0} j {1} h</value>
   </data>
   <data name="PartCatalog" xml:space="preserve">
     <value>Catalogue</value>

@@ -320,6 +320,15 @@
   <data name="UndoOptions" xml:space="preserve">
     <value>настройки виджета</value>
   </data>
+  <data name="UndoWidgetShown" xml:space="preserve">
+    <value>показ: {0}</value>
+  </data>
+  <data name="UndoWidgetHidden" xml:space="preserve">
+    <value>скрытие: {0}</value>
+  </data>
+  <data name="UndoWidgetReset" xml:space="preserve">
+    <value>сброс настроек виджета</value>
+  </data>
   <data name="UndoRemovedOne" xml:space="preserve">
     <value>удаление</value>
   </data>
@@ -562,6 +571,9 @@
   </data>
   <data name="WidgetOptions" xml:space="preserve">
     <value>Настройки виджета</value>
+  </data>
+  <data name="WidgetReset" xml:space="preserve">
+    <value>Вернуть как было</value>
   </data>
   <data name="RemoveRow" xml:space="preserve">
     <value>Убрать с панели</value>
@@ -872,6 +884,24 @@
   <data name="ListRemove" xml:space="preserve">
     <value>Убрать с панели</value>
   </data>
+  <data name="ListHide" xml:space="preserve">
+    <value>Спрятать, сохранив место и настройки</value>
+  </data>
+  <data name="ListShow" xml:space="preserve">
+    <value>Показать на панели</value>
+  </data>
+  <data name="ListHidden" xml:space="preserve">
+    <value>Спрятан</value>
+  </data>
+  <data name="ListLoad" xml:space="preserve">
+    <value>загрузка</value>
+  </data>
+  <data name="ListTemperature" xml:space="preserve">
+    <value>температура</value>
+  </data>
+  <data name="ListBoth" xml:space="preserve">
+    <value>загрузка и температура</value>
+  </data>
   <data name="ListEmpty" xml:space="preserve">
     <value>На этой панели пока ничего нет.</value>
   </data>
@@ -931,6 +961,12 @@
   </data>
   <data name="SensorRename.[using:Microsoft.UI.Xaml.Controls]ToolTipService/ToolTip" xml:space="preserve">
     <value>Переименовать показание</value>
+  </data>
+  <data name="SensorToBar.AutomationProperties.Name" xml:space="preserve">
+    <value>Добавить на панель</value>
+  </data>
+  <data name="SensorToBar.[using:Microsoft.UI.Xaml.Controls]ToolTipService/ToolTip" xml:space="preserve">
+    <value>На панель.</value>
   </data>
   <data name="ForgetRow" xml:space="preserve">
     <value>Забыть этот экран</value>
@@ -1553,6 +1589,87 @@
   <data name="AwakeSummaryOff" xml:space="preserve">
     <value>Сон разрешён</value>
   </data>
+  <data name="AwakeMenu15" xml:space="preserve">
+    <value>Запретить сон на 15 минут</value>
+  </data>
+  <data name="AwakeMenu240" xml:space="preserve">
+    <value>Запретить сон на 4 часа</value>
+  </data>
+  <data name="AwakeMenu480" xml:space="preserve">
+    <value>Запретить сон на 8 часов</value>
+  </data>
+  <data name="AwakeMenuUntil" xml:space="preserve">
+    <value>Запретить сон до заданного времени</value>
+  </data>
+  <data name="AwakeWhileProgram" xml:space="preserve">
+    <value>Сон запрещён, пока работает {0}</value>
+  </data>
+  <data name="AwakeWhileSecond" xml:space="preserve">
+    <value>Сон запрещён, пока подключён второй экран</value>
+  </data>
+  <data name="AwakeWhileMains" xml:space="preserve">
+    <value>Сон запрещён, пока компьютер работает от сети</value>
+  </data>
+  <data name="AwakeScreenTip" xml:space="preserve">
+    <value>Экран может погаснуть</value>
+  </data>
+  <data name="AwakePausedTip" xml:space="preserve">
+    <value>Отключено вручную, пока условие не наступит снова</value>
+  </data>
+  <data name="AwakeLowTip" xml:space="preserve">
+    <value>Заряд батареи {0} % или меньше</value>
+  </data>
+  <data name="AwakePressHeader" xml:space="preserve">
+    <value>Щелчок запрещает сон</value>
+  </data>
+  <data name="AwakePressForever" xml:space="preserve">
+    <value>До отключения</value>
+  </data>
+  <data name="AwakeHoursOnly" xml:space="preserve">
+    <value>{0} ч</value>
+  </data>
+  <data name="AwakeScreenHeader" xml:space="preserve">
+    <value>Разрешить экрану гаснуть</value>
+  </data>
+  <data name="AwakeScreenHint" xml:space="preserve">
+    <value>Компьютер не уснёт, а экран погаснет по настройкам Windows. Мессенджеры при этом могут показать, что вы отошли.</value>
+  </data>
+  <data name="AwakeTimeHeader" xml:space="preserve">
+    <value>Показывать на панели, сколько осталось</value>
+  </data>
+  <data name="AwakeTimeHint" xml:space="preserve">
+    <value>Часы и минуты рядом с чашкой или ∞, если срок не задан.</value>
+  </data>
+  <data name="AwakeBatteryHeader" xml:space="preserve">
+    <value>Отключать при низком заряде</value>
+  </data>
+  <data name="AwakeBatteryNever" xml:space="preserve">
+    <value>Не отключать</value>
+  </data>
+  <data name="AwakeBatteryHint" xml:space="preserve">
+    <value>Только при работе от батареи. Щелчок и после этого снова запретит сон.</value>
+  </data>
+  <data name="AwakeConditionsHeader" xml:space="preserve">
+    <value>Включаться по условию</value>
+  </data>
+  <data name="AwakeConditionsHint" xml:space="preserve">
+    <value>Точка в чашке означает, что сон запрещён по условию; по какому — видно в подсказке при наведении. Если условие задано, при запуске программы чашка сама не включается.</value>
+  </data>
+  <data name="AwakeProgramHeader" xml:space="preserve">
+    <value>Пока работает программа</value>
+  </data>
+  <data name="AwakeProgramNone" xml:space="preserve">
+    <value>Без программы</value>
+  </data>
+  <data name="AwakeProgramPick" xml:space="preserve">
+    <value>Выбрать файл…</value>
+  </data>
+  <data name="AwakeSecondHeader" xml:space="preserve">
+    <value>Пока подключён второй экран</value>
+  </data>
+  <data name="AwakeMainsHeader" xml:space="preserve">
+    <value>Пока компьютер работает от сети</value>
+  </data>
   <data name="MicOffTip" xml:space="preserve">
     <value>Микрофон выключен · щелчок включает</value>
   </data>
@@ -1724,6 +1841,39 @@
   <data name="ShortBoth" xml:space="preserve">
     <value>Загрузка + t°</value>
   </data>
+  <data name="ShortActivity" xml:space="preserve">
+    <value>Загрузка</value>
+  </data>
+  <data name="ShortRead" xml:space="preserve">
+    <value>Чтение</value>
+  </data>
+  <data name="ShortWrite" xml:space="preserve">
+    <value>Запись</value>
+  </data>
+  <data name="ShortVram" xml:space="preserve">
+    <value>Видеопамять</value>
+  </data>
+  <data name="ShortVramClock" xml:space="preserve">
+    <value>Частота VRAM</value>
+  </data>
+  <data name="ShortClock" xml:space="preserve">
+    <value>Частота</value>
+  </data>
+  <data name="ShortPower" xml:space="preserve">
+    <value>Мощность</value>
+  </data>
+  <data name="ShortFan" xml:space="preserve">
+    <value>Вентилятор</value>
+  </data>
+  <data name="ShortFree" xml:space="preserve">
+    <value>Свободно</value>
+  </data>
+  <data name="ShortUsed" xml:space="preserve">
+    <value>Занято</value>
+  </data>
+  <data name="ShortCommitted" xml:space="preserve">
+    <value>Выделено</value>
+  </data>
   <data name="TempMissingRow" xml:space="preserve">
     <value>Температура процессора и памяти</value>
   </data>
@@ -1804,6 +1954,24 @@
   </data>
   <data name="HistoryNothing" xml:space="preserve">
     <value>Нет данных.</value>
+  </data>
+  <data name="ProgramsProcessor" xml:space="preserve">
+    <value>Больше всего нагружают процессор</value>
+  </data>
+  <data name="ProgramsMemory" xml:space="preserve">
+    <value>Больше всего занимают память</value>
+  </data>
+  <data name="ProgramsCounting" xml:space="preserve">
+    <value>Подсчёт…</value>
+  </data>
+  <data name="ProgramsIdle" xml:space="preserve">
+    <value>Процессор ничем не занят.</value>
+  </data>
+  <data name="Uptime" xml:space="preserve">
+    <value>Компьютер работает: {0}</value>
+  </data>
+  <data name="UptimeDays" xml:space="preserve">
+    <value>{0} д {1} ч</value>
   </data>
   <data name="PartCatalog" xml:space="preserve">
     <value>Каталог</value>

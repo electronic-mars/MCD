@@ -391,8 +391,23 @@ public sealed class GaugeWidget(WidgetContext context, WidgetConfig entry)
     /// showing only the temperature carries an unlabelled chip, and its line
     /// in the settings was left blank.
     /// </remarks>
-    public override string Called =>
-        Metrics.Count > 0 && Metrics[0].Label.Length > 0 ? Metrics[0].Label : Reading.Label;
+    public override string Called
+    {
+        get
+        {
+            // Split by kind of core, the first figure is only the P-cores'.
+            string part = !Split && Metrics.Count > 0 && Metrics[0].Label.Length > 0
+                ? Metrics[0].Label
+                : Reading.Label;
+
+            // The network's two are named for what they show already.
+            return PartOf(Reading.Id) is null
+                ? part
+                : part + " \u00b7 " + (WithLoad && WithTemp ? Loc.Tr("ListBoth", "load and temperature")
+                    : WithTemp ? Loc.Tr("ListTemperature", "temperature")
+                    : Loc.Tr("ListLoad", "load"));
+        }
+    }
 
     /// <summary>Along the bar: the chip's width across it, its height down it.</summary>
     /// <remarks>
@@ -545,7 +560,7 @@ public sealed class GaugeWidget(WidgetContext context, WidgetConfig entry)
             }
         }
 
-        return lines.Count > 0 ? ReadingHistory.Panel(lines) : null;
+        return lines.Count > 0 ? ReadingHistory.Panel(lines, ProgramList.For(Reading.Id)) : null;
     }
 }
 

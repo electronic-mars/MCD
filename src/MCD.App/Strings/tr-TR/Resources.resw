@@ -320,6 +320,15 @@
   <data name="UndoOptions" xml:space="preserve">
     <value>pencere öğesi seçeneklerini değiştirme</value>
   </data>
+  <data name="UndoWidgetShown" xml:space="preserve">
+    <value>göster: {0}</value>
+  </data>
+  <data name="UndoWidgetHidden" xml:space="preserve">
+    <value>gizle: {0}</value>
+  </data>
+  <data name="UndoWidgetReset" xml:space="preserve">
+    <value>widget'ı sıfırlama</value>
+  </data>
   <data name="UndoRemovedOne" xml:space="preserve">
     <value>pencere öğesini kaldırma</value>
   </data>
@@ -562,6 +571,9 @@
   </data>
   <data name="WidgetOptions" xml:space="preserve">
     <value>Pencere öğesi ayarları</value>
+  </data>
+  <data name="WidgetReset" xml:space="preserve">
+    <value>Varsayılana dön</value>
   </data>
   <data name="RemoveRow" xml:space="preserve">
     <value>Çubuktan kaldır</value>
@@ -872,6 +884,24 @@
   <data name="ListRemove" xml:space="preserve">
     <value>Çubuktan kaldır</value>
   </data>
+  <data name="ListHide" xml:space="preserve">
+    <value>Gizle, yeri ve ayarları kalsın</value>
+  </data>
+  <data name="ListShow" xml:space="preserve">
+    <value>Çubukta göster</value>
+  </data>
+  <data name="ListHidden" xml:space="preserve">
+    <value>Gizli</value>
+  </data>
+  <data name="ListLoad" xml:space="preserve">
+    <value>yük</value>
+  </data>
+  <data name="ListTemperature" xml:space="preserve">
+    <value>sıcaklık</value>
+  </data>
+  <data name="ListBoth" xml:space="preserve">
+    <value>yük ve sıcaklık</value>
+  </data>
   <data name="ListEmpty" xml:space="preserve">
     <value>Bu çubukta pencere öğesi yok.</value>
   </data>
@@ -931,6 +961,12 @@
   </data>
   <data name="SensorRename.[using:Microsoft.UI.Xaml.Controls]ToolTipService/ToolTip" xml:space="preserve">
     <value>Bu okumayı yeniden adlandır.</value>
+  </data>
+  <data name="SensorToBar.AutomationProperties.Name" xml:space="preserve">
+    <value>Çubuğa ekle</value>
+  </data>
+  <data name="SensorToBar.[using:Microsoft.UI.Xaml.Controls]ToolTipService/ToolTip" xml:space="preserve">
+    <value>Çubuğa ekle.</value>
   </data>
   <data name="ForgetRow" xml:space="preserve">
     <value>Bu ekranı kaldır</value>
@@ -1553,6 +1589,87 @@
   <data name="AwakeSummaryOff" xml:space="preserve">
     <value>Bilgisayar uyku moduna girebilir</value>
   </data>
+  <data name="AwakeMenu15" xml:space="preserve">
+    <value>15 dakika boyunca uyanık tut</value>
+  </data>
+  <data name="AwakeMenu240" xml:space="preserve">
+    <value>Dört saat boyunca uyanık tut</value>
+  </data>
+  <data name="AwakeMenu480" xml:space="preserve">
+    <value>Sekiz saat boyunca uyanık tut</value>
+  </data>
+  <data name="AwakeMenuUntil" xml:space="preserve">
+    <value>Belirli bir saate kadar uyanık tut</value>
+  </data>
+  <data name="AwakeWhileProgram" xml:space="preserve">
+    <value>{0} çalıştığı sürece uyanık</value>
+  </data>
+  <data name="AwakeWhileSecond" xml:space="preserve">
+    <value>İkinci ekran bağlı olduğu sürece uyanık</value>
+  </data>
+  <data name="AwakeWhileMains" xml:space="preserve">
+    <value>Prize takılı olduğu sürece uyanık</value>
+  </data>
+  <data name="AwakeScreenTip" xml:space="preserve">
+    <value>Ekran kapanabilir</value>
+  </data>
+  <data name="AwakePausedTip" xml:space="preserve">
+    <value>Koşul yeniden başlayana kadar elle kapatıldı</value>
+  </data>
+  <data name="AwakeLowTip" xml:space="preserve">
+    <value>Pil düzeyi %{0} veya altında</value>
+  </data>
+  <data name="AwakePressHeader" xml:space="preserve">
+    <value>Tıklamak bilgisayarı uyanık tutar</value>
+  </data>
+  <data name="AwakePressForever" xml:space="preserve">
+    <value>Kapatılana kadar</value>
+  </data>
+  <data name="AwakeHoursOnly" xml:space="preserve">
+    <value>{0} sa</value>
+  </data>
+  <data name="AwakeScreenHeader" xml:space="preserve">
+    <value>Ekranın kapanmasına izin ver</value>
+  </data>
+  <data name="AwakeScreenHint" xml:space="preserve">
+    <value>Bilgisayar uyanık kalır, ekran ise Windows ayarlarına göre kararır. Sohbet uygulamaları bu durumda sizi uzakta gösterebilir.</value>
+  </data>
+  <data name="AwakeTimeHeader" xml:space="preserve">
+    <value>Kalan süreyi çubukta göster</value>
+  </data>
+  <data name="AwakeTimeHint" xml:space="preserve">
+    <value>Fincanın yanında saat ve dakika, bitiş belirlenmemişse ∞.</value>
+  </data>
+  <data name="AwakeBatteryHeader" xml:space="preserve">
+    <value>Pil azaldığında kapat</value>
+  </data>
+  <data name="AwakeBatteryNever" xml:space="preserve">
+    <value>Kapatma</value>
+  </data>
+  <data name="AwakeBatteryHint" xml:space="preserve">
+    <value>Yalnızca pille çalışırken. Tıklayarak yeniden açabilirsiniz.</value>
+  </data>
+  <data name="AwakeConditionsHeader" xml:space="preserve">
+    <value>Kendiliğinden açılsın</value>
+  </data>
+  <data name="AwakeConditionsHint" xml:space="preserve">
+    <value>Fincandaki nokta, bilgisayarı bir koşulun uyanık tuttuğunu gösterir; hangisi olduğunu görmek için üzerine gelin. Bir koşul ayarlıysa fincan, program başladığında artık açılmaz.</value>
+  </data>
+  <data name="AwakeProgramHeader" xml:space="preserve">
+    <value>Bir program çalışırken</value>
+  </data>
+  <data name="AwakeProgramNone" xml:space="preserve">
+    <value>Program yok</value>
+  </data>
+  <data name="AwakeProgramPick" xml:space="preserve">
+    <value>Dosya seç…</value>
+  </data>
+  <data name="AwakeSecondHeader" xml:space="preserve">
+    <value>İkinci ekran bağlıyken</value>
+  </data>
+  <data name="AwakeMainsHeader" xml:space="preserve">
+    <value>Prize takılıyken</value>
+  </data>
   <data name="MicOffTip" xml:space="preserve">
     <value>Mikrofon sessize alındı · Sesi açmak için tıklayın</value>
   </data>
@@ -1724,6 +1841,39 @@
   <data name="ShortBoth" xml:space="preserve">
     <value>Yük + Sıcak</value>
   </data>
+  <data name="ShortActivity" xml:space="preserve">
+    <value>Etkinlik</value>
+  </data>
+  <data name="ShortRead" xml:space="preserve">
+    <value>Okuma</value>
+  </data>
+  <data name="ShortWrite" xml:space="preserve">
+    <value>Yazma</value>
+  </data>
+  <data name="ShortVram" xml:space="preserve">
+    <value>VRAM</value>
+  </data>
+  <data name="ShortVramClock" xml:space="preserve">
+    <value>VRAM hızı</value>
+  </data>
+  <data name="ShortClock" xml:space="preserve">
+    <value>Saat hızı</value>
+  </data>
+  <data name="ShortPower" xml:space="preserve">
+    <value>Güç</value>
+  </data>
+  <data name="ShortFan" xml:space="preserve">
+    <value>Fan</value>
+  </data>
+  <data name="ShortFree" xml:space="preserve">
+    <value>Boş</value>
+  </data>
+  <data name="ShortUsed" xml:space="preserve">
+    <value>Kullanılan</value>
+  </data>
+  <data name="ShortCommitted" xml:space="preserve">
+    <value>Ayrılan</value>
+  </data>
   <data name="TempMissingRow" xml:space="preserve">
     <value>CPU ve bellek sıcaklığı</value>
   </data>
@@ -1804,6 +1954,24 @@
   </data>
   <data name="HistoryNothing" xml:space="preserve">
     <value>Henüz veri yok.</value>
+  </data>
+  <data name="ProgramsProcessor" xml:space="preserve">
+    <value>İşlemciyi en çok kullananlar</value>
+  </data>
+  <data name="ProgramsMemory" xml:space="preserve">
+    <value>En çok bellek kullananlar</value>
+  </data>
+  <data name="ProgramsCounting" xml:space="preserve">
+    <value>Hesaplanıyor…</value>
+  </data>
+  <data name="ProgramsIdle" xml:space="preserve">
+    <value>İşlemciyi kullanan bir şey yok.</value>
+  </data>
+  <data name="Uptime" xml:space="preserve">
+    <value>Bilgisayarın çalışma süresi: {0}</value>
+  </data>
+  <data name="UptimeDays" xml:space="preserve">
+    <value>{0} gün {1} sa</value>
   </data>
   <data name="PartCatalog" xml:space="preserve">
     <value>Katalog</value>

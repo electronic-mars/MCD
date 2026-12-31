@@ -320,6 +320,15 @@
   <data name="UndoOptions" xml:space="preserve">
     <value>cambiar opciones del widget</value>
   </data>
+  <data name="UndoWidgetShown" xml:space="preserve">
+    <value>mostrar {0}</value>
+  </data>
+  <data name="UndoWidgetHidden" xml:space="preserve">
+    <value>ocultar {0}</value>
+  </data>
+  <data name="UndoWidgetReset" xml:space="preserve">
+    <value>restablecer un widget</value>
+  </data>
   <data name="UndoRemovedOne" xml:space="preserve">
     <value>quitar un widget</value>
   </data>
@@ -562,6 +571,9 @@
   </data>
   <data name="WidgetOptions" xml:space="preserve">
     <value>Configuración del widget</value>
+  </data>
+  <data name="WidgetReset" xml:space="preserve">
+    <value>Restablecer</value>
   </data>
   <data name="RemoveRow" xml:space="preserve">
     <value>Quitar de la barra</value>
@@ -872,6 +884,24 @@
   <data name="ListRemove" xml:space="preserve">
     <value>Quitar de la barra</value>
   </data>
+  <data name="ListHide" xml:space="preserve">
+    <value>Ocultar, conservando su lugar y ajustes</value>
+  </data>
+  <data name="ListShow" xml:space="preserve">
+    <value>Mostrar en la barra</value>
+  </data>
+  <data name="ListHidden" xml:space="preserve">
+    <value>Oculto</value>
+  </data>
+  <data name="ListLoad" xml:space="preserve">
+    <value>uso</value>
+  </data>
+  <data name="ListTemperature" xml:space="preserve">
+    <value>temperatura</value>
+  </data>
+  <data name="ListBoth" xml:space="preserve">
+    <value>uso y temperatura</value>
+  </data>
   <data name="ListEmpty" xml:space="preserve">
     <value>Esta barra no tiene widgets.</value>
   </data>
@@ -931,6 +961,12 @@
   </data>
   <data name="SensorRename.[using:Microsoft.UI.Xaml.Controls]ToolTipService/ToolTip" xml:space="preserve">
     <value>Cambiar el nombre de esta lectura.</value>
+  </data>
+  <data name="SensorToBar.AutomationProperties.Name" xml:space="preserve">
+    <value>Añadir a una barra</value>
+  </data>
+  <data name="SensorToBar.[using:Microsoft.UI.Xaml.Controls]ToolTipService/ToolTip" xml:space="preserve">
+    <value>Añadir a una barra.</value>
   </data>
   <data name="ForgetRow" xml:space="preserve">
     <value>Quitar esta pantalla</value>
@@ -1553,6 +1589,87 @@
   <data name="AwakeSummaryOff" xml:space="preserve">
     <value>El equipo puede entrar en suspensión</value>
   </data>
+  <data name="AwakeMenu15" xml:space="preserve">
+    <value>Mantener despierto durante 15 minutos</value>
+  </data>
+  <data name="AwakeMenu240" xml:space="preserve">
+    <value>Mantener despierto durante cuatro horas</value>
+  </data>
+  <data name="AwakeMenu480" xml:space="preserve">
+    <value>Mantener despierto durante ocho horas</value>
+  </data>
+  <data name="AwakeMenuUntil" xml:space="preserve">
+    <value>Mantener despierto hasta una hora</value>
+  </data>
+  <data name="AwakeWhileProgram" xml:space="preserve">
+    <value>Despierto mientras {0} esté en ejecución</value>
+  </data>
+  <data name="AwakeWhileSecond" xml:space="preserve">
+    <value>Despierto mientras haya una segunda pantalla conectada</value>
+  </data>
+  <data name="AwakeWhileMains" xml:space="preserve">
+    <value>Despierto mientras esté conectado a la corriente</value>
+  </data>
+  <data name="AwakeScreenTip" xml:space="preserve">
+    <value>La pantalla puede apagarse</value>
+  </data>
+  <data name="AwakePausedTip" xml:space="preserve">
+    <value>Desactivado a mano hasta que la condición vuelva a darse</value>
+  </data>
+  <data name="AwakeLowTip" xml:space="preserve">
+    <value>La batería está al {0} % o menos</value>
+  </data>
+  <data name="AwakePressHeader" xml:space="preserve">
+    <value>Un clic mantiene el equipo despierto</value>
+  </data>
+  <data name="AwakePressForever" xml:space="preserve">
+    <value>Hasta desactivar</value>
+  </data>
+  <data name="AwakeHoursOnly" xml:space="preserve">
+    <value>{0} h</value>
+  </data>
+  <data name="AwakeScreenHeader" xml:space="preserve">
+    <value>Permitir que la pantalla se apague</value>
+  </data>
+  <data name="AwakeScreenHint" xml:space="preserve">
+    <value>El equipo sigue despierto y la pantalla se apaga según la configuración de Windows. Las apps de chat pueden mostrarte entonces como ausente.</value>
+  </data>
+  <data name="AwakeTimeHeader" xml:space="preserve">
+    <value>Mostrar el tiempo restante en la barra</value>
+  </data>
+  <data name="AwakeTimeHint" xml:space="preserve">
+    <value>Horas y minutos junto a la taza, o ∞ si no hay un final fijado.</value>
+  </data>
+  <data name="AwakeBatteryHeader" xml:space="preserve">
+    <value>Desactivar con batería baja</value>
+  </data>
+  <data name="AwakeBatteryNever" xml:space="preserve">
+    <value>No desactivar</value>
+  </data>
+  <data name="AwakeBatteryHint" xml:space="preserve">
+    <value>Solo cuando funciona con batería. Un clic lo vuelve a activar.</value>
+  </data>
+  <data name="AwakeConditionsHeader" xml:space="preserve">
+    <value>Activar por sí solo</value>
+  </data>
+  <data name="AwakeConditionsHint" xml:space="preserve">
+    <value>Un punto en la taza indica que una condición mantiene el equipo despierto; pasa el cursor por encima para ver cuál. Si hay una condición, la taza ya no se activa al iniciar el programa.</value>
+  </data>
+  <data name="AwakeProgramHeader" xml:space="preserve">
+    <value>Mientras un programa esté en ejecución</value>
+  </data>
+  <data name="AwakeProgramNone" xml:space="preserve">
+    <value>Ningún programa</value>
+  </data>
+  <data name="AwakeProgramPick" xml:space="preserve">
+    <value>Elegir un archivo…</value>
+  </data>
+  <data name="AwakeSecondHeader" xml:space="preserve">
+    <value>Mientras haya una segunda pantalla conectada</value>
+  </data>
+  <data name="AwakeMainsHeader" xml:space="preserve">
+    <value>Mientras esté conectado a la corriente</value>
+  </data>
   <data name="MicOffTip" xml:space="preserve">
     <value>Micrófono silenciado · Haz clic para activarlo</value>
   </data>
@@ -1724,6 +1841,39 @@
   <data name="ShortBoth" xml:space="preserve">
     <value>Carga+temp</value>
   </data>
+  <data name="ShortActivity" xml:space="preserve">
+    <value>Actividad</value>
+  </data>
+  <data name="ShortRead" xml:space="preserve">
+    <value>Lectura</value>
+  </data>
+  <data name="ShortWrite" xml:space="preserve">
+    <value>Escritura</value>
+  </data>
+  <data name="ShortVram" xml:space="preserve">
+    <value>VRAM</value>
+  </data>
+  <data name="ShortVramClock" xml:space="preserve">
+    <value>Reloj VRAM</value>
+  </data>
+  <data name="ShortClock" xml:space="preserve">
+    <value>Frecuencia</value>
+  </data>
+  <data name="ShortPower" xml:space="preserve">
+    <value>Potencia</value>
+  </data>
+  <data name="ShortFan" xml:space="preserve">
+    <value>Ventilador</value>
+  </data>
+  <data name="ShortFree" xml:space="preserve">
+    <value>Libre</value>
+  </data>
+  <data name="ShortUsed" xml:space="preserve">
+    <value>En uso</value>
+  </data>
+  <data name="ShortCommitted" xml:space="preserve">
+    <value>Confirmada</value>
+  </data>
   <data name="TempMissingRow" xml:space="preserve">
     <value>Temperatura de CPU y memoria</value>
   </data>
@@ -1804,6 +1954,24 @@
   </data>
   <data name="HistoryNothing" xml:space="preserve">
     <value>Sin datos aún.</value>
+  </data>
+  <data name="ProgramsProcessor" xml:space="preserve">
+    <value>Los que más usan el procesador</value>
+  </data>
+  <data name="ProgramsMemory" xml:space="preserve">
+    <value>Los que más memoria usan</value>
+  </data>
+  <data name="ProgramsCounting" xml:space="preserve">
+    <value>Calculando…</value>
+  </data>
+  <data name="ProgramsIdle" xml:space="preserve">
+    <value>Nada está usando el procesador.</value>
+  </data>
+  <data name="Uptime" xml:space="preserve">
+    <value>Equipo encendido desde hace: {0}</value>
+  </data>
+  <data name="UptimeDays" xml:space="preserve">
+    <value>{0} d {1} h</value>
   </data>
   <data name="PartCatalog" xml:space="preserve">
     <value>Catálogo</value>

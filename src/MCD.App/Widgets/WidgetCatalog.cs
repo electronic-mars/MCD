@@ -101,6 +101,13 @@ public static class WidgetCatalog
             (context, entry) => new TempWidget(context, entry)),
 
         new(
+            ReadingWidget.Type,
+            Loc.Tr("WidgetGaugeName", "Reading"),
+            Loc.Tr("OfferGauge", "Shows a live value."),
+            "Activity",
+            (context, entry) => new ReadingWidget(context, entry)),
+
+        new(
             IconWidget.Type,
             Loc.Tr("WidgetIconName", "Pinned app"),
             Loc.Tr("WidgetIconDescription", "Opens an app, folder or web page."),
@@ -246,6 +253,41 @@ public static class WidgetCatalog
         _ => "other",
     };
 
+    /// <summary>Whether the gallery has a widget for this reading that is not there on every machine.</summary>
+    internal static bool Offered(SensorDescriptor sensor) =>
+        sensor.Kind == SensorKind.Temperature || Extra(sensor);
+
+    /// <summary>Which readings without a widget of their own the gallery offers.</summary>
+    private static bool Extra(SensorDescriptor sensor) =>
+        (sensor.Group, sensor.Kind, SensorNames.Slot(sensor.Key)) is
+            (HardwareGroup.Storage, SensorKind.Load, "total")
+            or (HardwareGroup.Storage, SensorKind.BytesPerSecond, "read" or "write")
+            or (HardwareGroup.Gpu, SensorKind.Load, "vram")
+            or (HardwareGroup.Gpu, SensorKind.Clock, "core" or "memory")
+            or (HardwareGroup.Gpu, SensorKind.Power, "board")
+            or (HardwareGroup.Memory, SensorKind.Bytes, "free")
+            or (HardwareGroup.Memory, SensorKind.Load, "commit");
+
+    /// <summary>
+    /// The widget that shows this reading: its own kind where it has one, so
+    /// the same figure is one widget whichever page it was put on from.
+    /// </summary>
+    public static WidgetConfig Showing(SensorDescriptor sensor)
+    {
+        if (Array.Find(GaugeWidget.Known, r => r.Key.Equals(sensor.Key)) is { } gauge)
+        {
+            return DockContents.Gauge(gauge.Id);
+        }
+
+        string? type = sensor.Group == HardwareGroup.Peripheral ? DeviceWidget.Type
+            : sensor.Kind == SensorKind.Temperature ? TempWidget.Type
+            : null;
+
+        return type is null
+            ? ReadingWidget.Of(sensor)
+            : WidgetConfig.New(type) with { Config = WidgetJson.Object(("sensor", sensor.Key.Value)) };
+    }
+
     public static IEnumerable<WidgetOffer> Offers(SensorHub sensors)
     {
         foreach (GaugeReading reading in GaugeWidget.Known)
@@ -345,6 +387,32 @@ public static class WidgetCatalog
                     ? $"{Loc.Tr("ShortTemperature", "Temperature")} — {detail}"
                     : Loc.Tr("ShortTemperature", "Temperature"),
                 Sample: WidgetSample.Of(TempWidget.IconFor(sensor.Group), "48 °C"));
+        }
+
+        // The rest of what is read about the drives, the graphics card and the
+        // memory. Only what this machine reports: the card's own figures come
+        // from its driver, and a machine without one is not offered them.
+        List<SensorDescriptor> readings = [.. sensors.Catalog.Where(Extra)];
+        var called = readings.ToLookup(SensorNames.Plain);
+
+        foreach (SensorDescriptor sensor in readings)
+        {
+            string key = sensor.Key.Value;
+            string name = SensorNames.Plain(sensor);
+            string detail = called[name].Count() > 1 ? SensorNames.Detail(sensor) : string.Empty;
+            string icon = ReadingWidget.IconFor(sensor);
+            string shortName = SensorNames.Short(sensor);
+
+            yield return new WidgetOffer(
+                detail.Length > 0 ? $"{name} \u2014 {detail}" : name,
+                SensorNames.Explain(sensor),
+                icon,
+                () => ReadingWidget.Of(sensor),
+                entry => entry.TypeId == ReadingWidget.Type
+                    && WidgetOptions.Text(entry.Config, "sensor") == key,
+                Category: CategoryOf(sensor.Group),
+                Short: detail.Length > 0 ? $"{shortName} \u2014 {detail}" : shortName,
+                Sample: WidgetSample.Of(icon, TypicalFigure(sensor), shortName));
         }
 
         // One chip per wireless device that reports a charge, under the kind
@@ -516,6 +584,15 @@ public static class WidgetCatalog
         "gpu" => "18 %",
         "up" => "180 kB/s",
         _ => "2.4 MB/s",
+    };
+
+    private static string TypicalFigure(SensorDescriptor sensor) => sensor.Unit switch
+    {
+        "%" => "35 %",
+        "B" => "12.6 GB",
+        "B/s" => "4.2 MB/s",
+        "MHz" => "2100 MHz",
+        _ => "60 " + sensor.Unit,
     };
 
     private static string TypicalTemperature(string readingId) => readingId switch

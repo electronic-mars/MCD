@@ -23,6 +23,10 @@ namespace Mcd.App.Dock;
 /// from this program, or resting without moving, and no key pressed in it.
 /// </para>
 /// <para>
+/// The one with the list of programs is read rather than worked, so a pointer
+/// resting on it is use as well: its ten seconds begin when the pointer leaves.
+/// </para>
+/// <para>
 /// A panel is told from everything else by the window it is drawn in, so
 /// every watched one is let out of its bar into a window of its own - which a
 /// panel on a strip a few tens of points thick has to be anyway.
@@ -46,6 +50,9 @@ public static class FlyoutDismissal
 
         /// <summary>The last time somebody did something with it.</summary>
         public DateTime Used;
+
+        /// <summary>Whether a pointer that only rests on it keeps it open.</summary>
+        public bool Stays;
     }
 
     private static readonly ConditionalWeakTable<FlyoutBase, Watched> Known = [];
@@ -64,7 +71,11 @@ public static class FlyoutDismissal
             return;
         }
 
-        var watched = new Watched();
+        var watched = new Watched
+        {
+            Stays = flyout is Flyout { Content: { } shown } && Mcd.App.Widgets.ProgramList.In(shown),
+        };
+
         Known.Add(flyout, watched);
 
         flyout.ShouldConstrainToRootBounds = false;
@@ -118,6 +129,9 @@ public static class FlyoutDismissal
             Walk(child);
         }
     }
+
+    /// <summary>Puts every open panel away, for one that has done what it was opened for.</summary>
+    public static void CloseAll() => Pressed(onBar: false);
 
     private static void Begin(FlyoutBase flyout)
     {
@@ -192,7 +206,7 @@ public static class FlyoutDismissal
                 continue;
             }
 
-            if (ours && (down || moved))
+            if ((ours && (down || moved)) || (watched.Stays && WindowFrame.PopupAt(x, y)))
             {
                 watched.Used = DateTime.UtcNow;
             }

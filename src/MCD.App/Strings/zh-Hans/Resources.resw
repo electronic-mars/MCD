@@ -320,6 +320,15 @@
   <data name="UndoOptions" xml:space="preserve">
     <value>更改小组件选项</value>
   </data>
+  <data name="UndoWidgetShown" xml:space="preserve">
+    <value>显示{0}</value>
+  </data>
+  <data name="UndoWidgetHidden" xml:space="preserve">
+    <value>隐藏{0}</value>
+  </data>
+  <data name="UndoWidgetReset" xml:space="preserve">
+    <value>恢复小组件默认设置</value>
+  </data>
   <data name="UndoRemovedOne" xml:space="preserve">
     <value>移除小组件</value>
   </data>
@@ -562,6 +571,9 @@
   </data>
   <data name="WidgetOptions" xml:space="preserve">
     <value>小组件设置</value>
+  </data>
+  <data name="WidgetReset" xml:space="preserve">
+    <value>恢复默认</value>
   </data>
   <data name="RemoveRow" xml:space="preserve">
     <value>从停靠栏中移除</value>
@@ -872,6 +884,24 @@
   <data name="ListRemove" xml:space="preserve">
     <value>从停靠栏中移除</value>
   </data>
+  <data name="ListHide" xml:space="preserve">
+    <value>隐藏，保留位置和设置</value>
+  </data>
+  <data name="ListShow" xml:space="preserve">
+    <value>在栏上显示</value>
+  </data>
+  <data name="ListHidden" xml:space="preserve">
+    <value>已隐藏</value>
+  </data>
+  <data name="ListLoad" xml:space="preserve">
+    <value>负载</value>
+  </data>
+  <data name="ListTemperature" xml:space="preserve">
+    <value>温度</value>
+  </data>
+  <data name="ListBoth" xml:space="preserve">
+    <value>负载和温度</value>
+  </data>
   <data name="ListEmpty" xml:space="preserve">
     <value>此停靠栏没有小组件。</value>
   </data>
@@ -931,6 +961,12 @@
   </data>
   <data name="SensorRename.[using:Microsoft.UI.Xaml.Controls]ToolTipService/ToolTip" xml:space="preserve">
     <value>重命名此读数。</value>
+  </data>
+  <data name="SensorToBar.AutomationProperties.Name" xml:space="preserve">
+    <value>添加到栏</value>
+  </data>
+  <data name="SensorToBar.[using:Microsoft.UI.Xaml.Controls]ToolTipService/ToolTip" xml:space="preserve">
+    <value>添加到栏。</value>
   </data>
   <data name="ForgetRow" xml:space="preserve">
     <value>移除此屏幕</value>
@@ -1553,6 +1589,87 @@
   <data name="AwakeSummaryOff" xml:space="preserve">
     <value>计算机可以进入睡眠状态</value>
   </data>
+  <data name="AwakeMenu15" xml:space="preserve">
+    <value>保持唤醒 15 分钟</value>
+  </data>
+  <data name="AwakeMenu240" xml:space="preserve">
+    <value>保持唤醒 4 小时</value>
+  </data>
+  <data name="AwakeMenu480" xml:space="preserve">
+    <value>保持唤醒 8 小时</value>
+  </data>
+  <data name="AwakeMenuUntil" xml:space="preserve">
+    <value>保持唤醒到指定时间</value>
+  </data>
+  <data name="AwakeWhileProgram" xml:space="preserve">
+    <value>{0} 运行期间保持唤醒</value>
+  </data>
+  <data name="AwakeWhileSecond" xml:space="preserve">
+    <value>连接第二个屏幕期间保持唤醒</value>
+  </data>
+  <data name="AwakeWhileMains" xml:space="preserve">
+    <value>接通电源期间保持唤醒</value>
+  </data>
+  <data name="AwakeScreenTip" xml:space="preserve">
+    <value>屏幕可能会关闭</value>
+  </data>
+  <data name="AwakePausedTip" xml:space="preserve">
+    <value>已手动关闭，直到条件再次出现</value>
+  </data>
+  <data name="AwakeLowTip" xml:space="preserve">
+    <value>电池电量为 {0}% 或更低</value>
+  </data>
+  <data name="AwakePressHeader" xml:space="preserve">
+    <value>单击后保持唤醒</value>
+  </data>
+  <data name="AwakePressForever" xml:space="preserve">
+    <value>直到关闭</value>
+  </data>
+  <data name="AwakeHoursOnly" xml:space="preserve">
+    <value>{0} 小时</value>
+  </data>
+  <data name="AwakeScreenHeader" xml:space="preserve">
+    <value>允许屏幕关闭</value>
+  </data>
+  <data name="AwakeScreenHint" xml:space="preserve">
+    <value>计算机保持唤醒，屏幕会按 Windows 的设置关闭。此时聊天应用可能会将您显示为离开。</value>
+  </data>
+  <data name="AwakeTimeHeader" xml:space="preserve">
+    <value>在栏上显示剩余时间</value>
+  </data>
+  <data name="AwakeTimeHint" xml:space="preserve">
+    <value>在杯子旁显示小时和分钟；未设定结束时间时显示 ∞。</value>
+  </data>
+  <data name="AwakeBatteryHeader" xml:space="preserve">
+    <value>电量低时关闭</value>
+  </data>
+  <data name="AwakeBatteryNever" xml:space="preserve">
+    <value>不关闭</value>
+  </data>
+  <data name="AwakeBatteryHint" xml:space="preserve">
+    <value>仅在使用电池时生效。之后单击仍可重新开启。</value>
+  </data>
+  <data name="AwakeConditionsHeader" xml:space="preserve">
+    <value>按条件自动开启</value>
+  </data>
+  <data name="AwakeConditionsHint" xml:space="preserve">
+    <value>杯中的圆点表示某个条件正在让计算机保持唤醒；将指针悬停在上面可查看是哪一个。设置条件后，程序启动时杯子不再自动开启。</value>
+  </data>
+  <data name="AwakeProgramHeader" xml:space="preserve">
+    <value>程序运行期间</value>
+  </data>
+  <data name="AwakeProgramNone" xml:space="preserve">
+    <value>无程序</value>
+  </data>
+  <data name="AwakeProgramPick" xml:space="preserve">
+    <value>选择文件…</value>
+  </data>
+  <data name="AwakeSecondHeader" xml:space="preserve">
+    <value>连接第二个屏幕期间</value>
+  </data>
+  <data name="AwakeMainsHeader" xml:space="preserve">
+    <value>接通电源期间</value>
+  </data>
   <data name="MicOffTip" xml:space="preserve">
     <value>麦克风已静音 · 点击以取消静音</value>
   </data>
@@ -1724,6 +1841,39 @@
   <data name="ShortBoth" xml:space="preserve">
     <value>负载 + 温度</value>
   </data>
+  <data name="ShortActivity" xml:space="preserve">
+    <value>活动</value>
+  </data>
+  <data name="ShortRead" xml:space="preserve">
+    <value>读取</value>
+  </data>
+  <data name="ShortWrite" xml:space="preserve">
+    <value>写入</value>
+  </data>
+  <data name="ShortVram" xml:space="preserve">
+    <value>显存</value>
+  </data>
+  <data name="ShortVramClock" xml:space="preserve">
+    <value>显存频率</value>
+  </data>
+  <data name="ShortClock" xml:space="preserve">
+    <value>频率</value>
+  </data>
+  <data name="ShortPower" xml:space="preserve">
+    <value>功耗</value>
+  </data>
+  <data name="ShortFan" xml:space="preserve">
+    <value>风扇</value>
+  </data>
+  <data name="ShortFree" xml:space="preserve">
+    <value>可用</value>
+  </data>
+  <data name="ShortUsed" xml:space="preserve">
+    <value>已用</value>
+  </data>
+  <data name="ShortCommitted" xml:space="preserve">
+    <value>已提交</value>
+  </data>
   <data name="TempMissingRow" xml:space="preserve">
     <value>CPU 和内存温度</value>
   </data>
@@ -1804,6 +1954,24 @@
   </data>
   <data name="HistoryNothing" xml:space="preserve">
     <value>暂无数据。</value>
+  </data>
+  <data name="ProgramsProcessor" xml:space="preserve">
+    <value>处理器占用最高的程序</value>
+  </data>
+  <data name="ProgramsMemory" xml:space="preserve">
+    <value>内存占用最高的程序</value>
+  </data>
+  <data name="ProgramsCounting" xml:space="preserve">
+    <value>正在统计…</value>
+  </data>
+  <data name="ProgramsIdle" xml:space="preserve">
+    <value>没有程序在使用处理器。</value>
+  </data>
+  <data name="Uptime" xml:space="preserve">
+    <value>电脑已运行：{0}</value>
+  </data>
+  <data name="UptimeDays" xml:space="preserve">
+    <value>{0} 天 {1} 小时</value>
   </data>
   <data name="PartCatalog" xml:space="preserve">
     <value>目录</value>

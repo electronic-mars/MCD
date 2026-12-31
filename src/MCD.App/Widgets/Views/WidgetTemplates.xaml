@@ -305,6 +305,15 @@
             ContentTemplate="{StaticResource MetricTemplate}" />
     </DataTemplate>
 
+    <DataTemplate x:Key="mcd.reading" x:DataType="widgets:ReadingWidget">
+        <ContentControl
+            HorizontalAlignment="Center"
+            VerticalAlignment="Center"
+            IsTabStop="False"
+            Content="{x:Bind Front, Mode=OneWay}"
+            ContentTemplate="{StaticResource MetricTemplate}" />
+    </DataTemplate>
+
     <DataTemplate x:Key="mcd.device" x:DataType="widgets:DeviceWidget">
         <ContentControl
             HorizontalAlignment="Center"
@@ -607,7 +616,8 @@
     <!-- The microphone and the cup: one drawing, one press. Red is a second
          drawing laid over the first, so it follows the bar's theme. Written
          once; the microphone's key is the same template (see the dictionary's
-         code-behind). -->
+         code-behind). The dot inside the cup and the figure beside it are the
+         cup's alone, and are not there until it asks. -->
     <DataTemplate x:Key="mcd.awake" x:DataType="widgets:GlyphWidget">
         <widgets:HoverChip
             Button="True"
@@ -618,32 +628,57 @@
             Visibility="{x:Bind Shown, Mode=OneWay}">
             <ToolTipService.ToolTip>
                 <ToolTip Placement="Bottom">
-                    <TextBlock FontSize="13" Text="{x:Bind Detail, Mode=OneWay}" />
+                    <TextBlock
+                        FontSize="13"
+                        Text="{x:Bind Detail, Mode=OneWay}"
+                        TextWrapping="Wrap" />
                 </ToolTip>
             </ToolTipService.ToolTip>
-            <Viewbox
-                Width="{x:Bind IconSize, Mode=OneWay}"
-                Height="{x:Bind IconSize, Mode=OneWay}"
-                VerticalAlignment="Center">
-                <Canvas Width="24" Height="24">
-                    <Path
-                        Data="{x:Bind Icon, Mode=OneWay, Converter={StaticResource Icon}}"
-                        Opacity="{x:Bind Faded, Mode=OneWay}"
-                        Stroke="{ThemeResource TextFillColorPrimaryBrush}"
-                        StrokeEndLineCap="Round"
-                        StrokeLineJoin="Round"
-                        StrokeStartLineCap="Round"
-                        StrokeThickness="{x:Bind Stroke, Mode=OneWay}" />
-                    <Path
-                        Data="{x:Bind Icon, Mode=OneWay, Converter={StaticResource Icon}}"
-                        Opacity="{x:Bind Alert, Mode=OneWay}"
-                        Stroke="{ThemeResource McdCriticalBrush}"
-                        StrokeEndLineCap="Round"
-                        StrokeLineJoin="Round"
-                        StrokeStartLineCap="Round"
-                        StrokeThickness="{x:Bind Stroke, Mode=OneWay}" />
-                </Canvas>
-            </Viewbox>
+            <StackPanel
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Orientation="{x:Bind Orientation}">
+                <Viewbox
+                    Width="{x:Bind IconSize, Mode=OneWay}"
+                    Height="{x:Bind IconSize, Mode=OneWay}"
+                    VerticalAlignment="Center">
+                    <Canvas Width="24" Height="24">
+                        <Path
+                            Data="{x:Bind Icon, Mode=OneWay, Converter={StaticResource Icon}}"
+                            Opacity="{x:Bind Faded, Mode=OneWay}"
+                            Stroke="{ThemeResource TextFillColorPrimaryBrush}"
+                            StrokeEndLineCap="Round"
+                            StrokeLineJoin="Round"
+                            StrokeStartLineCap="Round"
+                            StrokeThickness="{x:Bind Stroke, Mode=OneWay}" />
+                        <Path
+                            Data="{x:Bind Icon, Mode=OneWay, Converter={StaticResource Icon}}"
+                            Opacity="{x:Bind Alert, Mode=OneWay}"
+                            Stroke="{ThemeResource McdCriticalBrush}"
+                            StrokeEndLineCap="Round"
+                            StrokeLineJoin="Round"
+                            StrokeStartLineCap="Round"
+                            StrokeThickness="{x:Bind Stroke, Mode=OneWay}" />
+                        <Ellipse
+                            Canvas.Left="6.8"
+                            Canvas.Top="12"
+                            Width="6"
+                            Height="6"
+                            Fill="{ThemeResource AccentTextFillColorPrimaryBrush}"
+                            Opacity="{x:Bind Marked, Mode=OneWay}" />
+                    </Canvas>
+                </Viewbox>
+                <TextBlock
+                    MinWidth="{x:Bind FigureWidth, Mode=OneWay}"
+                    MaxWidth="{x:Bind FigureWidth, Mode=OneWay}"
+                    Margin="{x:Bind FigureMargin, Mode=OneWay}"
+                    VerticalAlignment="Center"
+                    HorizontalTextAlignment="Center"
+                    FontSize="{x:Bind FigureSize, Mode=OneWay}"
+                    Foreground="{ThemeResource TextFillColorPrimaryBrush}"
+                    Text="{x:Bind Figure, Mode=OneWay}"
+                    Visibility="{x:Bind FigureShown, Mode=OneWay}" />
+            </StackPanel>
         </widgets:HoverChip>
     </DataTemplate>
 

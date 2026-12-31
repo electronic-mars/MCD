@@ -56,6 +56,17 @@ public static class Readable
         _ => Round(value) + " " + unit,
     };
 
+    /// <summary>A figure in this unit as long as it usually gets, for the room kept for it.</summary>
+    public static string Widest(string unit) => unit switch
+    {
+        "B/s" => "888 MB/s",
+        "B" => "88.8 GB",
+        "GHz" => "8.8 GHz",
+        "MHz" or "RPM" => "8888 " + unit,
+        "%" or "W" or "\u00b0C" => "99 " + unit,
+        _ => "888 " + unit,
+    };
+
     private static string Round(double value) =>
         value.ToString("F0", CultureInfo.InvariantCulture);
 

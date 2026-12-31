@@ -320,6 +320,15 @@
   <data name="UndoOptions" xml:space="preserve">
     <value>změna možností widgetu</value>
   </data>
+  <data name="UndoWidgetShown" xml:space="preserve">
+    <value>zobrazení: {0}</value>
+  </data>
+  <data name="UndoWidgetHidden" xml:space="preserve">
+    <value>skrytí: {0}</value>
+  </data>
+  <data name="UndoWidgetReset" xml:space="preserve">
+    <value>obnovení nastavení widgetu</value>
+  </data>
   <data name="UndoRemovedOne" xml:space="preserve">
     <value>odebrání widgetu</value>
   </data>
@@ -562,6 +571,9 @@
   </data>
   <data name="WidgetOptions" xml:space="preserve">
     <value>Nastavení widgetu</value>
+  </data>
+  <data name="WidgetReset" xml:space="preserve">
+    <value>Obnovit výchozí</value>
   </data>
   <data name="RemoveRow" xml:space="preserve">
     <value>Odebrat z panelu</value>
@@ -872,6 +884,24 @@
   <data name="ListRemove" xml:space="preserve">
     <value>Odebrat z panelu</value>
   </data>
+  <data name="ListHide" xml:space="preserve">
+    <value>Skrýt, místo a nastavení zůstanou</value>
+  </data>
+  <data name="ListShow" xml:space="preserve">
+    <value>Zobrazit na liště</value>
+  </data>
+  <data name="ListHidden" xml:space="preserve">
+    <value>Skryto</value>
+  </data>
+  <data name="ListLoad" xml:space="preserve">
+    <value>zatížení</value>
+  </data>
+  <data name="ListTemperature" xml:space="preserve">
+    <value>teplota</value>
+  </data>
+  <data name="ListBoth" xml:space="preserve">
+    <value>zatížení a teplota</value>
+  </data>
   <data name="ListEmpty" xml:space="preserve">
     <value>Tento panel nemá žádné widgety.</value>
   </data>
@@ -931,6 +961,12 @@
   </data>
   <data name="SensorRename.[using:Microsoft.UI.Xaml.Controls]ToolTipService/ToolTip" xml:space="preserve">
     <value>Přejmenovat tuto hodnotu.</value>
+  </data>
+  <data name="SensorToBar.AutomationProperties.Name" xml:space="preserve">
+    <value>Přidat na lištu</value>
+  </data>
+  <data name="SensorToBar.[using:Microsoft.UI.Xaml.Controls]ToolTipService/ToolTip" xml:space="preserve">
+    <value>Přidat na lištu.</value>
   </data>
   <data name="ForgetRow" xml:space="preserve">
     <value>Odebrat tuto obrazovku</value>
@@ -1553,6 +1589,87 @@
   <data name="AwakeSummaryOff" xml:space="preserve">
     <value>Počítač může přejít do režimu spánku</value>
   </data>
+  <data name="AwakeMenu15" xml:space="preserve">
+    <value>Udržet vzhůru 15 minut</value>
+  </data>
+  <data name="AwakeMenu240" xml:space="preserve">
+    <value>Udržet vzhůru čtyři hodiny</value>
+  </data>
+  <data name="AwakeMenu480" xml:space="preserve">
+    <value>Udržet vzhůru osm hodin</value>
+  </data>
+  <data name="AwakeMenuUntil" xml:space="preserve">
+    <value>Udržet vzhůru do určitého času</value>
+  </data>
+  <data name="AwakeWhileProgram" xml:space="preserve">
+    <value>Vzhůru, dokud běží {0}</value>
+  </data>
+  <data name="AwakeWhileSecond" xml:space="preserve">
+    <value>Vzhůru, dokud je připojena druhá obrazovka</value>
+  </data>
+  <data name="AwakeWhileMains" xml:space="preserve">
+    <value>Vzhůru, dokud je počítač napájen ze sítě</value>
+  </data>
+  <data name="AwakeScreenTip" xml:space="preserve">
+    <value>Obrazovka se může vypnout</value>
+  </data>
+  <data name="AwakePausedTip" xml:space="preserve">
+    <value>Vypnuto ručně, dokud podmínka nenastane znovu</value>
+  </data>
+  <data name="AwakeLowTip" xml:space="preserve">
+    <value>Baterie je na {0} % nebo níže</value>
+  </data>
+  <data name="AwakePressHeader" xml:space="preserve">
+    <value>Kliknutí udrží počítač vzhůru</value>
+  </data>
+  <data name="AwakePressForever" xml:space="preserve">
+    <value>Do vypnutí</value>
+  </data>
+  <data name="AwakeHoursOnly" xml:space="preserve">
+    <value>{0} h</value>
+  </data>
+  <data name="AwakeScreenHeader" xml:space="preserve">
+    <value>Povolit vypnutí obrazovky</value>
+  </data>
+  <data name="AwakeScreenHint" xml:space="preserve">
+    <value>Počítač zůstane vzhůru a obrazovka zhasne podle nastavení Windows. Chatovací aplikace vás pak mohou zobrazit jako pryč.</value>
+  </data>
+  <data name="AwakeTimeHeader" xml:space="preserve">
+    <value>Zobrazit na liště zbývající čas</value>
+  </data>
+  <data name="AwakeTimeHint" xml:space="preserve">
+    <value>Hodiny a minuty vedle šálku, nebo ∞, když není nastaven konec.</value>
+  </data>
+  <data name="AwakeBatteryHeader" xml:space="preserve">
+    <value>Vypnout při slabé baterii</value>
+  </data>
+  <data name="AwakeBatteryNever" xml:space="preserve">
+    <value>Nevypínat</value>
+  </data>
+  <data name="AwakeBatteryHint" xml:space="preserve">
+    <value>Jen při napájení z baterie. Kliknutím ho znovu zapnete.</value>
+  </data>
+  <data name="AwakeConditionsHeader" xml:space="preserve">
+    <value>Zapínat samočinně</value>
+  </data>
+  <data name="AwakeConditionsHint" xml:space="preserve">
+    <value>Tečka v šálku znamená, že počítač drží vzhůru některá podmínka; která, zjistíte najetím myší. Je-li podmínka nastavena, šálek se už při spuštění programu nezapne.</value>
+  </data>
+  <data name="AwakeProgramHeader" xml:space="preserve">
+    <value>Dokud běží program</value>
+  </data>
+  <data name="AwakeProgramNone" xml:space="preserve">
+    <value>Žádný program</value>
+  </data>
+  <data name="AwakeProgramPick" xml:space="preserve">
+    <value>Vybrat soubor…</value>
+  </data>
+  <data name="AwakeSecondHeader" xml:space="preserve">
+    <value>Dokud je připojena druhá obrazovka</value>
+  </data>
+  <data name="AwakeMainsHeader" xml:space="preserve">
+    <value>Dokud je počítač napájen ze sítě</value>
+  </data>
   <data name="MicOffTip" xml:space="preserve">
     <value>Mikrofon je ztlumený · Kliknutím zrušíte ztlumení</value>
   </data>
@@ -1724,6 +1841,39 @@
   <data name="ShortBoth" xml:space="preserve">
     <value>Zátěž+tepl.</value>
   </data>
+  <data name="ShortActivity" xml:space="preserve">
+    <value>Aktivita</value>
+  </data>
+  <data name="ShortRead" xml:space="preserve">
+    <value>Čtení</value>
+  </data>
+  <data name="ShortWrite" xml:space="preserve">
+    <value>Zápis</value>
+  </data>
+  <data name="ShortVram" xml:space="preserve">
+    <value>VRAM</value>
+  </data>
+  <data name="ShortVramClock" xml:space="preserve">
+    <value>Takt VRAM</value>
+  </data>
+  <data name="ShortClock" xml:space="preserve">
+    <value>Takt</value>
+  </data>
+  <data name="ShortPower" xml:space="preserve">
+    <value>Příkon</value>
+  </data>
+  <data name="ShortFan" xml:space="preserve">
+    <value>Ventilátor</value>
+  </data>
+  <data name="ShortFree" xml:space="preserve">
+    <value>Volná</value>
+  </data>
+  <data name="ShortUsed" xml:space="preserve">
+    <value>Využitá</value>
+  </data>
+  <data name="ShortCommitted" xml:space="preserve">
+    <value>Přidělená</value>
+  </data>
   <data name="TempMissingRow" xml:space="preserve">
     <value>Teplota CPU a paměti</value>
   </data>
@@ -1804,6 +1954,24 @@
   </data>
   <data name="HistoryNothing" xml:space="preserve">
     <value>Zatím žádná data.</value>
+  </data>
+  <data name="ProgramsProcessor" xml:space="preserve">
+    <value>Nejvíce vytěžují procesor</value>
+  </data>
+  <data name="ProgramsMemory" xml:space="preserve">
+    <value>Zabírají nejvíce paměti</value>
+  </data>
+  <data name="ProgramsCounting" xml:space="preserve">
+    <value>Počítá se…</value>
+  </data>
+  <data name="ProgramsIdle" xml:space="preserve">
+    <value>Procesor nic nevytěžuje.</value>
+  </data>
+  <data name="Uptime" xml:space="preserve">
+    <value>Počítač běží: {0}</value>
+  </data>
+  <data name="UptimeDays" xml:space="preserve">
+    <value>{0} d {1} h</value>
   </data>
   <data name="PartCatalog" xml:space="preserve">
     <value>Katalog</value>

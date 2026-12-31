@@ -426,6 +426,13 @@ public sealed record WidgetConfig
     /// </remarks>
     public int Cell { get; init; } = -1;
 
+    /// <summary>
+    /// Kept with its place and its settings, and not drawn: what somebody
+    /// presses to see how the bar looks without it.
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public bool Hidden { get; init; }
+
     /// <summary>Opaque to everything but the widget that owns it.</summary>
     public JsonElement? Config { get; init; }
 

@@ -76,6 +76,27 @@ public sealed class SensorNames(ImmutableDictionary<string, string> chosen)
     public static string Plain(SensorDescriptor sensor) =>
         Known(sensor)?.Name ?? Tidy(sensor.Label);
 
+    /// <summary>
+    /// The name where its part is already said - by the icon on the bar, by
+    /// the heading in the gallery.
+    /// </summary>
+    public static string Short(SensorDescriptor sensor) => (sensor.Group, sensor.Kind, Slot(sensor.Key)) switch
+    {
+        (HardwareGroup.Storage, SensorKind.Load, _) => Loc.Tr("ShortActivity", "Activity"),
+        (HardwareGroup.Storage, SensorKind.BytesPerSecond, "read") => Loc.Tr("ShortRead", "Read"),
+        (HardwareGroup.Storage, SensorKind.BytesPerSecond, "write") => Loc.Tr("ShortWrite", "Write"),
+        (HardwareGroup.Gpu, SensorKind.Load, "vram") => Loc.Tr("ShortVram", "VRAM"),
+        (HardwareGroup.Gpu, SensorKind.Clock, "memory") => Loc.Tr("ShortVramClock", "VRAM clock"),
+        (HardwareGroup.Gpu or HardwareGroup.Cpu, SensorKind.Clock, "core" or "clock") => Loc.Tr("ShortClock", "Clock"),
+        (_, SensorKind.Power, _) => Loc.Tr("ShortPower", "Power"),
+        (_, SensorKind.Fan, _) => Loc.Tr("ShortFan", "Fan"),
+        (HardwareGroup.Memory, SensorKind.Bytes, "free") => Loc.Tr("ShortFree", "Free"),
+        (HardwareGroup.Memory, SensorKind.Bytes, "used") => Loc.Tr("ShortUsed", "In use"),
+        (HardwareGroup.Memory, SensorKind.Load, "commit") => Loc.Tr("ShortCommitted", "Committed"),
+        (HardwareGroup.Memory, SensorKind.Bytes, "commit-used") => Loc.Tr("ShortCommitted", "Committed"),
+        _ => Plain(sensor),
+    };
+
     /// <summary>What this reading means, in a sentence.</summary>
     public static string Explain(SensorDescriptor sensor) =>
         Known(sensor)?.Note ?? General(sensor.Kind);
@@ -262,7 +283,7 @@ public sealed class SensorNames(ImmutableDictionary<string, string> chosen)
     };
 
     /// <summary>The last part of a key: which of a part's readings this is.</summary>
-    private static string Slot(SensorKey key)
+    internal static string Slot(SensorKey key)
     {
         string value = key.Value;
         int cut = value.LastIndexOf('/');

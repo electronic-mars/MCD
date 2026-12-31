@@ -46,6 +46,43 @@ public sealed class SettingsServiceTests : IDisposable
     }
 
     [Fact]
+    public void AHiddenWidgetStaysHiddenAndAnOldFileHidesNothing()
+    {
+        using (SettingsService first = Open())
+        {
+            first.Commit(
+                first.Current with
+                {
+                    Monitors =
+                    [
+                        new MonitorConfig
+                        {
+                            StableId = "x",
+                            Widgets =
+                            [
+                                WidgetConfig.New("mcd.clock") with { Hidden = true, Cell = 7 },
+                                WidgetConfig.New("mcd.sound"),
+                            ],
+                        },
+                    ],
+                },
+                WriteReason.UserAction);
+
+            first.Flush();
+        }
+
+        // Said only of the one that is: a file without the word, which is
+        // every file written before there was one, hides nothing.
+        Config().Split("\"hidden\"").Length.ShouldBe(2);
+
+        using SettingsService second = Open();
+
+        second.Current.Monitors.Single().Widgets
+            .Select(w => (w.TypeId, w.Hidden, w.Cell))
+            .ShouldBe([("mcd.clock", true, 7), ("mcd.sound", false, -1)]);
+    }
+
+    [Fact]
     public void EnumsAreStoredByNameSoTheFileStaysReadable()
     {
         using (SettingsService service = Open())

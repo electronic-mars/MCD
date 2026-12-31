@@ -41,4 +41,31 @@ public sealed class KeepAwakeTests
         SpinWait.SpinUntil(() => !KeepAwake.On, TimeSpan.FromSeconds(5)).ShouldBeTrue();
         KeepAwake.Until.ShouldBeNull();
     }
+
+    [Fact]
+    public void AConditionFillsItAndSettingsWrittenAgainDoNotRefillIt()
+    {
+        string self = Path.GetFileName(Environment.ProcessPath!);
+        var rules = new AwakeRules { Programs = [self] };
+
+        try
+        {
+            KeepAwake.Follow(rules);
+            SpinWait.SpinUntil(() => KeepAwake.On, TimeSpan.FromSeconds(5)).ShouldBeTrue();
+            KeepAwake.State.Because.ShouldBe(AwakeReasons.Program);
+            KeepAwake.Running.ShouldBe(self);
+
+            KeepAwake.Stop();
+            KeepAwake.Follow(rules with { ScreenMayRest = true });
+            Thread.Sleep(300);
+            KeepAwake.On.ShouldBeFalse();
+        }
+        finally
+        {
+            KeepAwake.Follow(new AwakeRules());
+            KeepAwake.Stop();
+        }
+
+        SpinWait.SpinUntil(() => !KeepAwake.On, TimeSpan.FromSeconds(5)).ShouldBeTrue();
+    }
 }

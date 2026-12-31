@@ -320,6 +320,15 @@
   <data name="UndoOptions" xml:space="preserve">
     <value>ウィジェット設定の変更</value>
   </data>
+  <data name="UndoWidgetShown" xml:space="preserve">
+    <value>{0}の表示</value>
+  </data>
+  <data name="UndoWidgetHidden" xml:space="preserve">
+    <value>{0}の非表示</value>
+  </data>
+  <data name="UndoWidgetReset" xml:space="preserve">
+    <value>ウィジェットを既定に戻す操作</value>
+  </data>
   <data name="UndoRemovedOne" xml:space="preserve">
     <value>ウィジェットの削除</value>
   </data>
@@ -562,6 +571,9 @@
   </data>
   <data name="WidgetOptions" xml:space="preserve">
     <value>ウィジェット設定</value>
+  </data>
+  <data name="WidgetReset" xml:space="preserve">
+    <value>既定に戻す</value>
   </data>
   <data name="RemoveRow" xml:space="preserve">
     <value>バーから削除</value>
@@ -872,6 +884,24 @@
   <data name="ListRemove" xml:space="preserve">
     <value>バーから削除</value>
   </data>
+  <data name="ListHide" xml:space="preserve">
+    <value>非表示にする（位置と設定は保持）</value>
+  </data>
+  <data name="ListShow" xml:space="preserve">
+    <value>バーに表示</value>
+  </data>
+  <data name="ListHidden" xml:space="preserve">
+    <value>非表示</value>
+  </data>
+  <data name="ListLoad" xml:space="preserve">
+    <value>使用率</value>
+  </data>
+  <data name="ListTemperature" xml:space="preserve">
+    <value>温度</value>
+  </data>
+  <data name="ListBoth" xml:space="preserve">
+    <value>使用率と温度</value>
+  </data>
   <data name="ListEmpty" xml:space="preserve">
     <value>このバーにウィジェットはありません。</value>
   </data>
@@ -931,6 +961,12 @@
   </data>
   <data name="SensorRename.[using:Microsoft.UI.Xaml.Controls]ToolTipService/ToolTip" xml:space="preserve">
     <value>この測定値名を変更します。</value>
+  </data>
+  <data name="SensorToBar.AutomationProperties.Name" xml:space="preserve">
+    <value>バーに追加</value>
+  </data>
+  <data name="SensorToBar.[using:Microsoft.UI.Xaml.Controls]ToolTipService/ToolTip" xml:space="preserve">
+    <value>バーに追加します。</value>
   </data>
   <data name="ForgetRow" xml:space="preserve">
     <value>この画面を削除</value>
@@ -1553,6 +1589,87 @@
   <data name="AwakeSummaryOff" xml:space="preserve">
     <value>コンピューターはスリープ可能です</value>
   </data>
+  <data name="AwakeMenu15" xml:space="preserve">
+    <value>15 分間スリープを防止</value>
+  </data>
+  <data name="AwakeMenu240" xml:space="preserve">
+    <value>4 時間スリープを防止</value>
+  </data>
+  <data name="AwakeMenu480" xml:space="preserve">
+    <value>8 時間スリープを防止</value>
+  </data>
+  <data name="AwakeMenuUntil" xml:space="preserve">
+    <value>指定時刻までスリープを防止</value>
+  </data>
+  <data name="AwakeWhileProgram" xml:space="preserve">
+    <value>{0} の実行中はスリープを防止</value>
+  </data>
+  <data name="AwakeWhileSecond" xml:space="preserve">
+    <value>2 台目の画面の接続中はスリープを防止</value>
+  </data>
+  <data name="AwakeWhileMains" xml:space="preserve">
+    <value>電源に接続中はスリープを防止</value>
+  </data>
+  <data name="AwakeScreenTip" xml:space="preserve">
+    <value>画面はオフになることがあります</value>
+  </data>
+  <data name="AwakePausedTip" xml:space="preserve">
+    <value>手動でオフにしました。次に条件が成立するまで無効です</value>
+  </data>
+  <data name="AwakeLowTip" xml:space="preserve">
+    <value>バッテリー残量が {0}% 以下です</value>
+  </data>
+  <data name="AwakePressHeader" xml:space="preserve">
+    <value>クリックでスリープを防止する時間</value>
+  </data>
+  <data name="AwakePressForever" xml:space="preserve">
+    <value>オフにするまで</value>
+  </data>
+  <data name="AwakeHoursOnly" xml:space="preserve">
+    <value>{0} 時間</value>
+  </data>
+  <data name="AwakeScreenHeader" xml:space="preserve">
+    <value>画面が消えるのを許可</value>
+  </data>
+  <data name="AwakeScreenHint" xml:space="preserve">
+    <value>コンピューターはスリープせず、画面は Windows の設定どおりに消えます。その間、チャットアプリで離席中と表示されることがあります。</value>
+  </data>
+  <data name="AwakeTimeHeader" xml:space="preserve">
+    <value>残り時間をバーに表示</value>
+  </data>
+  <data name="AwakeTimeHint" xml:space="preserve">
+    <value>カップの横に時間と分を表示します。終了時刻がないときは ∞ です。</value>
+  </data>
+  <data name="AwakeBatteryHeader" xml:space="preserve">
+    <value>バッテリー残量が少ないときにオフ</value>
+  </data>
+  <data name="AwakeBatteryNever" xml:space="preserve">
+    <value>オフにしない</value>
+  </data>
+  <data name="AwakeBatteryHint" xml:space="preserve">
+    <value>バッテリー駆動中のみ。その後もクリックで再びオンにできます。</value>
+  </data>
+  <data name="AwakeConditionsHeader" xml:space="preserve">
+    <value>条件で自動的にオン</value>
+  </data>
+  <data name="AwakeConditionsHint" xml:space="preserve">
+    <value>カップの中の点は、条件によってスリープを防止していることを示します。どの条件かはポインターを合わせると表示されます。条件を設定すると、プログラムの起動時にカップが自動でオンになることはありません。</value>
+  </data>
+  <data name="AwakeProgramHeader" xml:space="preserve">
+    <value>プログラムの実行中</value>
+  </data>
+  <data name="AwakeProgramNone" xml:space="preserve">
+    <value>プログラムなし</value>
+  </data>
+  <data name="AwakeProgramPick" xml:space="preserve">
+    <value>ファイルを選択…</value>
+  </data>
+  <data name="AwakeSecondHeader" xml:space="preserve">
+    <value>2 台目の画面の接続中</value>
+  </data>
+  <data name="AwakeMainsHeader" xml:space="preserve">
+    <value>電源に接続中</value>
+  </data>
   <data name="MicOffTip" xml:space="preserve">
     <value>マイクがミュートです · クリックしてミュート解除</value>
   </data>
@@ -1724,6 +1841,39 @@
   <data name="ShortBoth" xml:space="preserve">
     <value>負荷 + 温度</value>
   </data>
+  <data name="ShortActivity" xml:space="preserve">
+    <value>使用率</value>
+  </data>
+  <data name="ShortRead" xml:space="preserve">
+    <value>読み取り</value>
+  </data>
+  <data name="ShortWrite" xml:space="preserve">
+    <value>書き込み</value>
+  </data>
+  <data name="ShortVram" xml:space="preserve">
+    <value>VRAM</value>
+  </data>
+  <data name="ShortVramClock" xml:space="preserve">
+    <value>VRAM速度</value>
+  </data>
+  <data name="ShortClock" xml:space="preserve">
+    <value>クロック</value>
+  </data>
+  <data name="ShortPower" xml:space="preserve">
+    <value>電力</value>
+  </data>
+  <data name="ShortFan" xml:space="preserve">
+    <value>ファン</value>
+  </data>
+  <data name="ShortFree" xml:space="preserve">
+    <value>空き</value>
+  </data>
+  <data name="ShortUsed" xml:space="preserve">
+    <value>使用中</value>
+  </data>
+  <data name="ShortCommitted" xml:space="preserve">
+    <value>コミット済み</value>
+  </data>
   <data name="TempMissingRow" xml:space="preserve">
     <value>CPU およびメモリ温度</value>
   </data>
@@ -1804,6 +1954,24 @@
   </data>
   <data name="HistoryNothing" xml:space="preserve">
     <value>データがありません。</value>
+  </data>
+  <data name="ProgramsProcessor" xml:space="preserve">
+    <value>プロセッサの使用率が高いアプリ</value>
+  </data>
+  <data name="ProgramsMemory" xml:space="preserve">
+    <value>メモリの使用量が多いアプリ</value>
+  </data>
+  <data name="ProgramsCounting" xml:space="preserve">
+    <value>計測中…</value>
+  </data>
+  <data name="ProgramsIdle" xml:space="preserve">
+    <value>プロセッサを使用しているアプリはありません。</value>
+  </data>
+  <data name="Uptime" xml:space="preserve">
+    <value>コンピューターの稼働時間: {0}</value>
+  </data>
+  <data name="UptimeDays" xml:space="preserve">
+    <value>{0} 日 {1} 時間</value>
   </data>
   <data name="PartCatalog" xml:space="preserve">
     <value>カタログ</value>

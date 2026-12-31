@@ -13,6 +13,7 @@ using Mcd.Sensors.Host;
 using Mcd.Sensors.Providers;
 using Microsoft.Extensions.Logging;
 using Mcd.Interop.AppBar;
+using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Input;
@@ -87,6 +88,7 @@ public sealed partial class SettingsWindow : Window
         _onExit = onExit;
 
         InitializeComponent();
+        Pages.ViewChanged += (_, _) => _follow?.Invoke();
 
         SystemBackdrop = null;
 
@@ -130,6 +132,7 @@ public sealed partial class SettingsWindow : Window
         _refresh.Interval = TimeSpan.FromSeconds(1);
         _refresh.Tick += (_, _) => Tick();
         Closed += (_, _) => _refresh.Stop();
+        Closed += (_, _) => _picture?.Dispose();
 
         _toast = DispatcherQueue.CreateTimer();
         _toast.Interval = TimeSpan.FromSeconds(5);
@@ -443,12 +446,18 @@ public sealed partial class SettingsWindow : Window
         // widget.
         if (widgetId is not null)
         {
-            DispatcherQueue.TryEnqueue(() => _inspectorAt?.StartBringIntoView(
-                new BringIntoViewOptions { VerticalAlignmentRatio = 0.15 }));
+            DispatcherQueue.TryEnqueue(() =>
+            {
+                // Laid out first: whether the settings stand beside the list
+                // or under it is known only then.
+                Pages.UpdateLayout();
+                (_inspectorAt ?? _chosenLine)?.StartBringIntoView(
+                    new BringIntoViewOptions { VerticalAlignmentRatio = 0.15 });
+            });
         }
     }
 
-    /// <summary>The heading of the chosen widget's own settings, to scroll to.</summary>
+    /// <summary>The chosen widget's own settings, to scroll to while they are under the list.</summary>
     private FrameworkElement? _inspectorAt;
 
     /// <summary>
@@ -466,6 +475,14 @@ public sealed partial class SettingsWindow : Window
 
         bool foot = tag.EndsWith('!');
         string wanted = foot ? tag[..^1] : tag;
+
+        // "widgets#1:7" also chooses the seventh widget of the list.
+        if (wanted.Split(':') is [var before, var line] && int.TryParse(line, out int nth) && Dock() is { } dock)
+        {
+            wanted = before;
+            _selectedId = InOrder(dock).ElementAtOrDefault(nth - 1)?.InstanceId;
+            ShowWidgets();
+        }
 
         // "widgets#2" opens the widgets page at its third part.
         if (wanted.Split('#') is [var page, var which] && int.TryParse(which, out int index))
@@ -1718,12 +1735,17 @@ public sealed partial class SettingsWindow : Window
     /// <remarks>
     /// A page of its own because it is the part that grows. Every new kind of
     /// widget lands in this list, and the settings of whichever one is chosen
-    /// land under it; both were sitting in the middle of the page about where
+    /// land beside it; both were sitting in the middle of the page about where
     /// the bar sits, which made that page jump in height whenever somebody
     /// pointed at a widget on the screen.
     /// </remarks>
     private void ShowWidgets()
     {
+        // Before anything is taken off the page. Asking the machine what it
+        // has lets waiting events in, and a click that builds this page from
+        // inside the asking would leave it on the page twice.
+        _offers = [.. WidgetCatalog.Offers(_sensors)];
+
         Braun.Theme = Root.ActualTheme;
         ShowParts();
 
@@ -1866,24 +1888,102 @@ public sealed partial class SettingsWindow : Window
         });
 
         // ------------------------------------------------------------ contents
-        OnBarBody.Children.Add(Braun.Heading("List", Loc.Tr("GalleryTitle", "On the bar")));
-
-        OnBarBody.Children.Add(BarList(dock));
-
-        // ------------------------------------------------------- chosen widget
-        if (Inspector() is { } inspector)
+        // One is always chosen, the first until somebody chooses another: the
+        // right-hand column is where a widget's picture and settings are, and
+        // it is there from the start rather than appearing under a press.
+        if (dock.Widgets.All(w => w.InstanceId != _selectedId))
         {
-            _inspectorAt = Braun.Heading("Sliders", _inspectorName);
+            _selectedId = InOrder(dock).FirstOrDefault()?.InstanceId;
+        }
 
-            OnBarBody.Children.Add(_inspectorAt);
-            OnBarBody.Children.Add(inspector);
-        }
-        else
-        {
-            _inspectorAt = null;
-        }
+        _barList = new Border { Child = BarList(dock) };
+
+        var left = new StackPanel();
+        left.Children.Add(Braun.Heading("List", Loc.Tr("GalleryTitle", "On the bar")));
+        left.Children.Add(_barList);
+
+        OnBarBody.Children.Add(Inspector(dock) is { } inspector ? Beside(left, inspector) : left);
     }
 
+    /// <summary>
+    /// The list of a bar's widgets and the settings of the chosen one: side by
+    /// side, or one under the other where there is no width for two.
+    /// </summary>
+    /// <remarks>
+    /// The right-hand column comes along as the page is scrolled. A bar holds
+    /// twenty widgets, and the settings of one chosen at the foot of the list
+    /// would otherwise change out of sight, above the top of the window.
+    /// </remarks>
+    private Grid Beside(FrameworkElement list, FrameworkElement chosen)
+    {
+        const double Both = 560;
+
+        var grid = new Grid { ColumnSpacing = 14 };
+        grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(9, GridUnitType.Star) });
+        grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(10, GridUnitType.Star) });
+        grid.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+        grid.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+
+        var slide = new TranslateTransform();
+        chosen.RenderTransform = slide;
+        chosen.VerticalAlignment = VerticalAlignment.Top;
+        grid.Children.Add(list);
+        grid.Children.Add(chosen);
+
+        bool both = true;
+
+        void Follow()
+        {
+            if (!grid.IsLoaded || !both)
+            {
+                slide.Y = 0;
+                return;
+            }
+
+            double above = Pages.Padding.Top - grid.TransformToVisual(Pages).TransformPoint(new Windows.Foundation.Point(0, 0)).Y;
+            slide.Y = Math.Clamp(above, 0, Math.Max(0, grid.ActualHeight - chosen.ActualHeight));
+        }
+
+        void Lay()
+        {
+            both = grid.ActualWidth >= Both;
+            Grid.SetColumnSpan(list, both ? 1 : 2);
+            Grid.SetColumnSpan(chosen, both ? 1 : 2);
+            Grid.SetColumn(chosen, both ? 1 : 0);
+            Grid.SetRow(chosen, both ? 0 : 1);
+            _inspectorAt = both ? null : chosen;
+            Follow();
+        }
+
+        grid.Loaded += (_, _) => Follow();
+        grid.SizeChanged += (_, _) => Lay();
+        chosen.SizeChanged += (_, _) => Follow();
+        _follow = Follow;
+
+        return grid;
+    }
+
+    /// <summary>Keeps the chosen widget's settings in sight as the page is scrolled.</summary>
+    private Action? _follow;
+
+    /// <summary>What can be put on a bar, as it stood when the page was built.</summary>
+    private IReadOnlyList<WidgetOffer> _offers = [];
+
+    /// <summary>What holds the list of the bar's widgets, to put a fresh list in.</summary>
+    private Border _barList = new();
+
+    /// <summary>The line of the chosen widget, to scroll to.</summary>
+    private FrameworkElement? _chosenLine;
+
+    /// <summary>A bar's widgets as they stand on it, near end first.</summary>
+    private static List<WidgetConfig> InOrder(MonitorConfig dock) =>
+    [
+        .. dock.Widgets
+            .Select((w, i) => (Widget: w, Index: i))
+            .OrderBy(x => x.Widget.Cell < 0 ? int.MaxValue : x.Widget.Cell)
+            .ThenBy(x => x.Index)
+            .Select(x => x.Widget)
+    ];
 
     /// <summary>
     /// Fills the page about the programs pinned to the chosen bar.
@@ -2435,14 +2535,7 @@ public sealed partial class SettingsWindow : Window
     /// </remarks>
     private FrameworkElement BarList(MonitorConfig dock)
     {
-        List<WidgetConfig> order =
-        [
-            .. dock.Widgets
-                .Select((w, i) => (Widget: w, Index: i))
-                .OrderBy(x => x.Widget.Cell < 0 ? int.MaxValue : x.Widget.Cell)
-                .ThenBy(x => x.Index)
-                .Select(x => x.Widget)
-        ];
+        List<WidgetConfig> order = InOrder(dock);
 
         var rows = new List<FrameworkElement?>();
 
@@ -2474,12 +2567,13 @@ public sealed partial class SettingsWindow : Window
                 called = $"{called} \u00b7 {seen[called]}";
             }
 
-            var line = new Grid { ColumnSpacing = 6, Padding = new Thickness(13, 7, 13, 7) };
+            var line = new Grid { ColumnSpacing = 10, Padding = new Thickness(13, 7, 13, 7), MinHeight = 40 };
+            line.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
             line.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
             line.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
-            line.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
-            line.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
-            line.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+
+            Brush ink = entry.Hidden ? Braun.Tx3 : Braun.Tx;
+            line.Children.Add(Braun.Glyph(IconOf(entry), 16, ink));
 
             var name = new TextBlock
             {
@@ -2491,22 +2585,21 @@ public sealed partial class SettingsWindow : Window
                 Text = called,
                 FontSize = 14,
                 VerticalAlignment = VerticalAlignment.Center,
-                Foreground = Braun.Tx,
-                TextTrimming = TextTrimming.CharacterEllipsis,
+                Foreground = ink,
+                TextWrapping = TextWrapping.Wrap,
             };
 
-            // A handle at the head of the line: the mark of a row that can be
-            // taken hold of, which these can.
-            var lead = new StackPanel
+            Grid.SetColumn(name, 1);
+            line.Children.Add(name);
+
+            // Seen without pointing at the row: this one is not on the bar.
+            if (entry.Hidden)
             {
-                Orientation = Orientation.Horizontal,
-                Spacing = 8,
-                VerticalAlignment = VerticalAlignment.Center,
-            };
-
-            lead.Children.Add(Braun.Glyph("List", 12, Braun.Tx3));
-            lead.Children.Add(name);
-            line.Children.Add(lead);
+                Viewbox mark = Braun.Glyph("ViewOff", 15, Braun.Tx3);
+                ToolTipService.SetToolTip(mark, Loc.Tr("ListHidden", "Hidden"));
+                Grid.SetColumn(mark, 2);
+                line.Children.Add(mark);
+            }
 
             Button Small(string glyph, string tip, Action click, bool danger = false)
             {
@@ -2525,6 +2618,7 @@ public sealed partial class SettingsWindow : Window
                 };
 
                 ToolTipService.SetToolTip(button, tip);
+                AutomationProperties.SetName(button, tip);
                 button.Click += (_, _) => click();
 
                 return button;
@@ -2543,37 +2637,54 @@ public sealed partial class SettingsWindow : Window
             up.IsEnabled = at > 0 && entry.Cell >= 0 && order[at - 1].Cell >= 0;
             down.IsEnabled = at < order.Count - 1 && entry.Cell >= 0 && order[at + 1].Cell >= 0;
 
-            Grid.SetColumn(up, 2);
-            Grid.SetColumn(down, 3);
-            line.Children.Add(up);
-            line.Children.Add(down);
-
             Button off = Small(
                 "Delete",
                 Loc.Tr("ListRemove", "Remove from bar"),
                 () => TakeOff(entry, Removing(called)),
                 danger: false);
 
-            Grid.SetColumn(off, 4);
-            line.Children.Add(off);
+            Button eye = Small(
+                entry.Hidden ? "ViewOff" : "View",
+                entry.Hidden ? Loc.Tr("ListShow", "Show on the bar") : Loc.Tr("ListHide", "Hide, keeping its place and settings"),
+                () => Hide(where, entry, called));
 
-            // The three buttons appear when the row is pointed at or when the
-            // keyboard reaches them - twelve rows of three always-lit keys,
-            // a third of them red, was the noisiest thing in the window. They
+            // The buttons appear when the row is pointed at or when the
+            // keyboard reaches them - twelve rows of always-lit keys was the
+            // noisiest thing in the window. They lie over the end of the name
+            // rather than beside it, so a long name has the whole row, and
             // stay in the tree and tabbable, so nothing is lost to a keyboard.
-            foreach (Button key in new[] { up, down, off })
+            var keys = new StackPanel
             {
-                key.Opacity = 0;
-                key.GotFocus += (_, _) => key.Opacity = 1;
-                key.LostFocus += (_, _) => key.Opacity = 0;
+                Orientation = Orientation.Horizontal,
+                Spacing = 4,
+                Padding = new Thickness(8, 0, 0, 0),
+                HorizontalAlignment = HorizontalAlignment.Right,
+                VerticalAlignment = VerticalAlignment.Center,
+                Background = entry.InstanceId == _selectedId ? Braun.Chosen : Braun.CardHi,
+                Opacity = 0,
+            };
+
+            foreach (Button key in new[] { eye, up, down, off })
+            {
+                keys.Children.Add(key);
+                key.GotFocus += (_, _) => keys.Opacity = 1;
+                key.LostFocus += (_, _) => keys.Opacity = 0;
             }
 
-            // The whole line chooses it, so its own settings appear below
+            Grid.SetColumnSpan(keys, 3);
+            line.Children.Add(keys);
+
+            if (entry.InstanceId == _selectedId)
+            {
+                _chosenLine = line;
+            }
+
+            // The whole line chooses it, so its own settings appear beside it
             // without anybody having to find it on the screen. Chosen is a
             // filled container, not a text colour: accent-blue text read as a
             // hyperlink, and colour alone is invisible to half the eyes.
             line.Background = entry.InstanceId == _selectedId
-                ? Braun.PanelHi
+                ? Braun.Chosen
                 : new SolidColorBrush(Microsoft.UI.Colors.Transparent);
             line.PointerReleased += (_, _) =>
             {
@@ -2591,9 +2702,7 @@ public sealed partial class SettingsWindow : Window
                 }
 
                 _docks.Point(dock.StableId, entry.InstanceId);
-                up.Opacity = 1;
-                down.Opacity = 1;
-                off.Opacity = 1;
+                keys.Opacity = 1;
             };
 
             line.PointerExited += (_, _) =>
@@ -2604,9 +2713,7 @@ public sealed partial class SettingsWindow : Window
                 }
 
                 _docks.Point(dock.StableId, null);
-                up.Opacity = 0;
-                down.Opacity = 0;
-                off.Opacity = 0;
+                keys.Opacity = 0;
             };
 
             rows.Add(line);
@@ -2616,6 +2723,41 @@ public sealed partial class SettingsWindow : Window
             ? Braun.Group([.. rows])
             : Braun.Group(Braun.Row(
                 Loc.Tr("ListEmpty", "This bar has no widgets."), null, null));
+    }
+
+    /// <summary>Takes a widget off the bar's face, or puts it back, leaving its place and settings alone.</summary>
+    private void Hide(string stableId, WidgetConfig entry, string name) => Rearrange(
+        stableId,
+        widgets => [.. widgets.Select(w => w.InstanceId == entry.InstanceId ? w with { Hidden = !entry.Hidden } : w)],
+        string.Format(
+            CultureInfo.CurrentCulture,
+            entry.Hidden ? Loc.Tr("UndoWidgetShown", "showing {0}") : Loc.Tr("UndoWidgetHidden", "hiding {0}"),
+            name));
+
+    /// <summary>The offer this widget came from, or null for one the gallery does not list.</summary>
+    private WidgetOffer? OfferOf(WidgetConfig entry) => _offers.FirstOrDefault(o => o.Matches(entry));
+
+    /// <summary>The drawing at the head of a widget's line: the one it wears on the bar.</summary>
+    private string IconOf(WidgetConfig entry)
+    {
+        if (entry.TypeId == IconWidget.Type
+            && WidgetOptions.Text(entry.Config, "icon") is { } picked
+            && IconLibrary.Paths.ContainsKey(picked))
+        {
+            return picked;
+        }
+
+        if (entry.TypeId == ReadingWidget.Type
+            && _sensors.Catalog.FirstOrDefault(d => d.Key.Value == WidgetOptions.Text(entry.Config, "sensor")) is { } sensor)
+        {
+            return ReadingWidget.IconFor(sensor);
+        }
+
+        WidgetOffer? offer = OfferOf(entry);
+        string icon = offer?.Icon ?? WidgetCatalog.Find(entry.TypeId)?.Icon ?? "Activity";
+
+        // "cpu+temp" wears the icon chosen for "cpu".
+        return offer?.Chooses is { } id ? Chosen(id.Split('+')[0], icon) : icon;
     }
 
     /// <summary>What to call a widget in the list, without drawing it.</summary>
@@ -2655,14 +2797,7 @@ public sealed partial class SettingsWindow : Window
             return;
         }
 
-        List<WidgetConfig> order =
-        [
-            .. dock.Widgets
-                .Select((w, i) => (Widget: w, Index: i))
-                .OrderBy(x => x.Widget.Cell < 0 ? int.MaxValue : x.Widget.Cell)
-                .ThenBy(x => x.Index)
-                .Select(x => x.Widget)
-        ];
+        List<WidgetConfig> order = InOrder(dock);
 
         int to = at + by;
 
@@ -2782,9 +2917,6 @@ public sealed partial class SettingsWindow : Window
     /// keep and easy to forget - forgetting it once ended the program on
     /// every right-click.
     /// </remarks>
-    /// <summary>What the chosen widget is called, for the heading above it.</summary>
-    private string _inspectorName = string.Empty;
-
     /// <summary>
     /// One chip per thing that can go on the bar: its icon, its name, and how
     /// many of it the chosen dock already has.
@@ -2829,7 +2961,7 @@ public sealed partial class SettingsWindow : Window
         var chips = new List<(Border Chip, string Category, string Words)>();
         double widest = 0;
 
-        foreach (WidgetOffer offer in WidgetCatalog.Offers(_sensors))
+        foreach (WidgetOffer offer in _offers)
         {
             VariableSizedWrapGrid gallery = Shelf(offer.Category);
             int already = dock.Widgets.Count(offer.Matches);
@@ -3412,6 +3544,24 @@ public sealed partial class SettingsWindow : Window
         return $"opened for {pinned.InstanceId[..8]}, open={change.Flyout.IsOpen}, at {change.ActualWidth}x{change.ActualHeight}, root={change.XamlRoot is not null}";
     }
 
+    /// <summary>
+    /// The first gauge of the bar hidden, or brought back, by the page's own
+    /// key, for the unattended check.
+    /// </summary>
+    public string RehearseHide()
+    {
+        if (Dock() is not { } dock
+            || dock.Widgets.FirstOrDefault(w => w.TypeId == GaugeWidget.Type) is not { } entry)
+        {
+            return "no gauge";
+        }
+
+        Hide(dock.StableId, entry, GaugeWidget.Known[0].Label);
+
+        WidgetConfig now = Dock()!.Widgets.First(w => w.InstanceId == entry.InstanceId);
+        return $"hidden={now.Hidden} cell={now.Cell} unplaced={_docks.Unplaced(dock.StableId).Count}";
+    }
+
     public string RehearseSwitch(string reading, int pill)
     {
         if (Dock() is not { } dock)
@@ -3493,31 +3643,23 @@ public sealed partial class SettingsWindow : Window
     private static string Short(string id) => id.Length > 8 ? id[..8] : id;
 
     /// <summary>
-    /// The chosen widget's own options, or nothing at all.
+    /// The chosen widget: how it looks on the bar, what it does, its own
+    /// settings. Null on a bar with nothing on it.
     /// </summary>
-    /// <remarks>
-    /// Nothing at all is the point: an empty panel headed "WIDGET" beside a
-    /// line explaining that no widget is chosen is a room with nothing in it.
-    /// A widget is chosen by right-clicking it on the bar itself, and until
-    /// somebody does that this part of the page does not exist.
-    /// </remarks>
-    private FrameworkElement? Inspector()
+    private FrameworkElement? Inspector(MonitorConfig dock)
     {
-        WidgetConfig? entry = Dock()?.Widgets.FirstOrDefault(w => w.InstanceId == _selectedId);
+        WidgetConfig? entry = dock.Widgets.FirstOrDefault(w => w.InstanceId == _selectedId);
 
         _inspected?.Dispose();
         _inspected = null;
+        _picture?.Dispose();
+        _picture = null;
 
         if (entry is null)
         {
-            _selectedId = null;
-            _inspectorName = string.Empty;
             return null;
         }
 
-        WidgetType? type = WidgetCatalog.Find(entry.TypeId);
-
-        _inspectorName = type?.Name ?? entry.TypeId;
         _inspected = Build(entry);
 
         string id = entry.InstanceId;
@@ -3528,21 +3670,199 @@ public sealed partial class SettingsWindow : Window
         _inspectorEditor = editor;
         _inspectorFor = id;
 
-        return Braun.Group(
-            editor is null
-                ? Braun.Row(
-                    Loc.Tr("NothingToSetUp", "This widget has no settings."), null, null)
-                : Braun.Row(
-                    Loc.Tr("WidgetOptions", "Widget settings"), null, editor, stack: true),
+        _pictureAt = new Border { Child = Picture(dock, entry) };
 
-            Braun.Row(
-                Loc.Tr("RemoveRow", "Remove from bar"),
-                Loc.Tr("RemoveRowHint", "Same as dragging the widget off the bar."),
-                Braun.Action(
-                    Loc.Tr("RemoveFromBar", "Remove from bar"),
-                    RemoveSelected,
-                    "Delete",
-                    danger: false)));
+        var about = new StackPanel { Spacing = 10, Padding = new Thickness(13, 13, 13, 13) };
+        about.Children.Add(_pictureAt);
+        about.Children.Add(new TextBlock
+        {
+            Text = OfferOf(entry)?.Description ?? WidgetCatalog.Find(entry.TypeId)?.Description ?? string.Empty,
+            FontSize = 12,
+            Foreground = Braun.Tx3,
+            TextWrapping = TextWrapping.Wrap,
+        });
+
+        if (editor is not null)
+        {
+            about.Children.Add(editor);
+        }
+
+        // A pin has nothing to go back to: its name and its picture came with
+        // the program it starts.
+        _reset = entry.TypeId == IconWidget.Type || editor is null
+            ? null
+            : Braun.Action(Loc.Tr("WidgetReset", "Restore defaults"), ResetSelected, "Undo");
+
+        var keys = new StackPanel { Spacing = 8, Padding = new Thickness(13, 13, 13, 13) };
+
+        if (_reset is not null)
+        {
+            AutomationProperties.SetName(_reset, Loc.Tr("WidgetReset", "Restore defaults"));
+            keys.Children.Add(_reset);
+            Resettable(entry);
+        }
+
+        keys.Children.Add(Braun.Action(Loc.Tr("RemoveFromBar", "Remove from bar"), RemoveSelected, "Delete"));
+
+        var column = new StackPanel();
+        column.Children.Add(Braun.Heading("Sliders", Loc.Tr("WidgetOptions", "Widget settings")));
+        column.Children.Add(Braun.Group(about, keys));
+
+        return column;
+    }
+
+    /// <summary>The chosen widget drawn as the bar draws it, live, and what holds it.</summary>
+    private WidgetHost? _picture;
+
+    private Border _pictureAt = new();
+
+    private Button? _reset;
+
+    /// <summary>
+    /// The chosen widget itself on a dark plate, with its figures moving, so a
+    /// setting shows what it does where it is changed.
+    /// </summary>
+    /// <remarks>
+    /// Built from the same context, template and length as the one on the bar.
+    /// It takes no pointer: the buttons of a player's picture are not buttons.
+    /// One with nothing to show just now - a player with nothing playing - is
+    /// drawn as the gallery draws it.
+    /// </remarks>
+    private Border Picture(MonitorConfig dock, WidgetConfig entry)
+    {
+        _picture?.Dispose();
+        _picture = null;
+
+        FrameworkElement shown = BarSample(OfferOf(entry)?.Sample ?? WidgetSample.Of(IconOf(entry)));
+
+        if (Application.Current.Resources.TryGetValue(entry.TypeId, out object found)
+            && found is DataTemplate template
+            && WidgetCatalog.Create(_docks.Context(dock), entry) is { } widget)
+        {
+            widget.Orientation = Mcd.App.Dock.DockMetrics.IsHorizontal(dock.Edge) ? Orientation.Horizontal : Orientation.Vertical;
+            widget.Density = dock.Density;
+            widget.Edge = dock.Edge;
+
+            _picture = new WidgetHost(_log, widget, template)
+            {
+                IsHitTestVisible = false,
+                HorizontalAlignment = HorizontalAlignment.Center,
+
+                // Said outright: a template's own brushes otherwise come out
+                // in Windows' theme where the window wears the other one.
+                RequestedTheme = Root.ActualTheme,
+            };
+
+            _picture.Attach();
+            TickPicture();
+
+            if (widget.Matters)
+            {
+                shown = _picture;
+            }
+            else
+            {
+                _picture.Dispose();
+                _picture = null;
+            }
+        }
+
+        shown.HorizontalAlignment = HorizontalAlignment.Center;
+
+        return new Border
+        {
+            MinHeight = 76,
+            Padding = new Thickness(12, 12, 12, 12),
+            CornerRadius = new CornerRadius(8),
+            Background = Braun.Sunk,
+            Child = shown,
+        };
+    }
+
+    /// <summary>One second of the picture's life.</summary>
+    private void TickPicture()
+    {
+        if (_picture is null)
+        {
+            return;
+        }
+
+        _picture.Tick(_sensors.Current);
+
+        if (_picture.Widget.Orientation == Orientation.Horizontal)
+        {
+            _picture.Width = _picture.Widget.Length();
+        }
+        else
+        {
+            _picture.Height = _picture.Widget.Length();
+        }
+    }
+
+    /// <summary>
+    /// The settings this widget would have had it just been added. What it is
+    /// about - which reading, which sensor - is not a setting to lose.
+    /// </summary>
+    private System.Text.Json.JsonElement? Fresh(WidgetConfig entry)
+    {
+        if (OfferOf(entry) is { } offer)
+        {
+            return offer.Make().Config;
+        }
+
+        (string, System.Text.Json.Nodes.JsonNode?)[] kept =
+        [
+            .. new[] { "reading", "sensor", "unit" }
+                .Where(name => WidgetOptions.Text(entry.Config, name) is not null)
+                .Select(name => (name, (System.Text.Json.Nodes.JsonNode?)WidgetOptions.Text(entry.Config, name))),
+        ];
+
+        return kept.Length > 0 ? WidgetJson.Object(kept) : null;
+    }
+
+    /// <summary>Lights the way back only while there is something to go back from.</summary>
+    private void Resettable(WidgetConfig entry)
+    {
+        if (_reset is null)
+        {
+            return;
+        }
+
+        _reset.IsEnabled = Compact(entry.Config?.GetRawText() ?? "null") != Compact(Fresh(entry)?.GetRawText() ?? "null");
+        _reset.Opacity = _reset.IsEnabled ? 1 : 0.45;
+    }
+
+    /// <summary>Puts the chosen widget's own settings back to how it came.</summary>
+    private void ResetSelected()
+    {
+        if (Dock() is not { } dock
+            || dock.Widgets.FirstOrDefault(w => w.InstanceId == _selectedId) is not { } entry)
+        {
+            return;
+        }
+
+        Rearrange(
+            dock.StableId,
+            widgets => [.. widgets.Select(w => w.InstanceId == entry.InstanceId ? w with { Config = Fresh(entry) } : w)],
+            Loc.Tr("UndoWidgetReset", "restoring a widget's defaults"));
+    }
+
+    /// <summary>
+    /// The list and the picture after a setting was changed. The editor stays:
+    /// somebody is typing into it.
+    /// </summary>
+    private void Reflect(string id)
+    {
+        if (_inspectorFor != id
+            || Dock() is not { } dock
+            || dock.Widgets.FirstOrDefault(w => w.InstanceId == id) is not { } entry)
+        {
+            return;
+        }
+
+        _barList.Child = BarList(dock);
+        _pictureAt.Child = Picture(dock, entry);
+        Resettable(entry);
     }
 
     private void OnInspectorConfigured(string id, System.Text.Json.JsonElement? options)
@@ -3566,6 +3886,20 @@ public sealed partial class SettingsWindow : Window
             widgets => [.. widgets.Select(w => w.InstanceId == id ? w with { Config = options } : w)],
             Loc.Tr("UndoOptions", "changing widget options"),
             rebuild: false);
+
+        // The editor's next change starts from this one, not from what the
+        // widget was when the editor was built: a critical point set after a
+        // warning point used to take the warning point back.
+        foreach (WidgetViewModel? edited in new[] { _inspected, _pinShown })
+        {
+            if (edited?.InstanceId == id)
+            {
+                edited.Entry = edited.Entry with { Config = options };
+            }
+        }
+
+        // After the bar has taken the change: the list asks it for names.
+        DispatcherQueue.TryEnqueue(DispatcherQueuePriority.Low, () => Reflect(id));
     }
 
     /// <summary>Takes the chosen widget off the bar.</summary>
@@ -3596,17 +3930,19 @@ public sealed partial class SettingsWindow : Window
         // leaving the page and coming back.
         if (WidgetsSection.Visibility == Visibility.Visible)
         {
-            int temperatures = _sensors.Catalog.Count(d => d.Kind == SensorKind.Temperature);
+            int offered = _sensors.Catalog.Count(WidgetCatalog.Offered);
 
-            if (_temperaturesOffered != temperatures)
+            if (_readingsOffered != offered)
             {
-                _temperaturesOffered = temperatures;
+                _readingsOffered = offered;
                 ShowWidgets();
             }
+
+            TickPicture();
         }
     }
 
-    private int _temperaturesOffered = -1;
+    private int _readingsOffered = -1;
 
     /// <summary>
     /// Writes the settings and remembers that this window did it.
@@ -4586,6 +4922,66 @@ public sealed partial class SettingsWindow : Window
             row.Rename(string.Empty);
         }
     }
+
+    /// <summary>
+    /// Puts a reading on a bar: on the one there is, or on the one chosen from
+    /// a list where there are several.
+    /// </summary>
+    private void OnSensorToBar(object sender, RoutedEventArgs e)
+    {
+        if (sender is not FrameworkElement { Tag: string key } button
+            || _sensors.Catalog.FirstOrDefault(d => d.Key.Value == key) is not { } sensor)
+        {
+            return;
+        }
+
+        SettingsModel current = _settings.Current;
+
+        void Add(string stableId)
+        {
+            WidgetConfig made = WidgetCatalog.Showing(sensor);
+
+            Rearrange(
+                stableId,
+                widgets => [.. widgets, made],
+                string.Format(
+                    CultureInfo.CurrentCulture,
+                    Loc.Tr("UndoAdded", "adding {0}"),
+                    new SensorNames(current.Sensors.Names).For(sensor)));
+
+            Flash(stableId, made.InstanceId);
+        }
+
+        ImmutableArray<MonitorConfig> monitors = current.Monitors;
+        MonitorConfig[] bars = [.. monitors.Where(m => m.Enabled)];
+
+        // Every bar switched off: any of them can still be filled.
+        if (bars.Length == 0)
+        {
+            bars = [.. monitors];
+        }
+
+        if (bars.Length == 1)
+        {
+            Add(bars[0].StableId);
+            return;
+        }
+
+        Dictionary<string, MonitorInfo> live = _docks.Plans.ToDictionary(p => p.Config.StableId, p => p.Monitor);
+        var menu = new MenuFlyout { XamlRoot = Content.XamlRoot };
+
+        foreach (MonitorConfig bar in bars)
+        {
+            var item = new MenuFlyoutItem { Text = Label(bar, monitors, live, monitors.IndexOf(bar)) };
+            item.Click += (_, _) => Add(bar.StableId);
+            menu.Items.Add(item);
+        }
+
+        menu.ShowAt(button);
+    }
+
+    /// <summary>Two quick presses on a row's key are not the double press that renames the row.</summary>
+    private void OnKeyDoubleTapped(object sender, Microsoft.UI.Xaml.Input.DoubleTappedRoutedEventArgs e) => e.Handled = true;
 
     private void OnSensorRenamed(SensorRow row, string name)
     {

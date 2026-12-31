@@ -49,6 +49,9 @@ public static class Braun
     /// <summary>A panel lifted off the body - a chosen tab, a sheet.</summary>
     public static Brush PanelHi => Paint(Dark ? 0xFF23272D : 0xFFF5F3EE);
 
+    /// <summary>The line of a list that is chosen. In light, PanelHi is the card's own colour.</summary>
+    public static Brush Chosen => Paint(Dark ? 0xFF23272D : 0xFFE8E4DC);
+
     /// <summary>A card sunk into the body: the ground for a group of rows.</summary>
     public static Brush Card => Paint(Dark ? 0xFF191C21 : 0xFFF7F5F1);
 

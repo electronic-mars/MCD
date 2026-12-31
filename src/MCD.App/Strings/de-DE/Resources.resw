@@ -320,6 +320,15 @@
   <data name="UndoOptions" xml:space="preserve">
     <value>Ändern der Widget-Optionen</value>
   </data>
+  <data name="UndoWidgetShown" xml:space="preserve">
+    <value>Einblenden von {0}</value>
+  </data>
+  <data name="UndoWidgetHidden" xml:space="preserve">
+    <value>Ausblenden von {0}</value>
+  </data>
+  <data name="UndoWidgetReset" xml:space="preserve">
+    <value>Zurücksetzen eines Widgets</value>
+  </data>
   <data name="UndoRemovedOne" xml:space="preserve">
     <value>Entfernen eines Widgets</value>
   </data>
@@ -562,6 +571,9 @@
   </data>
   <data name="WidgetOptions" xml:space="preserve">
     <value>Widget-Einstellungen</value>
+  </data>
+  <data name="WidgetReset" xml:space="preserve">
+    <value>Zurücksetzen</value>
   </data>
   <data name="RemoveRow" xml:space="preserve">
     <value>Von Leiste entfernen</value>
@@ -872,6 +884,24 @@
   <data name="ListRemove" xml:space="preserve">
     <value>Von Leiste entfernen</value>
   </data>
+  <data name="ListHide" xml:space="preserve">
+    <value>Ausblenden, Platz und Einstellungen bleiben</value>
+  </data>
+  <data name="ListShow" xml:space="preserve">
+    <value>Auf der Leiste anzeigen</value>
+  </data>
+  <data name="ListHidden" xml:space="preserve">
+    <value>Ausgeblendet</value>
+  </data>
+  <data name="ListLoad" xml:space="preserve">
+    <value>Auslastung</value>
+  </data>
+  <data name="ListTemperature" xml:space="preserve">
+    <value>Temperatur</value>
+  </data>
+  <data name="ListBoth" xml:space="preserve">
+    <value>Auslastung und Temperatur</value>
+  </data>
   <data name="ListEmpty" xml:space="preserve">
     <value>Diese Leiste hat keine Widgets.</value>
   </data>
@@ -931,6 +961,12 @@
   </data>
   <data name="SensorRename.[using:Microsoft.UI.Xaml.Controls]ToolTipService/ToolTip" xml:space="preserve">
     <value>Diesen Messwert umbenennen.</value>
+  </data>
+  <data name="SensorToBar.AutomationProperties.Name" xml:space="preserve">
+    <value>Zur Leiste hinzufügen</value>
+  </data>
+  <data name="SensorToBar.[using:Microsoft.UI.Xaml.Controls]ToolTipService/ToolTip" xml:space="preserve">
+    <value>Zur Leiste hinzufügen.</value>
   </data>
   <data name="ForgetRow" xml:space="preserve">
     <value>Diesen Bildschirm entfernen</value>
@@ -1553,6 +1589,87 @@
   <data name="AwakeSummaryOff" xml:space="preserve">
     <value>Der Computer kann in den Energiesparmodus wechseln</value>
   </data>
+  <data name="AwakeMenu15" xml:space="preserve">
+    <value>15 Minuten wach halten</value>
+  </data>
+  <data name="AwakeMenu240" xml:space="preserve">
+    <value>Vier Stunden wach halten</value>
+  </data>
+  <data name="AwakeMenu480" xml:space="preserve">
+    <value>Acht Stunden wach halten</value>
+  </data>
+  <data name="AwakeMenuUntil" xml:space="preserve">
+    <value>Bis zu einer Uhrzeit wach halten</value>
+  </data>
+  <data name="AwakeWhileProgram" xml:space="preserve">
+    <value>Wach, solange {0} läuft</value>
+  </data>
+  <data name="AwakeWhileSecond" xml:space="preserve">
+    <value>Wach, solange ein zweiter Bildschirm angeschlossen ist</value>
+  </data>
+  <data name="AwakeWhileMains" xml:space="preserve">
+    <value>Wach, solange das Netzteil angeschlossen ist</value>
+  </data>
+  <data name="AwakeScreenTip" xml:space="preserve">
+    <value>Der Bildschirm darf sich ausschalten</value>
+  </data>
+  <data name="AwakePausedTip" xml:space="preserve">
+    <value>Von Hand ausgeschaltet, bis die Bedingung erneut eintritt</value>
+  </data>
+  <data name="AwakeLowTip" xml:space="preserve">
+    <value>Der Akku ist bei {0} % oder darunter</value>
+  </data>
+  <data name="AwakePressHeader" xml:space="preserve">
+    <value>Ein Klick hält den Computer wach</value>
+  </data>
+  <data name="AwakePressForever" xml:space="preserve">
+    <value>Bis zum Ausschalten</value>
+  </data>
+  <data name="AwakeHoursOnly" xml:space="preserve">
+    <value>{0} Std.</value>
+  </data>
+  <data name="AwakeScreenHeader" xml:space="preserve">
+    <value>Bildschirm darf sich ausschalten</value>
+  </data>
+  <data name="AwakeScreenHint" xml:space="preserve">
+    <value>Der Computer bleibt wach, der Bildschirm wird wie in Windows eingestellt dunkel. Chat-Apps zeigen Sie dann möglicherweise als abwesend an.</value>
+  </data>
+  <data name="AwakeTimeHeader" xml:space="preserve">
+    <value>Restzeit auf der Leiste anzeigen</value>
+  </data>
+  <data name="AwakeTimeHint" xml:space="preserve">
+    <value>Stunden und Minuten neben der Tasse oder ∞, wenn kein Ende festgelegt ist.</value>
+  </data>
+  <data name="AwakeBatteryHeader" xml:space="preserve">
+    <value>Bei niedrigem Akkustand ausschalten</value>
+  </data>
+  <data name="AwakeBatteryNever" xml:space="preserve">
+    <value>Nicht ausschalten</value>
+  </data>
+  <data name="AwakeBatteryHint" xml:space="preserve">
+    <value>Nur im Akkubetrieb. Ein Klick schaltet es danach wieder ein.</value>
+  </data>
+  <data name="AwakeConditionsHeader" xml:space="preserve">
+    <value>Von selbst einschalten</value>
+  </data>
+  <data name="AwakeConditionsHint" xml:space="preserve">
+    <value>Ein Punkt in der Tasse bedeutet, dass eine Bedingung den Computer wach hält; welche, zeigt der Tooltip. Ist eine Bedingung festgelegt, schaltet sich die Tasse beim Programmstart nicht mehr ein.</value>
+  </data>
+  <data name="AwakeProgramHeader" xml:space="preserve">
+    <value>Solange ein Programm läuft</value>
+  </data>
+  <data name="AwakeProgramNone" xml:space="preserve">
+    <value>Kein Programm</value>
+  </data>
+  <data name="AwakeProgramPick" xml:space="preserve">
+    <value>Datei auswählen…</value>
+  </data>
+  <data name="AwakeSecondHeader" xml:space="preserve">
+    <value>Solange ein zweiter Bildschirm angeschlossen ist</value>
+  </data>
+  <data name="AwakeMainsHeader" xml:space="preserve">
+    <value>Solange das Netzteil angeschlossen ist</value>
+  </data>
   <data name="MicOffTip" xml:space="preserve">
     <value>Mikrofon stummgeschaltet · Klicken zum Aufheben der Stummschaltung</value>
   </data>
@@ -1724,6 +1841,39 @@
   <data name="ShortBoth" xml:space="preserve">
     <value>Auslastung + Temp</value>
   </data>
+  <data name="ShortActivity" xml:space="preserve">
+    <value>Aktivität</value>
+  </data>
+  <data name="ShortRead" xml:space="preserve">
+    <value>Lesen</value>
+  </data>
+  <data name="ShortWrite" xml:space="preserve">
+    <value>Schreiben</value>
+  </data>
+  <data name="ShortVram" xml:space="preserve">
+    <value>VRAM</value>
+  </data>
+  <data name="ShortVramClock" xml:space="preserve">
+    <value>VRAM-Takt</value>
+  </data>
+  <data name="ShortClock" xml:space="preserve">
+    <value>Takt</value>
+  </data>
+  <data name="ShortPower" xml:space="preserve">
+    <value>Leistung</value>
+  </data>
+  <data name="ShortFan" xml:space="preserve">
+    <value>Lüfter</value>
+  </data>
+  <data name="ShortFree" xml:space="preserve">
+    <value>Frei</value>
+  </data>
+  <data name="ShortUsed" xml:space="preserve">
+    <value>Belegt</value>
+  </data>
+  <data name="ShortCommitted" xml:space="preserve">
+    <value>Zugesichert</value>
+  </data>
   <data name="TempMissingRow" xml:space="preserve">
     <value>CPU- und Speichertemperatur</value>
   </data>
@@ -1804,6 +1954,24 @@
   </data>
   <data name="HistoryNothing" xml:space="preserve">
     <value>Noch keine Daten.</value>
+  </data>
+  <data name="ProgramsProcessor" xml:space="preserve">
+    <value>Größte Prozessorlast</value>
+  </data>
+  <data name="ProgramsMemory" xml:space="preserve">
+    <value>Größter Speicherverbrauch</value>
+  </data>
+  <data name="ProgramsCounting" xml:space="preserve">
+    <value>Wird ermittelt…</value>
+  </data>
+  <data name="ProgramsIdle" xml:space="preserve">
+    <value>Nichts beansprucht den Prozessor.</value>
+  </data>
+  <data name="Uptime" xml:space="preserve">
+    <value>Computer läuft seit: {0}</value>
+  </data>
+  <data name="UptimeDays" xml:space="preserve">
+    <value>{0} T. {1} Std.</value>
   </data>
   <data name="PartCatalog" xml:space="preserve">
     <value>Katalog</value>

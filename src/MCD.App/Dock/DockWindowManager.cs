@@ -224,6 +224,10 @@ public sealed class DockWindowManager : IDisposable
 
         _plans = result.Plans;
 
+        // Before the bars are built: the first cup on one decides whether to
+        // fill itself, and that depends on what the cups are set to.
+        Mcd.App.Widgets.AwakeWidget.Follow(_settings.Current);
+
         if (_visible)
         {
             Rebuild(_plans);
@@ -428,6 +432,9 @@ public sealed class DockWindowManager : IDisposable
         return string.Join(" | ", wrote);
     }
 
+    /// <summary>Opens the right-click menu of the first widget of one kind. For the self-test.</summary>
+    public bool OpenMenu(string typeId) => _windows.Values.Any(w => w.OpenMenu(typeId));
+
     /// <summary>Asks the first live bar for its settings, through its own menu.</summary>
     public bool RehearseMenu()
     {
@@ -482,7 +489,8 @@ public sealed class DockWindowManager : IDisposable
     public IReadOnlyList<WidgetConfig> Quiet(string stableId) =>
         _windows.TryGetValue(stableId, out DockWindow? window) ? window.Quiet : [];
 
-    private WidgetContext Context(MonitorConfig? config = null)
+    /// <summary>What a widget of this bar is built from; the settings page draws its picture with the same.</summary>
+    public WidgetContext Context(MonitorConfig? config = null)
     {
         AppSettings app = _settings.Current.App;
 
@@ -711,7 +719,7 @@ public sealed class DockWindowManager : IDisposable
             return;
         }
 
-        Mcd.App.Widgets.AwakeWidget.Gone(_settings.Current);
+        Mcd.App.Widgets.AwakeWidget.Follow(_settings.Current);
 
         ReconcileResult result = MonitorReconciler.Reconcile(
             _lastSnapshot, _settings.Current.Monitors, DateTimeOffset.UtcNow);
@@ -804,6 +812,7 @@ public sealed class DockWindowManager : IDisposable
             text.Append('|').Append(widget.InstanceId)
                 .Append(':').Append(widget.TypeId)
                 .Append(':').Append(widget.Cell)
+                .Append(':').Append(widget.Hidden)
                 .Append(':').Append(widget.Config?.GetRawText());
         }
 

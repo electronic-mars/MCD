@@ -320,6 +320,15 @@
   <data name="UndoOptions" xml:space="preserve">
     <value>widgetopties wijzigen</value>
   </data>
+  <data name="UndoWidgetShown" xml:space="preserve">
+    <value>tonen van {0}</value>
+  </data>
+  <data name="UndoWidgetHidden" xml:space="preserve">
+    <value>verbergen van {0}</value>
+  </data>
+  <data name="UndoWidgetReset" xml:space="preserve">
+    <value>standaardwaarden van een widget herstellen</value>
+  </data>
   <data name="UndoRemovedOne" xml:space="preserve">
     <value>widget verwijderen</value>
   </data>
@@ -562,6 +571,9 @@
   </data>
   <data name="WidgetOptions" xml:space="preserve">
     <value>Widgetinstellingen</value>
+  </data>
+  <data name="WidgetReset" xml:space="preserve">
+    <value>Standaard herstellen</value>
   </data>
   <data name="RemoveRow" xml:space="preserve">
     <value>Van balk verwijderen</value>
@@ -872,6 +884,24 @@
   <data name="ListRemove" xml:space="preserve">
     <value>Verwijderen uit balk</value>
   </data>
+  <data name="ListHide" xml:space="preserve">
+    <value>Verbergen, plaats en instellingen blijven</value>
+  </data>
+  <data name="ListShow" xml:space="preserve">
+    <value>Op de balk tonen</value>
+  </data>
+  <data name="ListHidden" xml:space="preserve">
+    <value>Verborgen</value>
+  </data>
+  <data name="ListLoad" xml:space="preserve">
+    <value>belasting</value>
+  </data>
+  <data name="ListTemperature" xml:space="preserve">
+    <value>temperatuur</value>
+  </data>
+  <data name="ListBoth" xml:space="preserve">
+    <value>belasting en temperatuur</value>
+  </data>
   <data name="ListEmpty" xml:space="preserve">
     <value>Deze balk heeft geen widgets.</value>
   </data>
@@ -931,6 +961,12 @@
   </data>
   <data name="SensorRename.[using:Microsoft.UI.Xaml.Controls]ToolTipService/ToolTip" xml:space="preserve">
     <value>Hernoem deze meting.</value>
+  </data>
+  <data name="SensorToBar.AutomationProperties.Name" xml:space="preserve">
+    <value>Aan een balk toevoegen</value>
+  </data>
+  <data name="SensorToBar.[using:Microsoft.UI.Xaml.Controls]ToolTipService/ToolTip" xml:space="preserve">
+    <value>Aan een balk toevoegen.</value>
   </data>
   <data name="ForgetRow" xml:space="preserve">
     <value>Dit scherm verwijderen</value>
@@ -1553,6 +1589,87 @@
   <data name="AwakeSummaryOff" xml:space="preserve">
     <value>De computer kan in slaapstand gaan</value>
   </data>
+  <data name="AwakeMenu15" xml:space="preserve">
+    <value>15 minuten wakker houden</value>
+  </data>
+  <data name="AwakeMenu240" xml:space="preserve">
+    <value>Vier uur wakker houden</value>
+  </data>
+  <data name="AwakeMenu480" xml:space="preserve">
+    <value>Acht uur wakker houden</value>
+  </data>
+  <data name="AwakeMenuUntil" xml:space="preserve">
+    <value>Wakker houden tot een tijdstip</value>
+  </data>
+  <data name="AwakeWhileProgram" xml:space="preserve">
+    <value>Wakker zolang {0} actief is</value>
+  </data>
+  <data name="AwakeWhileSecond" xml:space="preserve">
+    <value>Wakker zolang er een tweede scherm is aangesloten</value>
+  </data>
+  <data name="AwakeWhileMains" xml:space="preserve">
+    <value>Wakker zolang de netstroom is aangesloten</value>
+  </data>
+  <data name="AwakeScreenTip" xml:space="preserve">
+    <value>Het scherm mag uitgaan</value>
+  </data>
+  <data name="AwakePausedTip" xml:space="preserve">
+    <value>Handmatig uitgeschakeld tot de voorwaarde opnieuw begint</value>
+  </data>
+  <data name="AwakeLowTip" xml:space="preserve">
+    <value>De batterij is {0}% of lager</value>
+  </data>
+  <data name="AwakePressHeader" xml:space="preserve">
+    <value>Een klik houdt de computer wakker</value>
+  </data>
+  <data name="AwakePressForever" xml:space="preserve">
+    <value>Tot uitgeschakeld</value>
+  </data>
+  <data name="AwakeHoursOnly" xml:space="preserve">
+    <value>{0} u</value>
+  </data>
+  <data name="AwakeScreenHeader" xml:space="preserve">
+    <value>Scherm mag uitgaan</value>
+  </data>
+  <data name="AwakeScreenHint" xml:space="preserve">
+    <value>De computer blijft wakker en het scherm gaat uit zoals ingesteld in Windows. Chat-apps kunnen je dan als afwezig tonen.</value>
+  </data>
+  <data name="AwakeTimeHeader" xml:space="preserve">
+    <value>Resterende tijd op de balk tonen</value>
+  </data>
+  <data name="AwakeTimeHint" xml:space="preserve">
+    <value>Uren en minuten naast het kopje, of ∞ als er geen eindtijd is.</value>
+  </data>
+  <data name="AwakeBatteryHeader" xml:space="preserve">
+    <value>Uitschakelen bij lage batterij</value>
+  </data>
+  <data name="AwakeBatteryNever" xml:space="preserve">
+    <value>Niet uitschakelen</value>
+  </data>
+  <data name="AwakeBatteryHint" xml:space="preserve">
+    <value>Alleen op batterijstroom. Met een klik zet je het weer aan.</value>
+  </data>
+  <data name="AwakeConditionsHeader" xml:space="preserve">
+    <value>Vanzelf inschakelen</value>
+  </data>
+  <data name="AwakeConditionsHint" xml:space="preserve">
+    <value>Een stip in het kopje betekent dat een voorwaarde de computer wakker houdt; wijs het aan om te zien welke. Met een voorwaarde gaat het kopje niet meer aan bij het starten van het programma.</value>
+  </data>
+  <data name="AwakeProgramHeader" xml:space="preserve">
+    <value>Zolang een programma actief is</value>
+  </data>
+  <data name="AwakeProgramNone" xml:space="preserve">
+    <value>Geen programma</value>
+  </data>
+  <data name="AwakeProgramPick" xml:space="preserve">
+    <value>Bestand kiezen…</value>
+  </data>
+  <data name="AwakeSecondHeader" xml:space="preserve">
+    <value>Zolang er een tweede scherm is aangesloten</value>
+  </data>
+  <data name="AwakeMainsHeader" xml:space="preserve">
+    <value>Zolang de netstroom is aangesloten</value>
+  </data>
   <data name="MicOffTip" xml:space="preserve">
     <value>Microfoon is gedempt · Klik om demping op te heffen</value>
   </data>
@@ -1724,6 +1841,39 @@
   <data name="ShortBoth" xml:space="preserve">
     <value>Belast +°</value>
   </data>
+  <data name="ShortActivity" xml:space="preserve">
+    <value>Activiteit</value>
+  </data>
+  <data name="ShortRead" xml:space="preserve">
+    <value>Lezen</value>
+  </data>
+  <data name="ShortWrite" xml:space="preserve">
+    <value>Schrijven</value>
+  </data>
+  <data name="ShortVram" xml:space="preserve">
+    <value>VRAM</value>
+  </data>
+  <data name="ShortVramClock" xml:space="preserve">
+    <value>VRAM-klok</value>
+  </data>
+  <data name="ShortClock" xml:space="preserve">
+    <value>Kloksnelheid</value>
+  </data>
+  <data name="ShortPower" xml:space="preserve">
+    <value>Vermogen</value>
+  </data>
+  <data name="ShortFan" xml:space="preserve">
+    <value>Ventilator</value>
+  </data>
+  <data name="ShortFree" xml:space="preserve">
+    <value>Vrij</value>
+  </data>
+  <data name="ShortUsed" xml:space="preserve">
+    <value>In gebruik</value>
+  </data>
+  <data name="ShortCommitted" xml:space="preserve">
+    <value>Toegezegd</value>
+  </data>
   <data name="TempMissingRow" xml:space="preserve">
     <value>CPU- en geheugentemperatuur</value>
   </data>
@@ -1804,6 +1954,24 @@
   </data>
   <data name="HistoryNothing" xml:space="preserve">
     <value>Nog geen gegevens.</value>
+  </data>
+  <data name="ProgramsProcessor" xml:space="preserve">
+    <value>Gebruiken de processor het meest</value>
+  </data>
+  <data name="ProgramsMemory" xml:space="preserve">
+    <value>Gebruiken het meeste geheugen</value>
+  </data>
+  <data name="ProgramsCounting" xml:space="preserve">
+    <value>Bezig met tellen…</value>
+  </data>
+  <data name="ProgramsIdle" xml:space="preserve">
+    <value>Niets gebruikt de processor.</value>
+  </data>
+  <data name="Uptime" xml:space="preserve">
+    <value>Computer staat aan: {0}</value>
+  </data>
+  <data name="UptimeDays" xml:space="preserve">
+    <value>{0} d {1} u</value>
   </data>
   <data name="PartCatalog" xml:space="preserve">
     <value>Catalogus</value>

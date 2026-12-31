@@ -202,18 +202,16 @@ public sealed class TempWidget(WidgetContext context, WidgetConfig entry)
 
         // The widget's own limits. Left empty, each part keeps the point its
         // maker - or the ordinary default for its kind - declares.
-        var limits = new StackPanel
-        {
-            Orientation = Orientation.Horizontal,
-            Spacing = 8,
-        };
+        // One under the other: side by side they are wider than the column.
+        var limits = new StackPanel { Spacing = 8 };
 
         NumberBox Limit(string header, string key)
         {
             var number = new NumberBox
             {
                 Header = header,
-                Width = 150,
+                Width = 220,
+                HorizontalAlignment = HorizontalAlignment.Left,
                 Minimum = 30,
                 Maximum = 120,
                 SmallChange = 1,
