@@ -47,16 +47,32 @@ public static class Palette
     }
 
     /// <summary>The brush in this theme's dictionary, the dictionaries merged last first, as lookup goes.</summary>
+    /// <remarks>
+    /// By its colour, where the colour has a name of its own there:
+    /// TextFillColorSecondary for TextFillColorSecondaryBrush. The framework
+    /// makes a brush when it is first asked for, and one first asked for from
+    /// here took its colour from the theme Windows is in. It then stayed in
+    /// the other theme's dictionary that way, for everything drawn with it:
+    /// near-white captions on a light bar, and near-white arrows on the lists
+    /// of a light settings window.
+    /// </remarks>
     private static Brush? Look(ResourceDictionary dictionary, string key, string[] names)
     {
         foreach (string name in names)
         {
             if (dictionary.ThemeDictionaries.TryGetValue(name, out object? themed)
-                && themed is ResourceDictionary inTheme
-                && inTheme.TryGetValue(key, out object? value)
-                && value is Brush brush)
+                && themed is ResourceDictionary inTheme)
             {
-                return brush;
+                if (inTheme.TryGetValue(key.Replace("Brush", string.Empty), out object? plain)
+                    && plain is Windows.UI.Color colour)
+                {
+                    return new SolidColorBrush(colour);
+                }
+
+                if (inTheme.TryGetValue(key, out object? value) && value is Brush brush)
+                {
+                    return brush;
+                }
             }
         }
 

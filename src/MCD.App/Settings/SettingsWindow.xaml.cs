@@ -3728,6 +3728,12 @@ public sealed partial class SettingsWindow : Window
         // The tiles are built in code and cannot reach this window's own
         // dictionary, so they are told which way round the palette goes.
         Braun.Theme = Root.ActualTheme;
+
+        // The window's own buttons go by the theme Windows is in until they
+        // are told: white on the cream body.
+        AppWindow.TitleBar.PreferredTheme = Root.ActualTheme == ElementTheme.Light
+            ? Microsoft.UI.Windowing.TitleBarTheme.Light
+            : Microsoft.UI.Windowing.TitleBarTheme.Dark;
         PaintGround();
     }
 
