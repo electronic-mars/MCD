@@ -4089,6 +4089,9 @@ public sealed partial class SettingsWindow : Window
     {
         PaintBody();
 
+        // Made with the window, before the settings say which theme it wears.
+        Kinds();
+
         if (!Root.IsLoaded)
         {
             return;
