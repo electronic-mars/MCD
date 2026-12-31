@@ -428,6 +428,21 @@
   <data name="ThemeLabel" xml:space="preserve">
     <value>Thema</value>
   </data>
+  <data name="StyleLabel" xml:space="preserve">
+    <value>Stijl</value>
+  </data>
+  <data name="StyleHint" xml:space="preserve">
+    <value>Geldt voor dit venster. Klassiek gebruikt de accentkleur van Windows.</value>
+  </data>
+  <data name="StyleStandard" xml:space="preserve">
+    <value>Standaard</value>
+  </data>
+  <data name="StyleGlass" xml:space="preserve">
+    <value>Glas</value>
+  </data>
+  <data name="StyleClassic" xml:space="preserve">
+    <value>Klassiek</value>
+  </data>
   <data name="SenseCpuLoad" xml:space="preserve">
     <value>CPU-belasting.</value>
   </data>

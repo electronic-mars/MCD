@@ -41,67 +41,68 @@ public static class Braun
 
     private static bool Dark => Theme != ElementTheme.Light;
 
+    /// <summary>
+    /// The glass style: the same pieces out of translucent plates, in the
+    /// numbers of Master Audio Switcher's own (<c>src/mas/ui/glass.css</c>).
+    /// </summary>
+    private static bool Glass => Skin.Glass;
+
+    private static SolidColorBrush Paint(uint dark, uint light, uint glassDark, uint glassLight) =>
+        Paint(Glass ? (Dark ? glassDark : glassLight) : (Dark ? dark : light));
+
     // ---------------------------------------------------------------- palette
 
     /// <summary>The body of the instrument.</summary>
-    public static Brush Bg => Paint(Dark ? 0xFF1C1F24 : 0xFFEDEAE3);
+    public static Brush Bg => Paint(0xFF1C1F24, 0xFFEDEAE3, 0xFF141820, 0xFFF3F5F8);
 
     /// <summary>A panel lifted off the body - a chosen tab, a sheet.</summary>
-    public static Brush PanelHi => Paint(Dark ? 0xFF23272D : 0xFFF5F3EE);
+    public static Brush PanelHi => Paint(0xFF23272D, 0xFFF5F3EE, 0x1FFFFFFF, 0x12000000);
 
     /// <summary>The line of a list that is chosen. In light, PanelHi is the card's own colour.</summary>
-    public static Brush Chosen => Paint(Dark ? 0xFF23272D : 0xFFE8E4DC);
+    public static Brush Chosen => Paint(0xFF23272D, 0xFFE8E4DC, 0x12FFFFFF, 0x0B000000);
 
     /// <summary>A card sunk into the body: the ground for a group of rows.</summary>
-    public static Brush Card => Paint(Dark ? 0xFF191C21 : 0xFFF7F5F1);
+    public static Brush Card => Paint(0xFF191C21, 0xFFF7F5F1, 0x0EFFFFFF, 0x9EFFFFFF);
 
     /// <summary>The ground for a control sitting on a card.</summary>
-    public static Brush CardHi => Paint(Dark ? 0xFF212630 : 0xFFFFFFFF);
+    public static Brush CardHi => Paint(0xFF212630, 0xFFFFFFFF, 0x1FFFFFFF, 0x12000000);
 
     /// <summary>A hairline: what divides one row from the next.</summary>
-    public static Brush Line => Paint(Dark ? 0x11FFFFFFu : 0x17000000u);
+    public static Brush Line => Paint(0x11FFFFFF, 0x17000000, 0x1AFFFFFF, 0x1A000000);
 
     /// <summary>The same line where it has to be seen - a border, not a divider.</summary>
-    public static Brush LineHi => Paint(Dark ? 0x1FFFFFFFu : 0x29000000u);
+    public static Brush LineHi => Paint(0x1FFFFFFF, 0x29000000, 0x2EFFFFFF, 0x29000000);
 
     /// <summary>Reading text.</summary>
-    public static Brush Tx => Paint(Dark ? 0xFFE9ECF1 : 0xFF23262B);
+    public static Brush Tx => Paint(0xFFE9ECF1, 0xFF23262B, 0xFFF3F3F3, 0xFF1B1B1B);
 
     /// <summary>A name beside its value.</summary>
-    public static Brush Tx2 => Paint(Dark ? 0xFF98A0AC : 0xFF5C6169);
+    public static Brush Tx2 => Paint(0xFF98A0AC, 0xFF5C6169, 0xFFDEE0E4, 0xFF33373C);
 
     /// <summary>
     /// Explanations and small captions. Deliberately not dimmer than this:
     /// MAS's own note says the shade it replaced measured 2.99:1 on a card,
     /// which is formally unreadable.
     /// </summary>
-    public static Brush Tx3 => Paint(Dark ? 0xFF88909B : 0xFF626871);
+    public static Brush Tx3 => Paint(0xFF88909B, 0xFF626871, 0xFFD2D6DC, 0xFF373B41);
 
     /// <summary>
-    /// The one accent this program owns.
+    /// The accent of the style worn: the teal both programs share, or in the
+    /// classic style the colour Windows is set to. See <see cref="Skin"/>.
     /// </summary>
-    /// <remarks>
-    /// Blue, not the reference program's Braun orange. What was worth taking
-    /// from that program is how it is built - the recesses, the raised keys,
-    /// the type scale - and not the colour it wears, which is that program's
-    /// own. This one is the colour Windows is set to, so the bar agrees with
-    /// the desktop it lives on.
-    /// </remarks>
-    public static Brush Acc =>
-        (Brush)Application.Current.Resources["AccentFillColorDefaultBrush"];
+    public static Brush Acc => new SolidColorBrush(Skin.Accent(Dark));
 
     /// <summary>Text and glyphs printed on the accent.</summary>
-    public static Brush OnAcc =>
-        (Brush)Application.Current.Resources["TextOnAccentFillColorPrimaryBrush"];
+    public static Brush OnAcc => new SolidColorBrush(Skin.OnAccent(Dark));
 
     /// <summary>A lamp that is lit.</summary>
-    public static Brush Led => Paint(Dark ? 0xFF4ADE80 : 0xFF22A45D);
+    public static Brush Led => Paint(0xFF4ADE80, 0xFF22A45D, 0xFF86E3B2, 0xFF0B4F2D);
 
     /// <summary>The one irreversible thing on a screen.</summary>
-    public static Brush Danger => Paint(0xFFFF6B6B);
+    public static Brush Danger => Paint(0xFFFF6B6B, 0xFFFF6B6B, 0xFFFFCACA, 0xFF8C1D1D);
 
     /// <summary>A recess: the rail a row of keys is set into.</summary>
-    public static Brush Sunk => Paint(Dark ? 0x66000000u : 0x14000000u);
+    public static Brush Sunk => Paint(0x66000000, 0x14000000, 0x17FFFFFF, 0x12000000);
 
     /// <summary>A lamp, lit or dark.</summary>
     public static Brush Lamp(bool on) =>
@@ -126,10 +127,10 @@ public static class Braun
     /// </summary>
     public static TextBlock Micro(string text) => new()
     {
-        Text = text.ToUpper(CultureInfo.CurrentCulture),
-        FontSize = MicroSize,
+        Text = Glass ? text : text.ToUpper(CultureInfo.CurrentCulture),
+        FontSize = Glass ? NoteSize : MicroSize,
         FontWeight = FontWeights.Medium,
-        CharacterSpacing = 220,
+        CharacterSpacing = Glass ? 0 : 220,
         Foreground = Tx3,
         VerticalAlignment = VerticalAlignment.Center,
     };
@@ -141,8 +142,13 @@ public static class Braun
     /// Every heading has one. A page where some headings carry an icon and
     /// some do not reads as unfinished, which is precisely what it is.
     /// </remarks>
-    public static StackPanel Heading(string glyph, string text)
+    public static FrameworkElement Heading(string glyph, string text)
     {
+        if (Glass)
+        {
+            return GlassHeading(glyph, text);
+        }
+
         var row = new StackPanel
         {
             Orientation = Orientation.Horizontal,
@@ -191,7 +197,7 @@ public static class Braun
             first = false;
         }
 
-        return new Border
+        var plate = new Border
         {
             Background = Card,
             BorderBrush = Line,
@@ -199,7 +205,307 @@ public static class Braun
             CornerRadius = new CornerRadius(12),
             Child = stack,
         };
+
+        if (Glass)
+        {
+            Rectangle top = Catch(VerticalAlignment.Top);
+            var lit = new Grid();
+            plate.Child = lit;
+            lit.Children.Add(stack);
+            lit.Children.Add(top);
+            lit.Children.Add(Catch(VerticalAlignment.Bottom));
+            plate.Loaded += (_, _) => Join(plate, top);
+        }
+
+        return plate;
     }
+
+    // ----------------------------------------------------------------- glass
+
+    /// <summary>
+    /// The glass heading: a white icon on a coloured tile, and the name.
+    /// Above a group it is the group's own top strip; anywhere else it stands
+    /// by itself, without a plate.
+    /// </summary>
+    private static Border GlassHeading(string glyph, string text)
+    {
+        var line = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 12 };
+
+        Windows.UI.Color hue = Hue(TileOf(glyph));
+
+        var tile = new Grid { Width = 28, Height = 28 };
+        var under = new Border { IsHitTestVisible = false };
+        var face = new Rectangle
+        {
+            RadiusX = 9,
+            RadiusY = 9,
+            Fill = new LinearGradientBrush
+            {
+                StartPoint = new Windows.Foundation.Point(0.4, 0),
+                EndPoint = new Windows.Foundation.Point(0.6, 1),
+                GradientStops =
+                {
+                    new GradientStop { Offset = 0, Color = Lighter(hue, 0.2) },
+                    new GradientStop { Offset = 0.6, Color = hue },
+                },
+            },
+        };
+
+        tile.Children.Add(under);
+        tile.Children.Add(face);
+        tile.Children.Add(new Rectangle
+        {
+            RadiusX = 9,
+            RadiusY = 9,
+            StrokeThickness = 1,
+            Stroke = Down(0x59FFFFFF, 0.5),
+        });
+        tile.Children.Add(Glyph(glyph, 18, Paint(0xFFFFFFFF)));
+        Shadow(under, face, blur: 7, drop: 2, depth: 0.4, hue);
+
+        line.Children.Add(tile);
+        line.Children.Add(new TextBlock
+        {
+            Text = text,
+            FontSize = 15,
+            FontWeight = FontWeights.SemiBold,
+            Foreground = Tx,
+            VerticalAlignment = VerticalAlignment.Center,
+        });
+
+        return new Border
+        {
+            Margin = new Thickness(0, 14, 0, 9),
+            MinHeight = 28,
+            Child = line,
+            Tag = HeadingMark,
+        };
+    }
+
+    private static readonly object HeadingMark = new();
+
+    /// <summary>
+    /// Makes one plate of a group and the heading that stands right above it.
+    /// </summary>
+    /// <remarks>
+    /// Found out where the two stand rather than said by whoever put them
+    /// there: the pages add a heading and a group one after the other, some
+    /// through a border whose content is replaced, and all of them stay as
+    /// they are for the other two styles.
+    /// </remarks>
+    private static void Join(Border plate, Rectangle top)
+    {
+        FrameworkElement at = plate.Parent is Border holder ? holder : plate;
+
+        if (at.Parent is not Panel page
+            || page.Children.IndexOf(at) is not (> 0 and var index)
+            || page.Children[index - 1] is not Border heading
+            || heading.Tag != HeadingMark)
+        {
+            return;
+        }
+
+        plate.CornerRadius = new CornerRadius(0, 0, 12, 12);
+        top.Visibility = Visibility.Collapsed;
+
+        // The heading may have been joined before: the group under it is made
+        // again when what it lists changes.
+        if (heading.Child is not StackPanel line)
+        {
+            return;
+        }
+
+        heading.Child = null;
+        line.Margin = new Thickness(14, 8, 14, 8);
+
+        // The light lies on the edge itself, so outside the rounded strip,
+        // which would cut it off.
+        var strip = new Grid();
+        heading.Child = strip;
+        strip.Children.Add(new Border
+        {
+            CornerRadius = new CornerRadius(11, 11, 0, 0),
+            Child = line,
+            Background = new RadialGradientBrush
+            {
+                Center = new Windows.Foundation.Point(0.5, 0),
+                GradientOrigin = new Windows.Foundation.Point(0.5, 0),
+                RadiusX = 0.6,
+                RadiusY = 1,
+                GradientStops =
+                {
+                    new GradientStop { Offset = 0, Color = Hue(Dark ? 0x12AAD7FFu : 0x80FFFFFFu) },
+                    new GradientStop { Offset = 1, Color = Hue(Dark ? 0x00AAD7FFu : 0x00FFFFFFu) },
+                },
+            },
+        });
+        strip.Children.Add(Catch(VerticalAlignment.Top));
+
+        heading.Margin = new Thickness(0, 14, 0, 0);
+        heading.Background = Card;
+        heading.BorderBrush = Line;
+        heading.BorderThickness = new Thickness(1, 1, 1, 0);
+        heading.CornerRadius = new CornerRadius(12, 12, 0, 0);
+    }
+
+    /// <summary>The light a plate catches along the middle of its edge.</summary>
+    private static Rectangle Catch(VerticalAlignment edge)
+    {
+        uint lit = Dark ? 0x9ECDE8FFu : 0xFFFFFFFFu;
+
+        return new Rectangle
+        {
+            Height = 1,
+            VerticalAlignment = edge,
+            IsHitTestVisible = false,
+
+            // On the plate's own edge, not inside it.
+            Margin = edge == VerticalAlignment.Top ? new Thickness(0, -1, 0, 0) : new Thickness(0, 0, 0, -1),
+            Fill = new LinearGradientBrush
+            {
+                StartPoint = new Windows.Foundation.Point(0, 0),
+                EndPoint = new Windows.Foundation.Point(1, 0),
+                GradientStops =
+                {
+                    new GradientStop { Offset = 0.14, Color = Hue(lit & 0x00FFFFFFu) },
+                    new GradientStop { Offset = 0.5, Color = Hue(lit) },
+                    new GradientStop { Offset = 0.86, Color = Hue(lit & 0x00FFFFFFu) },
+                },
+            },
+        };
+    }
+
+    /// <summary>What colour a heading's tile is: by what the section is about.</summary>
+    private static uint TileOf(string glyph) => glyph switch
+    {
+        "Computer" or "Layout" or "Rocket" => 0xFF3573D3,
+        "Cpu" or "Globe" or "Download" => 0xFF22838A,
+        "Pulse" => 0xFFC23C72,
+        "Sliders" or "Brush" => 0xFF7454CE,
+        "List" or "Power" => 0xFF2C8A57,
+        "Star" => 0xFFA246B2,
+        _ => 0xFF5E6A79,
+    };
+
+    private static Windows.UI.Color Lighter(Windows.UI.Color c, double by) => Windows.UI.Color.FromArgb(
+        c.A,
+        (byte)(c.R + ((255 - c.R) * by)),
+        (byte)(c.G + ((255 - c.G) * by)),
+        (byte)(c.B + ((255 - c.B) * by)));
+
+    /// <summary>
+    /// One key of a glass rail: words alone, and a white pill under the
+    /// chosen one. A lamp before the word where the thing can be on or off.
+    /// </summary>
+    private static Button Pill(string label, bool? lit, bool chosen, Action click)
+    {
+        var line = new StackPanel
+        {
+            Orientation = Orientation.Horizontal,
+            Spacing = 7,
+            HorizontalAlignment = HorizontalAlignment.Center,
+            Margin = new Thickness(12, 6, 12, 7),
+        };
+
+        Brush ink = chosen ? Paint(Dark ? 0xFF15181Eu : 0xFF1B1B1Bu) : Tx2;
+
+        if (lit is { } on)
+        {
+            Ellipse lamp = LampDot(on);
+
+            // The pill is white in both themes, and the lamp's own colours
+            // are for the ground it usually stands on.
+            if (chosen)
+            {
+                lamp.Fill = on ? Paint(0xFF1F8A4C) : null;
+                lamp.Stroke = on ? null : Paint(0xFF6A7078);
+            }
+
+            line.Children.Add(lamp);
+        }
+
+        line.Children.Add(new TextBlock
+        {
+            Text = label,
+            FontSize = 13,
+            Foreground = ink,
+            TextTrimming = TextTrimming.CharacterEllipsis,
+        });
+
+        var body = new Grid();
+
+        if (chosen)
+        {
+            var under = new Border { IsHitTestVisible = false };
+            var face = new Rectangle
+            {
+                Fill = Paint(Dark ? 0xFFF1F4F8 : 0xFFFFFFFF),
+                RadiusX = 15,
+                RadiusY = 15,
+                IsHitTestVisible = false,
+            };
+
+            body.Children.Add(under);
+            body.Children.Add(face);
+            Shadow(under, face, blur: 3.3, drop: 1, depth: 0.18);
+        }
+
+        body.Children.Add(line);
+
+        var key = new Button
+        {
+            Content = body,
+            MinWidth = 0,
+            MinHeight = 0,
+            Padding = new Thickness(0),
+            BorderThickness = new Thickness(0),
+            CornerRadius = new CornerRadius(15),
+            Background = Clear,
+            HorizontalAlignment = HorizontalAlignment.Stretch,
+            HorizontalContentAlignment = HorizontalAlignment.Stretch,
+            VerticalContentAlignment = VerticalAlignment.Stretch,
+        };
+
+        key.Click += (_, _) => click();
+        return key;
+    }
+
+    /// <summary>A glass rail across the whole column, its keys in equal shares.</summary>
+    private static Grid Rail(IReadOnlyList<(string Label, bool? On)> items, int selected, Action<int> pick)
+    {
+        var row = new Grid();
+
+        for (int i = 0; i < items.Count; i++)
+        {
+            int index = i;
+            Button key = Pill(items[i].Label, items[i].On, i == selected, () => pick(index));
+            row.ColumnDefinitions.Add(
+                new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+            Grid.SetColumn(key, i);
+            row.Children.Add(key);
+        }
+
+        return Recessed(row, radius: 17, padding: 2);
+    }
+
+    /// <summary>Lit is a filled lamp, dark is an empty ring: seen without its colour too.</summary>
+    private static Ellipse LampDot(bool on)
+    {
+        var lamp = new Ellipse
+        {
+            Width = 6,
+            Height = 6,
+            VerticalAlignment = VerticalAlignment.Center,
+            Fill = on ? Lamp(true) : null,
+            Stroke = on ? null : Lamp(false),
+            StrokeThickness = on ? 0 : 1.5,
+        };
+
+        ToolTipService.SetToolTip(lamp, on ? Loc.Tr("LampOn", "Bar on") : Loc.Tr("LampOff", "Bar off"));
+        return lamp;
+    }
+
+    // ------------------------------------------------------------------ rows
 
     /// <summary>
     /// A settings row: a name and its explanation, and the control that acts.
@@ -212,7 +518,12 @@ public static class Braun
     /// </param>
     public static Grid Row(string name, string? note, FrameworkElement? control, bool stack = false)
     {
-        var grid = new Grid { Padding = new Thickness(13, 10, 13, 10), ColumnSpacing = 13 };
+        var grid = new Grid
+        {
+            Padding = new Thickness(13, 10, 13, 10),
+            ColumnSpacing = 13,
+            MinHeight = Glass ? 46 : 0,
+        };
         grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
         grid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
         grid.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
@@ -333,6 +644,13 @@ public static class Braun
         {
             bool on = i == selected;
 
+            if (Glass)
+            {
+                int at = i;
+                row.Children.Add(Pill(labels[i], null, on, () => pick(at)));
+                continue;
+            }
+
             var caption = new TextBlock
             {
                 Text = labels[i],
@@ -370,6 +688,14 @@ public static class Braun
             int index = i;
             key.Click += (_, _) => pick(index);
             row.Children.Add(key);
+        }
+
+        if (Glass)
+        {
+            row.Spacing = 0;
+            Grid rail = Recessed(wide ? Spread(row, labels) : row, radius: 17, padding: 2);
+            rail.HorizontalAlignment = wide ? HorizontalAlignment.Stretch : HorizontalAlignment.Left;
+            return rail;
         }
 
         return wide ? Spread(row, labels) : row;
@@ -479,7 +805,7 @@ public static class Braun
         // keeping a hostage for.
         var ruler = new TextBlock
         {
-            FontSize = 12,
+            FontSize = Glass ? 13 : 12,
 
             // The heaviest weight any of them can switch to: the chosen key is
             // Medium, and a width reserved at Normal clips the moment somebody
@@ -497,7 +823,7 @@ public static class Braun
         }
 
         // The caption's own margins either side of the word.
-        return widest + 8;
+        return widest + (Glass ? 24 : 8);
     }
 
     /// <summary>
@@ -511,6 +837,11 @@ public static class Braun
     public static Grid Tabs(
         IReadOnlyList<(string Glyph, string Label, bool On)> items, int selected, Action<int> pick)
     {
+        if (Glass)
+        {
+            return Rail([.. items.Select(i => (i.Label, (bool?)i.On))], selected, pick);
+        }
+
         // Equal shares of the rail, and the rail across the whole column.
         // The reference's tabs are flex:1 inside a tray that fills its
         // parent; measured on the rendered page, each is 119.5 wide of a
@@ -545,30 +876,7 @@ public static class Braun
                 HorizontalAlignment = HorizontalAlignment.Center,
             };
 
-            // Lit is a filled lamp, dark is an empty ring: the difference
-            // survives being seen without its colour.
-            Ellipse lamp = items[i].On
-                ? new Ellipse
-                {
-                    Width = 6,
-                    Height = 6,
-                    VerticalAlignment = VerticalAlignment.Center,
-                    Fill = Lamp(true),
-                }
-                : new Ellipse
-                {
-                    Width = 6,
-                    Height = 6,
-                    VerticalAlignment = VerticalAlignment.Center,
-                    Stroke = Lamp(false),
-                    StrokeThickness = 1.5,
-                };
-
-            ToolTipService.SetToolTip(
-                lamp,
-                items[i].On ? Loc.Tr("LampOn", "Bar on") : Loc.Tr("LampOff", "Bar off"));
-
-            line.Children.Add(lamp);
+            line.Children.Add(LampDot(items[i].On));
 
             line.Children.Add(new TextBlock
             {
@@ -618,6 +926,11 @@ public static class Braun
     /// </summary>
     public static Grid Strip(IReadOnlyList<string> labels, int selected, Action<int> pick)
     {
+        if (Glass)
+        {
+            return Rail([.. labels.Select(l => (l, (bool?)null))], selected, pick);
+        }
+
         var row = new Grid { ColumnSpacing = 2 };
 
         for (int i = 0; i < labels.Count; i++)
@@ -736,7 +1049,14 @@ public static class Braun
     {
         const double Wide = 38;
         const double Tall = 22;
-        const double Ball = 16;
+
+        // Glass grows the knob when it comes on; the others only move it.
+        double Ball(bool lit) => !Glass ? 16 : lit ? 15 : 12;
+        double At(bool lit) => lit ? Wide - Ball(lit) - 3 : Glass ? 5 : 3;
+        Brush Off() => Glass ? Paint(Dark ? 0xFF9CA2AA : 0xFF6A7078) : LineHi;
+        Brush Cap(bool lit) => Glass
+            ? Paint(lit ? 0xFFFFFFFF : Dark ? 0xFFCFCFCF : 0xFF5A6068)
+            : Cylinder(lit ? 0xFFFFFFFFu : 0xFF7C838Eu, lit ? 0xFFE2E6ECu : 0xFF5A616Bu);
 
         var track = new Grid { Width = Wide, Height = Tall };
 
@@ -749,44 +1069,45 @@ public static class Braun
             RadiusX = Tall / 2,
             RadiusY = Tall / 2,
             Fill = on ? Acc : Sunk,
-            Stroke = on ? Clear : LineHi,
+            Stroke = on ? Clear : Off(),
             StrokeThickness = 1,
         };
 
         track.Children.Add(bed);
 
-        track.Children.Add(new Rectangle
+        if (!Glass)
         {
-            RadiusX = Tall / 2,
-            RadiusY = Tall / 2,
-            StrokeThickness = 1.5,
-            IsHitTestVisible = false,
-            Stroke = Down(Dark ? 0x59000000u : 0x24000000u, 0.45),
-        });
+            track.Children.Add(new Rectangle
+            {
+                RadiusX = Tall / 2,
+                RadiusY = Tall / 2,
+                StrokeThickness = 1.5,
+                IsHitTestVisible = false,
+                Stroke = Down(Dark ? 0x59000000u : 0x24000000u, 0.45),
+            });
+        }
 
         // And the knob is a raised thing, drawn the way every raised thing
         // is: light at the top of its own fill, and a shadow under it.
         var under = new Border
         {
-            Width = Ball,
-            Height = Ball,
+            Width = Ball(on),
+            Height = Ball(on),
             HorizontalAlignment = HorizontalAlignment.Left,
             VerticalAlignment = VerticalAlignment.Center,
-            Margin = new Thickness(on ? Wide - Ball - 3 : 3, 0, 0, 0),
+            Margin = new Thickness(At(on), 0, 0, 0),
             IsHitTestVisible = false,
         };
 
         var ball = new Ellipse
         {
-            Width = Ball,
-            Height = Ball,
+            Width = Ball(on),
+            Height = Ball(on),
             HorizontalAlignment = HorizontalAlignment.Left,
             VerticalAlignment = VerticalAlignment.Center,
             Margin = under.Margin,
             IsHitTestVisible = false,
-            Fill = Cylinder(
-                on ? 0xFFFFFFFFu : 0xFF7C838Eu,
-                on ? 0xFFE2E6ECu : 0xFF5A616Bu),
+            Fill = Cap(on),
         };
 
         track.Children.Add(under);
@@ -796,7 +1117,10 @@ public static class Braun
         // crescent under the cap and the cap looks pushed upwards - which is
         // what it was doing, though the cap is centred to within half a
         // pixel. The reference blurs two.
-        Shadow(under, ball, blur: 2.5, drop: 1, depth: 0.38);
+        if (!Glass)
+        {
+            Shadow(under, ball, blur: 2.5, drop: 1, depth: 0.38);
+        }
 
         var pill = new Button
         {
@@ -814,21 +1138,20 @@ public static class Braun
         // every press after it looked like a broken switch.
         bool state = on;
 
-        void Paint()
+        void Redraw()
         {
             bed.Fill = state ? Acc : Sunk;
-            bed.Stroke = state ? Clear : LineHi;
-            under.Margin = new Thickness(state ? Wide - Ball - 3 : 3, 0, 0, 0);
+            bed.Stroke = state ? Clear : Off();
+            under.Margin = new Thickness(At(state), 0, 0, 0);
+            ball.Width = ball.Height = Ball(state);
             ball.Margin = under.Margin;
-            ball.Fill = Cylinder(
-                state ? 0xFFFFFFFFu : 0xFF7C838Eu,
-                state ? 0xFFE2E6ECu : 0xFF5A616Bu);
+            ball.Fill = Cap(state);
         }
 
         pill.Click += (_, _) =>
         {
             state = !state;
-            Paint();
+            Redraw();
             set(state);
         };
 
@@ -836,7 +1159,7 @@ public static class Braun
         pill.Tag = (Action<bool>)(to =>
         {
             state = to;
-            Paint();
+            Redraw();
         });
 
         return pill;
@@ -854,7 +1177,7 @@ public static class Braun
     public static Button Action(
         string text, Action click, string? glyph = null, bool ghost = true, bool danger = false)
     {
-        Brush ink = danger ? Danger : ghost ? Tx2 : OnAcc;
+        Brush ink = danger ? Danger : ghost ? (Glass ? Tx : Tx2) : OnAcc;
         StackPanel body = Legend(text, glyph, ink);
 
         body.Margin = new Thickness(15, 10, 15, 10);
@@ -864,7 +1187,7 @@ public static class Braun
         // should look like a key.
         Grid face = Raised(
             body,
-            danger ? Paint(Dark ? 0xFF2A1E20u : 0xFFF7EBEB) : ghost ? CardHi : Acc,
+            danger && !Glass ? Paint(Dark ? 0xFF2A1E20u : 0xFFF7EBEB) : ghost || danger ? CardHi : Acc,
             radius: 10,
             blur: 8,
             drop: 1,
@@ -958,6 +1281,12 @@ public static class Braun
         double drop = 2,
         double depth = 0.34)
     {
+        // Glass keys lie flat.
+        if (Glass)
+        {
+            return Flat(content, fill, Math.Min(radius, 7), Clear);
+        }
+
         var stack = new Grid
         {
             HorizontalAlignment = HorizontalAlignment.Stretch,
@@ -1008,14 +1337,17 @@ public static class Braun
         // The far wall of the recess, along the whole outline for the same
         // reason the lit edge is: a band across the top alone leaves the
         // corners flat and the hole stops reading as a hole.
-        stack.Children.Add(new Rectangle
+        if (!Glass)
         {
-            RadiusX = radius,
-            RadiusY = radius,
-            StrokeThickness = 1.5,
-            IsHitTestVisible = false,
-            Stroke = Down(Dark ? 0x66000000u : 0x2E000000u, 0.45),
-        });
+            stack.Children.Add(new Rectangle
+            {
+                RadiusX = radius,
+                RadiusY = radius,
+                StrokeThickness = 1.5,
+                IsHitTestVisible = false,
+                Stroke = Down(Dark ? 0x66000000u : 0x2E000000u, 0.45),
+            });
+        }
 
         if (content is FrameworkElement inside)
         {
@@ -1080,7 +1412,8 @@ public static class Braun
     /// Sized on every layout pass: a sprite visual has no idea what its host
     /// was arranged into.
     /// </remarks>
-    private static void Shadow(Border under, Shape face, double blur, double drop, double depth)
+    private static void Shadow(
+        Border under, Shape face, double blur, double drop, double depth, Windows.UI.Color? colour = null)
     {
         Microsoft.UI.Composition.Visual root =
             Microsoft.UI.Xaml.Hosting.ElementCompositionPreview.GetElementVisual(under);
@@ -1091,7 +1424,7 @@ public static class Braun
         shadow.BlurRadius = (float)blur;
         shadow.Offset = new Vector3(0, (float)drop, 0);
         shadow.Opacity = (float)depth;
-        shadow.Color = Windows.UI.Color.FromArgb(255, 0, 0, 0);
+        shadow.Color = colour ?? Windows.UI.Color.FromArgb(255, 0, 0, 0);
 
         Microsoft.UI.Composition.SpriteVisual sprite = compositor.CreateSpriteVisual();
         sprite.Shadow = shadow;
@@ -1177,9 +1510,9 @@ public static class Braun
             MinWidth = 220,
             SelectedIndex = Math.Clamp(selected, -1, labels.Count - 1),
             Background = CardHi,
-            BorderBrush = Line,
+            BorderBrush = Glass ? Clear : Line,
             BorderThickness = new Thickness(1),
-            CornerRadius = new CornerRadius(10),
+            CornerRadius = new CornerRadius(Glass ? 7 : 10),
             Foreground = Tx,
             Padding = new Thickness(11, 9, 11, 9),
             HorizontalAlignment = HorizontalAlignment.Stretch,

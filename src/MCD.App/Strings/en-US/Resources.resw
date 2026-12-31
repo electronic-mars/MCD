@@ -428,6 +428,21 @@
   <data name="ThemeLabel" xml:space="preserve">
     <value>Theme</value>
   </data>
+  <data name="StyleLabel" xml:space="preserve">
+    <value>Style</value>
+  </data>
+  <data name="StyleHint" xml:space="preserve">
+    <value>Applies to this window. Classic uses the Windows accent color.</value>
+  </data>
+  <data name="StyleStandard" xml:space="preserve">
+    <value>Standard</value>
+  </data>
+  <data name="StyleGlass" xml:space="preserve">
+    <value>Glass</value>
+  </data>
+  <data name="StyleClassic" xml:space="preserve">
+    <value>Classic</value>
+  </data>
   <data name="SenseCpuLoad" xml:space="preserve">
     <value>CPU load.</value>
   </data>

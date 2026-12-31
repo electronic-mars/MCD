@@ -428,6 +428,21 @@
   <data name="ThemeLabel" xml:space="preserve">
     <value>테마</value>
   </data>
+  <data name="StyleLabel" xml:space="preserve">
+    <value>스타일</value>
+  </data>
+  <data name="StyleHint" xml:space="preserve">
+    <value>이 창에 적용됩니다. 클래식은 Windows 테마 컬러를 사용합니다.</value>
+  </data>
+  <data name="StyleStandard" xml:space="preserve">
+    <value>표준</value>
+  </data>
+  <data name="StyleGlass" xml:space="preserve">
+    <value>유리</value>
+  </data>
+  <data name="StyleClassic" xml:space="preserve">
+    <value>클래식</value>
+  </data>
   <data name="SenseCpuLoad" xml:space="preserve">
     <value>CPU 부하.</value>
   </data>

@@ -861,6 +861,19 @@ public partial class App : Application
                 Later(18000, Flip);
             }
 
+            // The three styles, one after another, by the page's own key.
+            if (Environment.GetEnvironmentVariable("MCD_SELFTEST_FLIP") == "style")
+            {
+                foreach ((int after, string style) in new[] { (4000, "glass"), (7000, "classic"), (10000, "standard"), (13000, "glass") })
+                {
+                    Later(after, () =>
+                    {
+                        _settingsWindow?.RehearseStyle(style);
+                        log.LogInformation("selftest.flipped {Style}", style);
+                    });
+                }
+            }
+
             // A widget hidden and brought back with the list's own key.
             if (Environment.GetEnvironmentVariable("MCD_SELFTEST_FLIP") == "hide")
             {

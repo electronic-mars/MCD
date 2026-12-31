@@ -428,6 +428,21 @@
   <data name="ThemeLabel" xml:space="preserve">
     <value>Design</value>
   </data>
+  <data name="StyleLabel" xml:space="preserve">
+    <value>Stil</value>
+  </data>
+  <data name="StyleHint" xml:space="preserve">
+    <value>Gilt für dieses Fenster. „Klassisch“ verwendet die Windows-Akzentfarbe.</value>
+  </data>
+  <data name="StyleStandard" xml:space="preserve">
+    <value>Standard</value>
+  </data>
+  <data name="StyleGlass" xml:space="preserve">
+    <value>Glas</value>
+  </data>
+  <data name="StyleClassic" xml:space="preserve">
+    <value>Klassisch</value>
+  </data>
   <data name="SenseCpuLoad" xml:space="preserve">
     <value>CPU-Auslastung.</value>
   </data>

@@ -792,6 +792,7 @@ public sealed partial class SettingsWindow : Window
         _filling = false;
 
         Root.RequestedTheme = Appearance.Of(look.Theme);
+        Wear(look.Style);
         RefreshLook();
 
         ReloadDocks();
@@ -860,6 +861,19 @@ public sealed partial class SettingsWindow : Window
                 wide: true);
 
         LookBody.Children.Add(Braun.Group(
+            Braun.Row(
+                Loc.Tr("StyleLabel", "Style"),
+                Loc.Tr("StyleHint", "Applies to this window. Classic uses the Windows accent color."),
+                Keys(
+                    [
+                        Loc.Tr("StyleStandard", "Standard"),
+                        Loc.Tr("StyleGlass", "Glass"),
+                        Loc.Tr("StyleClassic", "Classic"),
+                    ],
+                    Array.IndexOf(Skin.Names, Skin.Worn),
+                    i => ApplyLook(style: Skin.Names[i])),
+                stack: true),
+
             Braun.Row(
                 Loc.Tr("ThemeLabel", "Theme"),
                 Loc.Tr("ThemeHint", "Applies to the bars and this window."),
@@ -965,7 +979,7 @@ public sealed partial class SettingsWindow : Window
         bool dark = (ground.R * 299 + ground.G * 587 + ground.B * 114) / 1000 < 128;
 
         Brush ink = look.Accent == "windows"
-            ? Braun.Acc
+            ? Skin.OfWindows(dark)
             : new SolidColorBrush(dark
                 ? Windows.UI.Color.FromArgb(255, 0xE9, 0xEC, 0xF1)
                 : Windows.UI.Color.FromArgb(255, 0x23, 0x26, 0x2B));
@@ -1260,7 +1274,11 @@ public sealed partial class SettingsWindow : Window
     private static readonly string[] Sizes = ["large", "medium", "small"];
 
     private void ApplyLook(
-        string? theme = null, string? backdrop = null, string? accent = null, string? size = null)
+        string? theme = null,
+        string? backdrop = null,
+        string? accent = null,
+        string? size = null,
+        string? style = null)
     {
         SettingsModel current = _settings.Current;
 
@@ -1269,6 +1287,7 @@ public sealed partial class SettingsWindow : Window
         // toast it puts up is painted in the theme the window is in.
         Root.RequestedTheme = Appearance.Of(theme ?? current.App.Theme);
         Braun.Theme = Root.ActualTheme;
+        Wear(style ?? current.App.Style);
 
         Write(
             current with
@@ -1276,6 +1295,7 @@ public sealed partial class SettingsWindow : Window
                 App = current.App with
                 {
                     Theme = theme ?? current.App.Theme,
+                    Style = style ?? current.App.Style,
                     Backdrop = backdrop ?? current.App.Backdrop,
                     Accent = accent ?? current.App.Accent,
                     Size = size ?? current.App.Size,
@@ -1287,7 +1307,8 @@ public sealed partial class SettingsWindow : Window
         RefreshLook();
 
         _log.LogInformation(
-            "settings.appearance theme={Theme} backdrop={Backdrop} accent={Accent}",
+            "settings.appearance style={Style} theme={Theme} backdrop={Backdrop} accent={Accent}",
+            _settings.Current.App.Style,
             _settings.Current.App.Theme,
             _settings.Current.App.Backdrop,
             _settings.Current.App.Accent);
@@ -3562,6 +3583,9 @@ public sealed partial class SettingsWindow : Window
         return $"hidden={now.Hidden} cell={now.Cell} unplaced={_docks.Unplaced(dock.StableId).Count}";
     }
 
+    /// <summary>The style changed by the page's own key, for the unattended check.</summary>
+    public void RehearseStyle(string style) => ApplyLook(style: style);
+
     public string RehearseSwitch(string reading, int pill)
     {
         if (Dock() is not { } dock)
@@ -4037,6 +4061,7 @@ public sealed partial class SettingsWindow : Window
         // The appearance too: a theme taken back is a theme this window was
         // still wearing.
         Root.RequestedTheme = Appearance.Of(_settings.Current.App.Theme);
+        Skin.Wear(_settings.Current.App.Style);
         Repaint();
     }
 
@@ -4107,10 +4132,70 @@ public sealed partial class SettingsWindow : Window
         ShowSources();
     }
 
-    private void PaintGround() =>
-        Root.Background = new SolidColorBrush(Root.ActualTheme == ElementTheme.Light
-            ? Windows.UI.Color.FromArgb(255, 0xED, 0xEA, 0xE3)
-            : Windows.UI.Color.FromArgb(255, 0x1C, 0x1F, 0x24));
+    /// <summary>Puts a style on the program, and on this window at once.</summary>
+    private void Wear(string style)
+    {
+        string worn = Skin.Worn;
+        Skin.Wear(style);
+
+        if (Skin.Worn != worn)
+        {
+            Repaint();
+        }
+    }
+
+    /// <summary>
+    /// The ground of the window, and the brushes the page's own markup draws
+    /// with: glass has other colours for them, and real acrylic behind.
+    /// </summary>
+    private void PaintGround()
+    {
+        bool light = Root.ActualTheme == ElementTheme.Light;
+
+        bool acrylic = Skin.Glass
+            && Microsoft.UI.Composition.SystemBackdrops.DesktopAcrylicController.IsSupported()
+            && !new Windows.UI.ViewManagement.AccessibilitySettings().HighContrast;
+
+        if (acrylic != SystemBackdrop is not null)
+        {
+            SystemBackdrop = acrylic ? new Mcd.App.Dock.ThinAcrylicBackdrop() : null;
+        }
+
+        Root.Background = !acrylic ? Braun.Bg : new SolidColorBrush(light
+            ? Windows.UI.Color.FromArgb(0xCC, 0xF3, 0xF5, 0xF8)
+            : Windows.UI.Color.FromArgb(0xC7, 0x0E, 0x11, 0x17));
+
+        if (Root.Resources.ThemeDictionaries[light ? "Light" : "Default"] is not ResourceDictionary markup)
+        {
+            return;
+        }
+
+        foreach ((string key, Brush glass) in new[]
+        {
+            // Opaque: the notice over the page is made of it.
+            ("BraunPanelHi", new SolidColorBrush(light
+                ? Windows.UI.Color.FromArgb(0xFF, 0xF6, 0xF7, 0xF9)
+                : Windows.UI.Color.FromArgb(0xFF, 0x24, 0x2A, 0x33))),
+            ("BraunCard", Braun.Card),
+            ("BraunLine", Braun.Line),
+            ("BraunLineHi", Braun.LineHi),
+            ("BraunTx", Braun.Tx),
+            ("BraunTx2", Braun.Tx2),
+            ("BraunTx3", Braun.Tx3),
+            ("NavigationViewDefaultPaneBackground", new SolidColorBrush(Microsoft.UI.Colors.Transparent)),
+            ("NavigationViewContentGridBorderBrush", Braun.Line),
+        })
+        {
+            if (markup[key] is SolidColorBrush drawn)
+            {
+                // What the markup says, kept for the way back.
+                _markup.TryAdd((key, light), drawn.Color);
+                drawn.Color = Skin.Glass ? ((SolidColorBrush)glass).Color : _markup[(key, light)];
+            }
+        }
+    }
+
+    private readonly Dictionary<(string Key, bool Light), Windows.UI.Color> _markup = [];
 
     private void Restart()
     {
@@ -5189,10 +5274,10 @@ public sealed partial class SettingsWindow : Window
 
         words.Children.Add(new TextBlock
         {
-            Text = "MASTER CONTROL DOCK",
-            FontSize = 12,
-            FontWeight = Microsoft.UI.Text.FontWeights.Medium,
-            CharacterSpacing = 160,
+            Text = Skin.Glass ? "Master Control Dock" : "MASTER CONTROL DOCK",
+            FontSize = Skin.Glass ? 18 : 12,
+            FontWeight = Skin.Glass ? Microsoft.UI.Text.FontWeights.SemiBold : Microsoft.UI.Text.FontWeights.Medium,
+            CharacterSpacing = Skin.Glass ? 0 : 160,
             Foreground = Braun.Tx,
         });
 
@@ -5727,6 +5812,7 @@ public sealed partial class SettingsWindow : Window
         _mine = _settings.Current;
 
         Root.RequestedTheme = Appearance.Of(_settings.Current.App.Theme);
+        Skin.Wear(_settings.Current.App.Style);
         Repaint();
     }
 

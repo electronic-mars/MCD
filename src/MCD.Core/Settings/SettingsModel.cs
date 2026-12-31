@@ -64,6 +64,12 @@ public sealed record AppSettings
     /// </summary>
     public bool HeatAlert { get; init; }
 
+    /// <summary>
+    /// What the settings window is drawn as, and the program's accent:
+    /// "standard", "glass" or "classic", which wears Windows' own accent.
+    /// </summary>
+    public string Style { get; init; } = "standard";
+
     /// <summary>"system", "light" or "dark".</summary>
     public string Theme { get; init; } = "system";
 

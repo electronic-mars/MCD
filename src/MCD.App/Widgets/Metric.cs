@@ -834,7 +834,7 @@ public sealed partial class Metric : ObservableObject
 
     private Brush Accented => Braun
         ? Palette.Get("McdReadingAccent")
-        : Palette.Get("AccentTextFillColorPrimaryBrush");
+        : Skin.OfWindows(Palette.Dark);
 
     private static Brush Secondary =>
         Palette.Get("TextFillColorSecondaryBrush");

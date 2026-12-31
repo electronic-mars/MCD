@@ -54,6 +54,7 @@ public sealed class DockWindowManager : IDisposable
         _coalescer = coalescer;
         _sensors = sensors;
         _ui = DispatcherQueue.GetForCurrentThread();
+        Skin.Wear(settings.Current.App.Style);
 
         // Kept, so they can be taken off again. A manager that is disposed
         // while the shell restarts would otherwise put the docks back up
@@ -70,6 +71,7 @@ public sealed class DockWindowManager : IDisposable
                 _ui.TryEnqueue(() =>
                 {
                     Interlocked.Exchange(ref _reapplyQueued, 0);
+                    Skin.Wear(_settings.Current.App.Style);
                     ReapplySettings();
                 });
             }

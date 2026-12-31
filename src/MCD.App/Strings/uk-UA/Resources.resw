@@ -428,6 +428,21 @@
   <data name="ThemeLabel" xml:space="preserve">
     <value>Тема</value>
   </data>
+  <data name="StyleLabel" xml:space="preserve">
+    <value>Стиль</value>
+  </data>
+  <data name="StyleHint" xml:space="preserve">
+    <value>Застосовується до цього вікна. Класичний використовує колір акценту Windows.</value>
+  </data>
+  <data name="StyleStandard" xml:space="preserve">
+    <value>Стандартний</value>
+  </data>
+  <data name="StyleGlass" xml:space="preserve">
+    <value>Скло</value>
+  </data>
+  <data name="StyleClassic" xml:space="preserve">
+    <value>Класичний</value>
+  </data>
   <data name="SenseCpuLoad" xml:space="preserve">
     <value>Навантаження CPU.</value>
   </data>

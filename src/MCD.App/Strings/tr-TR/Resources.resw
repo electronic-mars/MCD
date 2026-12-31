@@ -428,6 +428,21 @@
   <data name="ThemeLabel" xml:space="preserve">
     <value>Tema</value>
   </data>
+  <data name="StyleLabel" xml:space="preserve">
+    <value>Stil</value>
+  </data>
+  <data name="StyleHint" xml:space="preserve">
+    <value>Bu pencereye uygulanır. Klasik, Windows vurgu rengini kullanır.</value>
+  </data>
+  <data name="StyleStandard" xml:space="preserve">
+    <value>Standart</value>
+  </data>
+  <data name="StyleGlass" xml:space="preserve">
+    <value>Cam</value>
+  </data>
+  <data name="StyleClassic" xml:space="preserve">
+    <value>Klasik</value>
+  </data>
   <data name="SenseCpuLoad" xml:space="preserve">
     <value>CPU yükü.</value>
   </data>

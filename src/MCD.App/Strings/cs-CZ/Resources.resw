@@ -428,6 +428,21 @@
   <data name="ThemeLabel" xml:space="preserve">
     <value>Motiv</value>
   </data>
+  <data name="StyleLabel" xml:space="preserve">
+    <value>Styl</value>
+  </data>
+  <data name="StyleHint" xml:space="preserve">
+    <value>Platí pro toto okno. Klasický styl používá barvu motivu Windows.</value>
+  </data>
+  <data name="StyleStandard" xml:space="preserve">
+    <value>Standardní</value>
+  </data>
+  <data name="StyleGlass" xml:space="preserve">
+    <value>Sklo</value>
+  </data>
+  <data name="StyleClassic" xml:space="preserve">
+    <value>Klasický</value>
+  </data>
   <data name="SenseCpuLoad" xml:space="preserve">
     <value>Zatížení CPU.</value>
   </data>

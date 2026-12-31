@@ -428,6 +428,21 @@
   <data name="ThemeLabel" xml:space="preserve">
     <value>Motyw</value>
   </data>
+  <data name="StyleLabel" xml:space="preserve">
+    <value>Styl</value>
+  </data>
+  <data name="StyleHint" xml:space="preserve">
+    <value>Dotyczy tego okna. Styl klasyczny używa koloru wiodącego systemu Windows.</value>
+  </data>
+  <data name="StyleStandard" xml:space="preserve">
+    <value>Standardowy</value>
+  </data>
+  <data name="StyleGlass" xml:space="preserve">
+    <value>Szkło</value>
+  </data>
+  <data name="StyleClassic" xml:space="preserve">
+    <value>Klasyczny</value>
+  </data>
   <data name="SenseCpuLoad" xml:space="preserve">
     <value>Obciążenie CPU.</value>
   </data>

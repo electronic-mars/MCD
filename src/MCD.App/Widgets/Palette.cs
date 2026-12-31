@@ -26,6 +26,11 @@ public static class Palette
     /// <summary>The theme the bars were last told to be in.</summary>
     public static ElementTheme Theme { get; set; } = ElementTheme.Default;
 
+    /// <summary>Whether that comes out dark: a bar that follows Windows is as dark as Windows is.</summary>
+    public static bool Dark => Theme == ElementTheme.Default
+        ? Application.Current.RequestedTheme == ApplicationTheme.Dark
+        : Theme == ElementTheme.Dark;
+
     public static Brush Get(string key)
     {
         ElementTheme theme = Theme;
