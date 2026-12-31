@@ -132,6 +132,7 @@ public sealed partial class SettingsWindow : Window
         _refresh.Interval = TimeSpan.FromSeconds(1);
         _refresh.Tick += (_, _) => Tick();
         Closed += (_, _) => _refresh.Stop();
+        Closed += (_, _) => _picture?.Dispose();
 
         _toast = DispatcherQueue.CreateTimer();
         _toast.Interval = TimeSpan.FromSeconds(5);
@@ -4947,6 +4948,12 @@ public sealed partial class SettingsWindow : Window
 
         ImmutableArray<MonitorConfig> monitors = current.Monitors;
         MonitorConfig[] bars = [.. monitors.Where(m => m.Enabled)];
+
+        // Every bar switched off: any of them can still be filled.
+        if (bars.Length == 0)
+        {
+            bars = [.. monitors];
+        }
 
         if (bars.Length == 1)
         {
