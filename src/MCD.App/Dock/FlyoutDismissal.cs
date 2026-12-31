@@ -23,8 +23,8 @@ namespace Mcd.App.Dock;
 /// from this program, or resting without moving, and no key pressed in it.
 /// </para>
 /// <para>
-/// The one with the list of programs is read rather than worked, so a pointer
-/// resting on it is use as well: its ten seconds begin when the pointer leaves.
+/// The charts behind a reading are read rather than worked, so a pointer
+/// resting on them is use as well: their ten seconds begin when it leaves.
 /// </para>
 /// <para>
 /// A panel is told from everything else by the window it is drawn in, so
@@ -63,19 +63,18 @@ public static class FlyoutDismissal
     private static DispatcherQueueTimer? _timer;
     private static (int X, int Y) _pointer;
 
-    /// <summary>Watches this flyout every time it opens. Asking twice changes nothing.</summary>
-    public static void Watch(FlyoutBase flyout)
+    /// <summary>
+    /// Watches this flyout every time it opens. Asking twice changes nothing.
+    /// One that stays is kept open by a pointer that only rests on it.
+    /// </summary>
+    public static void Watch(FlyoutBase flyout, bool stays = false)
     {
         if (Known.TryGetValue(flyout, out _))
         {
             return;
         }
 
-        var watched = new Watched
-        {
-            Stays = flyout is Flyout { Content: { } shown } && Mcd.App.Widgets.ProgramList.In(shown),
-        };
-
+        var watched = new Watched { Stays = stays };
         Known.Add(flyout, watched);
 
         flyout.ShouldConstrainToRootBounds = false;

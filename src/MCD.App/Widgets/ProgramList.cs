@@ -61,7 +61,6 @@ public sealed class ProgramList
     private ProgramList(bool processor)
     {
         _processor = processor;
-        _root.Tag = this;
 
         _root.Children.Add(new TextBlock
         {
@@ -120,10 +119,6 @@ public sealed class ProgramList
             "ram" => new ProgramList(processor: false)._root,
             _ => null,
         };
-
-    /// <summary>Whether a panel opened from the bar has a list of programs in it.</summary>
-    public static bool In(UIElement panel) =>
-        panel is Panel { Children: var parts } && parts.Any(p => p is FrameworkElement { Tag: ProgramList });
 
     private async void Watch(CancellationToken gone)
     {

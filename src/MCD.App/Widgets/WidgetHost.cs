@@ -137,7 +137,7 @@ public sealed partial class WidgetHost : ContentControl, IDisposable
                 },
             };
 
-            Mcd.App.Dock.FlyoutDismissal.Watch(flyout);
+            Mcd.App.Dock.FlyoutDismissal.Watch(flyout, stays: true);
             flyout.ShowAt(this);
             return;
         }
