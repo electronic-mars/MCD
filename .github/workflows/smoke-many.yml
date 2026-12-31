@@ -10,7 +10,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [1, 2, 3, 4, 5, 6]
+        part: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
@@ -21,17 +21,22 @@ jobs:
       - shell: pwsh
         run: |
           $bad = 0; $said = @(); $ends = @()
+          $load = @()
           foreach ($i in 1..8) {
-            $out = pwsh tools/smoke.ps1 -Seconds 10 -Lang ru-RU -Configuration Release *>&1 | Out-String -Width 400
+            $lang = if ($i % 2) { '' } else { 'ru-RU' }
+            # From the third run on the processor is kept busy, a little more each time.
+            if ($i -in 3, 5, 7) { $load += 1..2 | ForEach-Object { Start-Process pwsh -ArgumentList '-NoProfile','-Command','while ($true) { }' -PassThru -WindowStyle Hidden } }
+            $out = pwsh tools/smoke.ps1 -Seconds 10 -Lang "$lang"  -Configuration Release *>&1 | Out-String -Width 400
             $ok = $LASTEXITCODE -eq 0
             $t = [regex]::Matches($out, '(?m)^\S+ (\S+) .*(=== start|selftest\.(?:reopened|menued|rehearsing|rehearsed|done))')
             $ends += ($t | ForEach-Object { $_.Groups[1].Value.Substring(3) + ' ' + $_.Groups[2].Value.Replace('selftest.','') }) -join ', '
             if (-not $ok) {
               $bad++
               $why = [regex]::Matches($out, '(?m)^(FAIL:.*|.*LEVEL=(?:ERROR|FATAL|WARN).*(?:\r?\n(?!\d{4}-).*){0,8}|.*(?:refused|never ended).*)') | ForEach-Object { $_.Value.Trim() }
-              $said += "run ${i}: " + (($why -join "`n") + "`n--- tail`n" + $out.Substring([Math]::Max(0, $out.Length - 1500)))
+              $said += "run $i load=$($load.Count): " + (($why -join "`n") + "`n--- tail`n" + $out.Substring([Math]::Max(0, $out.Length - 1500)))
             }
           }
+          $load | Stop-Process -Force
           $s = "bad $bad of 8`n" + ($ends -join "`n")
           Write-Host ("::notice::" + $s.Replace('%','%25').Replace("`r",'').Replace("`n",'%0A'))
           foreach ($x in $said | Select-Object -First 4) { Write-Host ("::error::" + $x.Replace('%','%25').Replace("`r",'').Replace("`n",'%0A')) }
