@@ -55,7 +55,7 @@ public static class IconPicker
         {
             Data = (Geometry)Microsoft.UI.Xaml.Markup.XamlBindingHelper.ConvertValue(
                 typeof(Geometry), IconLibrary.Paths[glyph]),
-            Stroke = (Brush)Application.Current.Resources["TextFillColorPrimaryBrush"],
+            Style = (Style)Application.Current.Resources["DrawnIcon"],
             StrokeThickness = 1.5,
             StrokeLineJoin = PenLineJoin.Round,
             StrokeStartLineCap = PenLineCap.Round,
@@ -132,10 +132,8 @@ public static class IconPicker
 
                     // The one already worn is marked, so the grid answers "which
                     // is it now" as well as "which could it be".
+                    Style = (Style)Application.Current.Resources["IconChoice"],
                     BorderThickness = new Thickness(current ? 1 : 0),
-                    BorderBrush = current
-                        ? (Brush)Application.Current.Resources["AccentTextFillColorPrimaryBrush"]
-                        : null,
                     CornerRadius = new CornerRadius(6),
                     Content = Drawn(glyph, 24),
                 };

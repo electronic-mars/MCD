@@ -46,6 +46,18 @@
         </Border>
     </ControlTemplate>
 
+    <!-- The colours of the icon picker, which is built in code. Asked for
+         there, a brush comes in the theme Windows is in: white icons in a
+         light settings window. From here it is the theme of the window.
+         Without BasedOn the button is the old one, which shrinks its icon
+         when pressed. -->
+    <Style x:Key="DrawnIcon" TargetType="Path">
+        <Setter Property="Stroke" Value="{ThemeResource TextFillColorPrimaryBrush}" />
+    </Style>
+    <Style x:Key="IconChoice" TargetType="Button" BasedOn="{StaticResource DefaultButtonStyle}">
+        <Setter Property="BorderBrush" Value="{ThemeResource AccentTextFillColorPrimaryBrush}" />
+    </Style>
+
 
     <!--
         One reading: a drawn icon, then the figure. The numbers use a monospaced
