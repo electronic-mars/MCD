@@ -300,9 +300,8 @@ public sealed class CpuControl : IDisposable
             return false;
         }
 
-        SettingsModel current = _settings.Current;
         _settings.Commit(
-            current with { Processor = current.Processor with { Profile = CpuProfile.Quiet, Guarded = true } },
+            now => now with { Processor = now.Processor with { Profile = CpuProfile.Quiet, Guarded = true } },
             WriteReason.PowerPlan);
 
         _cause = "too hot";
@@ -329,9 +328,8 @@ public sealed class CpuControl : IDisposable
 
             if (next.Length > 0 && next != chosen.Profile)
             {
-                SettingsModel current = _settings.Current;
                 _settings.Commit(
-                    current with { Processor = current.Processor with { Profile = next } },
+                    now => now with { Processor = now.Processor with { Profile = next } },
                     WriteReason.PowerPlan);
 
                 _cause = mains ? "plugged in" : "unplugged";
@@ -461,7 +459,7 @@ public sealed class CpuControl : IDisposable
 
         // Onto the settings as they are now, not as they were before the plan
         // was written: whatever the window committed meanwhile stays.
-        _settings.Commit(_settings.Current with { PlanBefore = result.Before }, WriteReason.PowerPlan);
+        _settings.Commit(now => now with { PlanBefore = result.Before }, WriteReason.PowerPlan);
 
         WriteDown(_log, result, id, why);
 
@@ -528,7 +526,7 @@ public sealed class CpuControl : IDisposable
             plan ?? new WindowsPlan(), null, hybrid: false, before with { HoldP = 0, HoldE = 0 }, Environment.MachineName);
 
         settings.Commit(
-            settings.Current with
+            now => now with
             {
                 PlanBefore = before.Machine == Environment.MachineName
                     ? result.Before with { HoldP = before.HoldP, HoldE = before.HoldE, Told = before.Told }

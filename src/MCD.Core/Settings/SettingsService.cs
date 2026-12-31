@@ -154,6 +154,12 @@ public sealed class SettingsService : IDisposable
     }
 
     /// <summary>Replaces the settings and schedules a write.</summary>
+    /// <remarks>
+    /// All but what is remembered of the power plan. The processor's rounds
+    /// write that, from a thread of their own, and settings put together a
+    /// moment before one of them would bring the old record back - when the
+    /// record is the only way back to the plan as it was.
+    /// </remarks>
     /// <param name="what">
     /// What the change is called, when it is one a person could want back.
     /// Null for the program's own housekeeping - a topology reconcile, a
@@ -166,12 +172,28 @@ public sealed class SettingsService : IDisposable
     /// </param>
     /// <returns>Whether anything changed.</returns>
     public bool Commit(
-        SettingsModel model, WriteReason reason, string? what = null, string? where = null)
+        SettingsModel model, WriteReason reason, string? what = null, string? where = null) =>
+        Commit(
+            now => model.PlanBefore == now.PlanBefore ? model : model with { PlanBefore = now.PlanBefore },
+            reason,
+            what,
+            where);
+
+    /// <summary>
+    /// The same for whoever writes from a thread of their own: the change is
+    /// made to the settings as they are at that moment, so nothing written
+    /// meanwhile is lost.
+    /// </summary>
+    public bool Commit(
+        Func<SettingsModel, SettingsModel> change, WriteReason reason, string? what = null, string? where = null)
     {
         SettingsModel previous;
+        SettingsModel model;
 
         lock (_gate)
         {
+            model = change(_current);
+
             // Compared by what they say, not by reference: a list of widgets
             // made again with the same widgets is a new list of the same
             // settings. Taken for a change, pressing the edge a bar already
@@ -372,9 +394,6 @@ public sealed class SettingsService : IDisposable
 
         SettingsModel next = theirs with
         {
-            // What this computer's power plan had, not what a file says: lost,
-            // there would be no way back to it.
-            PlanBefore = here.PlanBefore,
             Monitors =
             [
                 .. here.Monitors.Select((mine, i) => i < filled

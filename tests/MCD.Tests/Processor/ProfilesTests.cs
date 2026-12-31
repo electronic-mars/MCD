@@ -343,7 +343,7 @@ public sealed class ProfilesTests
             using (var settings = new SettingsService(NullLogger<SettingsService>.Instance, dir))
             {
                 PlanBackup before = Profiles.Apply(plan, Hot, hybrid: true, new PlanBackup(), Environment.MachineName).Before;
-                settings.Commit(settings.Current with { PlanBefore = before }, WriteReason.PowerPlan);
+                settings.Commit(now => now with { PlanBefore = before }, WriteReason.PowerPlan);
 
                 CpuControl.PutBack(settings, NullLogger.Instance, plan).ShouldBeTrue();
             }

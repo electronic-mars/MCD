@@ -484,9 +484,9 @@ public sealed class SettingsServiceTests : IDisposable
         using (SettingsService first = Open())
         {
             first.Commit(
-                first.Current with
+                now => now with
                 {
-                    Processor = first.Current.Processor with { Profile = CpuProfile.Quiet, Programs = [rule] },
+                    Processor = now.Processor with { Profile = CpuProfile.Quiet, Programs = [rule] },
                     PlanBefore = new PlanBackup
                     {
                         Machine = "THIS-PC",
@@ -512,6 +512,26 @@ public sealed class SettingsServiceTests : IDisposable
     }
 
     [Fact]
+    public void AWindowsChangeMadeBeforeARoundDoesNotPutTheOldRecordOfThePlanBack()
+    {
+        using SettingsService service = Open();
+        SettingsModel seen = service.Current;
+
+        // Written by a round of the processor's while the window was at it.
+        var record = new PlanBackup
+        {
+            Machine = "THIS-PC",
+            Values = System.Collections.Immutable.ImmutableDictionary<string, string>.Empty.Add("a/b/ac", "4"),
+        };
+        service.Commit(now => now with { PlanBefore = record }, WriteReason.PowerPlan);
+
+        service.Commit(seen with { App = seen.App with { Language = "uk-UA" } }, WriteReason.UserAction);
+
+        service.Current.App.Language.ShouldBe("uk-UA");
+        service.Current.PlanBefore.ShouldBe(record);
+    }
+
+    [Fact]
     public void AnImportLeavesTheRecordOfThisComputersPlanAlone()
     {
         string copy = Path.Combine(_dir, "copy.json");
@@ -526,7 +546,7 @@ public sealed class SettingsServiceTests : IDisposable
             Values = System.Collections.Immutable.ImmutableDictionary<string, string>.Empty.Add("a/b/ac", "4"),
             HoldP = 3800,
         };
-        service.Commit(service.Current with { PlanBefore = record }, WriteReason.PowerPlan);
+        service.Commit(now => now with { PlanBefore = record }, WriteReason.PowerPlan);
 
         service.Import(copy, "loaded").ShouldNotBeNull();
 
@@ -597,7 +617,7 @@ public sealed class SettingsServiceTests : IDisposable
         // Written down by the profile going in: nobody's change to take back,
         // and the one thing that can put the plan back afterwards.
         service.Commit(
-            service.Current with
+            now => now with
             {
                 PlanBefore = new PlanBackup
                 {

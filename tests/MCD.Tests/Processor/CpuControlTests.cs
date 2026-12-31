@@ -80,6 +80,42 @@ public sealed class CpuControlTests : IDisposable
     }
 
     [Fact]
+    public async Task ARoundTakesNothingBackThatTheWindowWroteMeanwhile()
+    {
+        using var enough = new CancellationTokenSource();
+
+        // Another plan every time, so that each round writes its record.
+        Task rounds = Task.Run(() =>
+        {
+            for (int i = 0; !enough.IsCancellationRequested; i++)
+            {
+                _plan.Scheme = i % 2 == 0 ? HighPerformance : Balanced;
+                _control.Pump();
+            }
+        });
+
+        try
+        {
+            // Often enough, and never in step, to meet a round at its write.
+            for (int i = 1; i <= 5000; i++)
+            {
+                SettingsModel now = _settings.Current;
+                _settings.Commit(now with { App = now.App with { Language = $"{i}" } }, WriteReason.UserAction);
+                Thread.SpinWait(i % 1000);
+
+                _settings.Current.App.Language.ShouldBe($"{i}");
+            }
+        }
+        finally
+        {
+            await enough.CancelAsync();
+            await rounds;
+        }
+
+        _settings.Current.App.Language.ShouldBe("5000");
+    }
+
+    [Fact]
     public void WhatTheFirstRoundHasToSayIsHeard()
     {
         // Quiet when the program was last here, Normal by the time it starts:
@@ -203,7 +239,7 @@ public sealed class CpuControlTests : IDisposable
     public void ACeilingKeptOnAnotherComputerIsNotTakenForOneHere()
     {
         _settings.Commit(
-            _settings.Current with { PlanBefore = new PlanBackup { Machine = "another", HoldP = 3800, HoldE = 3600 } },
+            now => now with { PlanBefore = new PlanBackup { Machine = "another", HoldP = 3800, HoldE = 3600 } },
             WriteReason.UserAction,
             "a settings file brought over");
 
