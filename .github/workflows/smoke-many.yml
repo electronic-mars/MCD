@@ -10,16 +10,14 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        code: ['v0.1.27', 'a0635fcc9a602b45a5f6763c2bab6aa5beac12ec']
-        part: [1, 2, 3, 4, 5, 6]
+        part: [1, 2, 3, 4, 5, 6, 7, 8]
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ matrix.code }}
+          ref: 'a0635fcc9a602b45a5f6763c2bab6aa5beac12ec'
       - uses: actions/setup-dotnet@v4
         with:
           global-json-file: global.json
-      # The order that ends the program, every time: the bars rebuilt, then the window closed.
       - shell: pwsh
         run: |
           $f = 'src/MCD.App/App.xaml.cs'; $t = [IO.File]::ReadAllText($f)
@@ -29,19 +27,25 @@ jobs:
       - run: dotnet build --no-restore --configuration Release -p:SelfTest=true
       - shell: pwsh
         run: |
-          $since = Get-Date; $bad = 0; $ends = @()
+          function Say($x) { Write-Host ("::notice::" + $x.Replace('%','%25').Replace("`r",'').Replace("`n",'%0A')) }
+          $k = 'HKLM:\SOFTWARE\Microsoft\Windows\Windows Error Reporting\LocalDumps\MasterControlDock.exe'
+          New-Item $k -Force | Out-Null; New-Item C:\dumps -ItemType Directory -Force | Out-Null
+          Set-ItemProperty $k DumpFolder 'C:\dumps'; Set-ItemProperty $k DumpType 2 -Type DWord; Set-ItemProperty $k DumpCount 3 -Type DWord
           $load = 1..6 | ForEach-Object { Start-Process pwsh -ArgumentList '-NoProfile','-Command','while ($true) { }' -PassThru -WindowStyle Hidden }
-          foreach ($i in 1..10) {
-            $out = pwsh tools/smoke.ps1 -Seconds 10 -Lang ru-RU -Configuration Release *>&1 | Out-String -Width 400
-            if ($LASTEXITCODE -ne 0) { $bad++ }
-            $order = ([regex]::Matches($out, 'selftest\.(menued|rehearsed|done)') | ForEach-Object { $_.Groups[1].Value }) -join ' '
-            $why = ([regex]::Matches($out, '(?m)^FAIL: .*|never ended on its own|Cannot find a process|LEVEL=(?:ERROR|FATAL).*') | ForEach-Object { $_.Value.Trim() } | Select-Object -Unique) -join '; '
-            $ends += "${i}: $order | $why"
+          $n = 0
+          while ($n -lt 16 -and -not (Get-ChildItem C:\dumps -Filter *.dmp)) { $n++; $out = pwsh tools/smoke.ps1 -Seconds 10 -Lang ru-RU -Configuration Release *>&1 | Out-String -Width 400 }
+          $load | Stop-Process -Force; Start-Sleep 5
+          $d = Get-ChildItem C:\dumps -Filter *.dmp | Select-Object -First 1
+          if (-not $d) { Say "no crash in $n runs"; exit 0 }
+          $cdb = 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x64\cdb.exe'
+          if (-not (Test-Path $cdb)) { Say "no cdb" } else {
+            $r = & $cdb -z $d.FullName -y 'srv*C:\sym*https://msdl.microsoft.com/download/symbols' -c '.ecxr; kc 70; q' 2>&1 | Out-String -Width 300
+            $i = $r.IndexOf('Call Site'); if ($i -lt 0) { $i = [Math]::Max(0, $r.Length - 5000) }
+            Say ("run $n NATIVE`n" + $r.Substring($i, [Math]::Min(6000, $r.Length - $i)))
           }
-          $load | Stop-Process -Force
-          $ev = Get-WinEvent -FilterHashtable @{ LogName = 'Application'; StartTime = $since; Id = 1000, 1001, 1002, 1026 } -ErrorAction SilentlyContinue |
-            Where-Object { $_.Message -match 'MasterControlDock' } | ForEach-Object { "$($_.Id) " + ($_.Message -replace '\s+', ' ').Substring(0, [Math]::Min(700, ($_.Message -replace '\s+', ' ').Length)) }
-          $s = "${{ matrix.code }} bad $bad of 10`n" + ($ends -join "`n")
-          Write-Host ("::notice::" + $s.Replace('%','%25').Replace("`n",'%0A'))
-          $ev | Select-Object -First 4 | ForEach-Object { Write-Host ("::notice::${{ matrix.code }} EVENT " + $_.Replace('%','%25')) }
+          dotnet tool install -g dotnet-dump 2>&1 | Out-Null
+          $m = & "$env:USERPROFILE\.dotnet\tools\dotnet-dump" analyze $d.FullName -c 'setthread 0' -c 'clrstack' -c 'exit' 2>&1 | Out-String -Width 300
+          Say ("run $n MANAGED`n" + $m.Substring([Math]::Max(0, $m.Length - 7000)))
+          $o = [regex]::Matches($out, '(?m)^\d{4}-.*') | Select-Object -Last 25 | ForEach-Object { $_.Value.Trim() }
+          Say ("run $n LOG`n" + ($o -join "`n"))
           exit 0
