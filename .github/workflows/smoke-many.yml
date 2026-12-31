@@ -10,7 +10,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        code: ['v0.1.26', 'v0.1.27']
+        code: ['v0.1.27', 'a0635fcc9a602b45a5f6763c2bab6aa5beac12ec']
         part: [1, 2, 3, 4, 5, 6]
     steps:
       - uses: actions/checkout@v4
@@ -19,6 +19,12 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           global-json-file: global.json
+      # The order that ends the program, every time: the bars rebuilt, then the window closed.
+      - shell: pwsh
+        run: |
+          $f = 'src/MCD.App/App.xaml.cs'; $t = [IO.File]::ReadAllText($f)
+          if (-not $t.Contains('Later(1600, () =>')) { throw 'nothing to change' }
+          [IO.File]::WriteAllText($f, $t.Replace('Later(1600, () =>', 'Later(2001, () =>'))
       - run: dotnet restore
       - run: dotnet build --no-restore --configuration Release -p:SelfTest=true
       - shell: pwsh
