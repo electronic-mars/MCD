@@ -1369,6 +1369,13 @@ public sealed partial class DockWindow : Window
                         new Uri(context.BackdropImage)),
                     Stretch = Stretch.UniformToFill,
                 },
+
+            // In the bar's theme, like the words on it. The resource is in
+            // Windows': a light bar on a dark Windows was dark under dark
+            // words. Palette is no help with this one, the framework answers
+            // with Windows' colour there too. So the two are written out.
+            _ when context.Theme == ElementTheme.Light => new SolidColorBrush(Argb(0xFFF3F3F3)),
+            _ when context.Theme == ElementTheme.Dark => new SolidColorBrush(Argb(0xFF202020)),
             _ => (Brush)Application.Current.Resources["SolidBackgroundFillColorBaseBrush"],
         };
     }

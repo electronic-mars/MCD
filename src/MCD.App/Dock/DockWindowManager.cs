@@ -487,11 +487,11 @@ public sealed class DockWindowManager : IDisposable
         AppSettings app = _settings.Current.App;
 
         // Windows high-contrast: the system's own colours on a plain ground,
-        // whatever finish was chosen - a translucent or pictured bar under
-        // text is exactly what that mode exists to get rid of.
-        if (new Windows.UI.ViewManagement.AccessibilitySettings().HighContrast && app.Backdrop != "solid")
+        // whatever finish or theme was chosen - a translucent or pictured bar
+        // under text is exactly what that mode exists to get rid of.
+        if (new Windows.UI.ViewManagement.AccessibilitySettings().HighContrast)
         {
-            app = app with { Backdrop = "solid" };
+            app = app with { Backdrop = "solid", Theme = "system" };
         }
 
         return new WidgetContext(
