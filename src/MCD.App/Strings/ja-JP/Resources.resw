@@ -1481,6 +1481,48 @@
   <data name="GaugeShowTempHint" xml:space="preserve">
     <value>負荷の横、同じアイコンの下に表示されます。</value>
   </data>
+  <data name="GaugeAmount" xml:space="preserve">
+    <value>表示方法</value>
+  </data>
+  <data name="GaugeAmountPercent" xml:space="preserve">
+    <value>使用率（%）</value>
+  </data>
+  <data name="GaugeAmountUsed" xml:space="preserve">
+    <value>使用中（GB）</value>
+  </data>
+  <data name="GaugeAmountFree" xml:space="preserve">
+    <value>空き（GB）</value>
+  </data>
+  <data name="LoadLimits" xml:space="preserve">
+    <value>高負荷時の色</value>
+  </data>
+  <data name="LoadWarnAt" xml:space="preserve">
+    <value>黄色にする値（%）</value>
+  </data>
+  <data name="LoadCritAt" xml:space="preserve">
+    <value>赤色にする値（%）</value>
+  </data>
+  <data name="LimitOff" xml:space="preserve">
+    <value>オフ</value>
+  </data>
+  <data name="RateUnit" xml:space="preserve">
+    <value>単位</value>
+  </data>
+  <data name="RateBytes" xml:space="preserve">
+    <value>メガバイト毎秒 (MB/s)</value>
+  </data>
+  <data name="RateBits" xml:space="preserve">
+    <value>メガビット毎秒 (Mbit/s)</value>
+  </data>
+  <data name="CaptionOwn" xml:space="preserve">
+    <value>ラベル</value>
+  </data>
+  <data name="CaptionAuto" xml:space="preserve">
+    <value>自動</value>
+  </data>
+  <data name="CaptionOwnHint" xml:space="preserve">
+    <value>このウィジェットのみ。コンパクトなバーと横のバーではツールチップに表示されます。</value>
+  </data>
   <data name="WidgetMicName" xml:space="preserve">
     <value>マイク</value>
   </data>

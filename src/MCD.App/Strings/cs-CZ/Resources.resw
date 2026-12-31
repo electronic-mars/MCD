@@ -1481,6 +1481,48 @@
   <data name="GaugeShowTempHint" xml:space="preserve">
     <value>Vedle zatížení, pod stejnou ikonou.</value>
   </data>
+  <data name="GaugeAmount" xml:space="preserve">
+    <value>Zobrazit jako</value>
+  </data>
+  <data name="GaugeAmountPercent" xml:space="preserve">
+    <value>Využito, %</value>
+  </data>
+  <data name="GaugeAmountUsed" xml:space="preserve">
+    <value>Využito, GB</value>
+  </data>
+  <data name="GaugeAmountFree" xml:space="preserve">
+    <value>Volné, GB</value>
+  </data>
+  <data name="LoadLimits" xml:space="preserve">
+    <value>Barva při vysokém zatížení</value>
+  </data>
+  <data name="LoadWarnAt" xml:space="preserve">
+    <value>Žlutá od, %</value>
+  </data>
+  <data name="LoadCritAt" xml:space="preserve">
+    <value>Červená od, %</value>
+  </data>
+  <data name="LimitOff" xml:space="preserve">
+    <value>Vypnuto</value>
+  </data>
+  <data name="RateUnit" xml:space="preserve">
+    <value>Jednotka</value>
+  </data>
+  <data name="RateBytes" xml:space="preserve">
+    <value>Megabajty za sekundu (MB/s)</value>
+  </data>
+  <data name="RateBits" xml:space="preserve">
+    <value>Megabity za sekundu (Mbit/s)</value>
+  </data>
+  <data name="CaptionOwn" xml:space="preserve">
+    <value>Popisek</value>
+  </data>
+  <data name="CaptionAuto" xml:space="preserve">
+    <value>Automaticky</value>
+  </data>
+  <data name="CaptionOwnHint" xml:space="preserve">
+    <value>Jen pro tento widget. Na kompaktních a bočních lištách je v popisku.</value>
+  </data>
   <data name="WidgetMicName" xml:space="preserve">
     <value>Mikrofon</value>
   </data>

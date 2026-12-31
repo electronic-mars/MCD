@@ -1481,6 +1481,48 @@
   <data name="GaugeShowTempHint" xml:space="preserve">
     <value>Junto a la carga, bajo el mismo icono.</value>
   </data>
+  <data name="GaugeAmount" xml:space="preserve">
+    <value>Mostrar como</value>
+  </data>
+  <data name="GaugeAmountPercent" xml:space="preserve">
+    <value>En uso, %</value>
+  </data>
+  <data name="GaugeAmountUsed" xml:space="preserve">
+    <value>En uso, GB</value>
+  </data>
+  <data name="GaugeAmountFree" xml:space="preserve">
+    <value>Libre, GB</value>
+  </data>
+  <data name="LoadLimits" xml:space="preserve">
+    <value>Color con uso alto</value>
+  </data>
+  <data name="LoadWarnAt" xml:space="preserve">
+    <value>Amarillo desde, %</value>
+  </data>
+  <data name="LoadCritAt" xml:space="preserve">
+    <value>Rojo desde, %</value>
+  </data>
+  <data name="LimitOff" xml:space="preserve">
+    <value>Desactivado</value>
+  </data>
+  <data name="RateUnit" xml:space="preserve">
+    <value>Unidad</value>
+  </data>
+  <data name="RateBytes" xml:space="preserve">
+    <value>Megabytes por segundo (MB/s)</value>
+  </data>
+  <data name="RateBits" xml:space="preserve">
+    <value>Megabits por segundo (Mbit/s)</value>
+  </data>
+  <data name="CaptionOwn" xml:space="preserve">
+    <value>Etiqueta</value>
+  </data>
+  <data name="CaptionAuto" xml:space="preserve">
+    <value>Automática</value>
+  </data>
+  <data name="CaptionOwnHint" xml:space="preserve">
+    <value>Solo para este widget. En barras compactas y laterales aparece en la información emergente.</value>
+  </data>
   <data name="WidgetMicName" xml:space="preserve">
     <value>Micrófono</value>
   </data>

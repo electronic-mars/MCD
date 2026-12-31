@@ -1481,6 +1481,48 @@
   <data name="GaugeShowTempHint" xml:space="preserve">
     <value>在占用率旁边，同一图标下方。</value>
   </data>
+  <data name="GaugeAmount" xml:space="preserve">
+    <value>显示方式</value>
+  </data>
+  <data name="GaugeAmountPercent" xml:space="preserve">
+    <value>已用百分比</value>
+  </data>
+  <data name="GaugeAmountUsed" xml:space="preserve">
+    <value>已用 GB</value>
+  </data>
+  <data name="GaugeAmountFree" xml:space="preserve">
+    <value>可用 GB</value>
+  </data>
+  <data name="LoadLimits" xml:space="preserve">
+    <value>高负载时的颜色</value>
+  </data>
+  <data name="LoadWarnAt" xml:space="preserve">
+    <value>黄色阈值（%）</value>
+  </data>
+  <data name="LoadCritAt" xml:space="preserve">
+    <value>红色阈值（%）</value>
+  </data>
+  <data name="LimitOff" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="RateUnit" xml:space="preserve">
+    <value>单位</value>
+  </data>
+  <data name="RateBytes" xml:space="preserve">
+    <value>兆字节每秒 (MB/s)</value>
+  </data>
+  <data name="RateBits" xml:space="preserve">
+    <value>兆比特每秒 (Mbit/s)</value>
+  </data>
+  <data name="CaptionOwn" xml:space="preserve">
+    <value>标题</value>
+  </data>
+  <data name="CaptionAuto" xml:space="preserve">
+    <value>自动</value>
+  </data>
+  <data name="CaptionOwnHint" xml:space="preserve">
+    <value>仅用于此小组件。在紧凑栏和侧边栏上显示在工具提示中。</value>
+  </data>
   <data name="WidgetMicName" xml:space="preserve">
     <value>麦克风</value>
   </data>

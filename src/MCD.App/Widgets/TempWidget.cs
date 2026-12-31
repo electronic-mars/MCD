@@ -55,7 +55,7 @@ public sealed class TempWidget(WidgetContext context, WidgetConfig entry)
             "temp",
             Icons.For("temp", "Temperature"),
             known is not null
-                ? Hottest(Names.Renamed(known.Key) ? Names.For(known) : GroupName(known.Group))
+                ? Hottest(WidgetFields.Own(Options) is { } own ? own : Names.Renamed(known.Key) ? Names.For(known) : GroupName(known.Group))
                 : Loc.Tr("LabelTemperature", "Temperature"),
             "°C",
             key is { } k
@@ -84,7 +84,8 @@ public sealed class TempWidget(WidgetContext context, WidgetConfig entry)
             // guessed from the key now.
             IconFound = sensor => Icons.For("temp", IconFor(sensor.Group)),
 
-            NameFound = sensor => Hottest(Names.Renamed(sensor.Key)
+            NameFound = sensor => Hottest(WidgetFields.Own(Options) is { } given ? given
+                : Names.Renamed(sensor.Key)
                 ? Names.For(sensor)
                 : GroupName(sensor.Group)),
         };
@@ -166,7 +167,7 @@ public sealed class TempWidget(WidgetContext context, WidgetConfig entry)
             + (Metrics.Count > 0 && Metrics[0].Sensor is { } watching
                 ? " · " + Names.For(watching)
                 : string.Empty)
-        : Loc.Tr("WidgetTemperatureName", "Temperature") + " · " + Name(Chosen);
+        : Loc.Tr("WidgetTemperatureName", "Temperature") + " · " + (WidgetFields.Own(Options) ?? Name(Chosen));
 
     public override string Summarise() => Name(Chosen);
 
@@ -230,6 +231,7 @@ public sealed class TempWidget(WidgetContext context, WidgetConfig entry)
         limits.Children.Add(Limit(Loc.Tr("TempWarnAt", "Warning threshold (°C)"), "warn"));
         limits.Children.Add(Limit(Loc.Tr("TempCritAt", "Critical threshold (°C)"), "crit"));
         panel.Children.Add(limits);
+        panel.Children.Add(WidgetFields.Caption(() => Options, changed));
 
         return panel;
     }

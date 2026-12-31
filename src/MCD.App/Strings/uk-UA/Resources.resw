@@ -1481,6 +1481,48 @@
   <data name="GaugeShowTempHint" xml:space="preserve">
     <value>Поруч із навантаженням, під тим самим значком.</value>
   </data>
+  <data name="GaugeAmount" xml:space="preserve">
+    <value>Показувати як</value>
+  </data>
+  <data name="GaugeAmountPercent" xml:space="preserve">
+    <value>Зайнято, %</value>
+  </data>
+  <data name="GaugeAmountUsed" xml:space="preserve">
+    <value>Зайнято, ГБ</value>
+  </data>
+  <data name="GaugeAmountFree" xml:space="preserve">
+    <value>Вільно, ГБ</value>
+  </data>
+  <data name="LoadLimits" xml:space="preserve">
+    <value>Колір за високого навантаження</value>
+  </data>
+  <data name="LoadWarnAt" xml:space="preserve">
+    <value>Жовтий від, %</value>
+  </data>
+  <data name="LoadCritAt" xml:space="preserve">
+    <value>Червоний від, %</value>
+  </data>
+  <data name="LimitOff" xml:space="preserve">
+    <value>Вимкнено</value>
+  </data>
+  <data name="RateUnit" xml:space="preserve">
+    <value>Одиниця</value>
+  </data>
+  <data name="RateBytes" xml:space="preserve">
+    <value>Мегабайти за секунду (MB/s)</value>
+  </data>
+  <data name="RateBits" xml:space="preserve">
+    <value>Мегабіти за секунду (Mbit/s)</value>
+  </data>
+  <data name="CaptionOwn" xml:space="preserve">
+    <value>Підпис</value>
+  </data>
+  <data name="CaptionAuto" xml:space="preserve">
+    <value>Автоматично</value>
+  </data>
+  <data name="CaptionOwnHint" xml:space="preserve">
+    <value>Лише для цього віджета. На компактних і бічних панелях видно в підказці.</value>
+  </data>
   <data name="WidgetMicName" xml:space="preserve">
     <value>Мікрофон</value>
   </data>

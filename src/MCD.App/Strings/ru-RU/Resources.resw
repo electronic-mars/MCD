@@ -1481,6 +1481,48 @@
   <data name="GaugeShowTempHint" xml:space="preserve">
     <value>Рядом с загрузкой, под тем же значком.</value>
   </data>
+  <data name="GaugeAmount" xml:space="preserve">
+    <value>Показывать как</value>
+  </data>
+  <data name="GaugeAmountPercent" xml:space="preserve">
+    <value>Занято, %</value>
+  </data>
+  <data name="GaugeAmountUsed" xml:space="preserve">
+    <value>Занято, ГБ</value>
+  </data>
+  <data name="GaugeAmountFree" xml:space="preserve">
+    <value>Свободно, ГБ</value>
+  </data>
+  <data name="LoadLimits" xml:space="preserve">
+    <value>Цвет при высокой загрузке</value>
+  </data>
+  <data name="LoadWarnAt" xml:space="preserve">
+    <value>Жёлтый от, %</value>
+  </data>
+  <data name="LoadCritAt" xml:space="preserve">
+    <value>Красный от, %</value>
+  </data>
+  <data name="LimitOff" xml:space="preserve">
+    <value>Выключено</value>
+  </data>
+  <data name="RateUnit" xml:space="preserve">
+    <value>Единица</value>
+  </data>
+  <data name="RateBytes" xml:space="preserve">
+    <value>Мегабайты в секунду (MB/s)</value>
+  </data>
+  <data name="RateBits" xml:space="preserve">
+    <value>Мегабиты в секунду (Mbit/s)</value>
+  </data>
+  <data name="CaptionOwn" xml:space="preserve">
+    <value>Подпись</value>
+  </data>
+  <data name="CaptionAuto" xml:space="preserve">
+    <value>Автоматически</value>
+  </data>
+  <data name="CaptionOwnHint" xml:space="preserve">
+    <value>Только для этого виджета. На компактных и боковых панелях видна в подсказке.</value>
+  </data>
   <data name="WidgetMicName" xml:space="preserve">
     <value>Микрофон</value>
   </data>

@@ -133,6 +133,23 @@ public sealed class GaugeWidget(WidgetContext context, WidgetConfig entry)
     private static readonly SensorKey SpeedP = SensorKey.Make("pdh", "cpu", SensorKind.Clock, "p");
     private static readonly SensorKey SpeedE = SensorKey.Make("pdh", "cpu", SensorKind.Clock, "e");
 
+    /// <summary>
+    /// Memory as an amount rather than a share: what is in use, or what is
+    /// left. Null for the per cent.
+    /// </summary>
+    private SensorKey? Amount => Reading.Id != "ram" ? null : WidgetOptions.Text(Options, "amount") switch
+    {
+        "used" => UsedBytes,
+        "free" => FreeBytes,
+        _ => null,
+    };
+
+    /// <summary>What is left is not what a caption saying "Memory" promises.</summary>
+    private bool Left => Amount is { } amount && amount.Equals(FreeBytes);
+
+    /// <summary>The network in bits a second, as a provider counts them.</summary>
+    private bool InBits => Reading.Unit == "B/s" && WidgetOptions.Number(Options, "bits") is 1;
+
     /// <summary>Which of the known readings this gauge is.</summary>
     public GaugeReading Reading =>
         Known.FirstOrDefault(r => r.Id == WidgetOptions.Text(Options, "reading")) ?? Known[0];
@@ -148,7 +165,8 @@ public sealed class GaugeWidget(WidgetContext context, WidgetConfig entry)
 
         // The name and the icon are the widget's own up there, so no chip
         // draws either.
-        Caption = reading.Label;
+        Caption = WidgetFields.Own(Options)
+            ?? (Left ? Loc.Tr("ShortFree", "Free") : reading.Label);
         CaptionShown = stacked ? Visibility.Visible : Visibility.Collapsed;
         HeadIcon = Icons.For(reading.Id, reading.Icon);
         HeadIconSize = Math.Round(ReadingIcon * 1.25);
@@ -225,6 +243,8 @@ public sealed class GaugeWidget(WidgetContext context, WidgetConfig entry)
                     // "P-cores", not the caption the widget shares.
                     NameFound = found => Context.Names.For(found),
                     Sample = "99 %",
+                    WarnAt = WidgetOptions.Number(Options, "warn"),
+                    CritAt = WidgetOptions.Number(Options, "crit"),
                 };
 
                 kind.SizeFor(ReadingIcon, ReadingFont, narrow: Orientation == Orientation.Vertical, subtitle: false);
@@ -242,13 +262,21 @@ public sealed class GaugeWidget(WidgetContext context, WidgetConfig entry)
         }
 
 
+        SensorKey? amount = Amount;
+        SensorKey shown = amount ?? reading.Key;
+        string unit = amount is not null ? "B" : InBits ? Readable.BitRate : reading.Unit;
+
         var metric = new Metric(
             reading.Id,
             Icons.For(reading.Id, reading.Icon),
             reading.Label,
-            reading.Unit,
-            sensors => sensors.Catalog.FirstOrDefault(d => d.Key.Equals(reading.Key)))
+            unit,
+            sensors => sensors.Catalog.FirstOrDefault(d => d.Key.Equals(shown)))
         {
+            WarnAt = Limited ? WidgetOptions.Number(Options, "warn") : null,
+            CritAt = Limited ? WidgetOptions.Number(Options, "crit") : null,
+            JudgedBy = amount is null ? null : reading.Key,
+
             Spacing = Orientation == Orientation.Horizontal && (pair || stacked)
                 ? new Thickness(stacked ? 0 : gap.Left, 0, pair ? 0 : gap.Right, 0)
                 : gap,
@@ -259,11 +287,12 @@ public sealed class GaugeWidget(WidgetContext context, WidgetConfig entry)
             // A name given on the readings page wins over the built-in
             // caption; without one the caption stays the short word ("CPU"),
             // not the sensor's own longer label.
-            NameFound = found => Context.Names.Renamed(found.Key) ? Context.Names.For(found) : null,
+            NameFound = found => WidgetFields.Own(Options)
+                ?? (amount is not null || Context.Names.Renamed(found.Key) ? Context.Names.For(found) : null),
 
             // As long as this reading ever gets: a rate runs to "888 MB/s",
             // and everything else to a three-figure percentage.
-            Sample = reading.Unit == "B/s" ? "888 MB/s" : "99 %",
+            Sample = Readable.Widest(unit),
         };
 
         metric.SizeFor(
@@ -313,6 +342,7 @@ public sealed class GaugeWidget(WidgetContext context, WidgetConfig entry)
             && Metrics.Count > 0
             && Metrics[0].Id == "ram"
             && Metrics[0].Sensor is not null
+            && !Left
             && snapshot[UsedBytes] is { HasValue: true } used
             && snapshot[TotalBytes] is { HasValue: true } total)
         {
@@ -325,7 +355,7 @@ public sealed class GaugeWidget(WidgetContext context, WidgetConfig entry)
                 Metrics[0].Detail = string.Format(
                     System.Globalization.CultureInfo.CurrentCulture,
                     Loc.Tr("RamDetail", "{0} · {1} / {2} GB"),
-                    Loc.Tr("LabelMemory", "Memory"),
+                    WidgetFields.Own(Options) ?? Loc.Tr("LabelMemory", "Memory"),
                     usedGb,
                     Math.Round(total.Value / Gb));
             }
@@ -353,6 +383,9 @@ public sealed class GaugeWidget(WidgetContext context, WidgetConfig entry)
 
     private static readonly SensorKey UsedBytes =
         SensorKey.Make("mem", "ram", SensorKind.Bytes, "used");
+
+    private static readonly SensorKey FreeBytes =
+        SensorKey.Make("mem", "ram", SensorKind.Bytes, "free");
 
     private static readonly SensorKey TotalBytes =
         SensorKey.Make("mem", "ram", SensorKind.Bytes, "total");
@@ -396,9 +429,16 @@ public sealed class GaugeWidget(WidgetContext context, WidgetConfig entry)
         get
         {
             // Split by kind of core, the first figure is only the P-cores'.
-            string part = !Split && Metrics.Count > 0 && Metrics[0].Label.Length > 0
-                ? Metrics[0].Label
-                : Reading.Label;
+            string part = WidgetFields.Own(Options)
+                ?? (!Split && Metrics.Count > 0 && Metrics[0].Label.Length > 0
+                    ? Metrics[0].Label
+                    : Reading.Label);
+
+            // "Memory in use" and "Memory free" are whole names already.
+            if (Amount is not null && !WithTemp)
+            {
+                return part;
+            }
 
             // The network's two are named for what they show already.
             return PartOf(Reading.Id) is null
@@ -438,11 +478,53 @@ public sealed class GaugeWidget(WidgetContext context, WidgetConfig entry)
     public override FrameworkElement CreateEditor(Action<JsonElement?> changed)
     {
         var editor = new StackPanel { Spacing = 12 };
-        editor.Children.Add(Which(changed));
+        var rest = new StackPanel { Spacing = 12 };
+
+        // Another reading has other settings, so what is below is made again.
+        editor.Children.Add(Which(options =>
+        {
+            changed(options);
+            Fill(rest, changed);
+        }));
+
+        editor.Children.Add(rest);
+        Fill(rest, changed);
+
+        return editor;
+    }
+
+    /// <summary>Whether the reading is a share that can be called high: a rate has no limit of its own.</summary>
+    private bool Limited => Reading.Unit == "%";
+
+    /// <summary>The settings under the choice of reading, for the reading chosen now.</summary>
+    private void Fill(StackPanel editor, Action<JsonElement?> changed)
+    {
+        editor.Children.Clear();
 
         if (PartOf(Reading.Id) is null)
         {
-            return editor;
+            editor.Children.Add(WidgetFields.RateUnit(
+                InBits,
+                bits => changed(WidgetOptions.Merge(Options, ("bits", JsonValue.Create(bits ? 1 : 0))))));
+
+            editor.Children.Add(WidgetFields.Caption(() => Options, changed));
+            return;
+        }
+
+        if (Reading.Id == "ram")
+        {
+            string[] amounts = ["percent", "used", "free"];
+
+            editor.Children.Add(Mcd.App.Settings.Braun.Field(
+                Loc.Tr("GaugeAmount", "Show as"),
+                Mcd.App.Settings.Braun.Choice(
+                    [
+                        Loc.Tr("GaugeAmountPercent", "Percentage in use"),
+                        Loc.Tr("GaugeAmountUsed", "Gigabytes in use"),
+                        Loc.Tr("GaugeAmountFree", "Gigabytes free"),
+                    ],
+                    Math.Max(0, Array.IndexOf(amounts, WidgetOptions.Text(Options, "amount"))),
+                    i => changed(WidgetOptions.Merge(Options, ("amount", JsonValue.Create(amounts[i])))))));
         }
 
         // Kept here, not read back from the settings on every press: the
@@ -515,7 +597,8 @@ public sealed class GaugeWidget(WidgetContext context, WidgetConfig entry)
             warmth,
             Loc.Tr("GaugeShowTempHint", "Beside the load, under the same icon.")));
 
-        return editor;
+        editor.Children.Add(WidgetFields.Limits(() => Options, changed));
+        editor.Children.Add(WidgetFields.Caption(() => Options, changed));
     }
 
     private FrameworkElement Which(Action<JsonElement?> changed) =>
@@ -544,7 +627,9 @@ public sealed class GaugeWidget(WidgetContext context, WidgetConfig entry)
     {
         List<(string, SensorDescriptor)> lines =
         [
-            .. Metrics.Where(m => m.Sensor is not null).Select(m => (Names.For(m.Sensor!), m.Sensor!)),
+            .. Metrics.Where(m => m.Sensor is not null).Select(m => (
+                Names.For(m.Sensor!),
+                InBits ? m.Sensor! with { Unit = Readable.BitRate } : m.Sensor!)),
         ];
 
         // Each kind's speed goes with its load: the figure that says whether

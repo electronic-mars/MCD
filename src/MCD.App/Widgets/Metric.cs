@@ -317,6 +317,12 @@ public sealed partial class Metric : ObservableObject
     /// <summary>This widget's own critical point, when one was set for it.</summary>
     public double? CritAt { get; set; }
 
+    /// <summary>
+    /// The reading the limits are held against, when it is not the one shown:
+    /// memory written in gigabytes is still full at 90 per cent.
+    /// </summary>
+    public SensorKey? JudgedBy { get; init; }
+
     /// <summary>Whether lower is worse - a charge, where 5 % is the alarm and 100 % is fine.</summary>
     public bool Falls { get; init; }
 
@@ -455,6 +461,7 @@ public sealed partial class Metric : ObservableObject
     private string[] Units() => Unit switch
     {
         "B/s" => Narrow ? [" B", "k", "M"] : [" B/s", " kB/s", " MB/s"],
+        Readable.BitRate => Narrow ? ["b", "kb", "Mb"] : [" bit/s", " kbit/s", " Mbit/s"],
         "B" => Narrow ? [" B", "k", "M"] : [" B", " kB", " MB", " GB", " TB"],
         _ => [" " + Unit],
     };
@@ -721,7 +728,7 @@ public sealed partial class Metric : ObservableObject
             Text = shown;
             Reserve();
         }
-        Colour = Paint(reading);
+        Colour = Paint(reading, JudgedBy is { } judge ? snapshot[judge] : reading);
 
         // The unit sits a shade back from the figure while all is well, and
         // takes the warning's colour with it when it is not. The icon always
@@ -776,7 +783,7 @@ public sealed partial class Metric : ObservableObject
     // window, which shows the same readings in a list.
     private string Format(double value) => Readable.Value(value, Unit, Narrow);
 
-    private Brush Paint(SensorReading reading)
+    private Brush Paint(SensorReading reading, SensorReading judged)
     {
         if (!reading.HasValue)
         {
@@ -784,11 +791,13 @@ public sealed partial class Metric : ObservableObject
             return Dimmed;
         }
 
-        Level raw = Raw(reading.Value);
+        // Not a number passes no limit, so a judge that is silent raises no alarm.
+        double value = judged.HasValue ? judged.Value : double.NaN;
+        Level raw = Raw(value);
 
         // Rising takes effect at once; falling has to clear the threshold by the
         // margin first.
-        _level = raw > _level ? raw : Falling(reading.Value);
+        _level = raw > _level ? raw : Falling(value);
 
         return _level switch
         {

@@ -60,6 +60,8 @@ public sealed class ReadingWidget(WidgetContext context, WidgetConfig entry)
             Accent = Context.Accent,
             Braun = Context.Backdrop == "braun",
             Sample = Readable.Widest(unit),
+            WarnAt = unit == "%" ? WidgetOptions.Number(Options, "warn") : null,
+            CritAt = unit == "%" ? WidgetOptions.Number(Options, "crit") : null,
             IconFound = IconFor,
             NameFound = Caption,
         };
@@ -94,11 +96,11 @@ public sealed class ReadingWidget(WidgetContext context, WidgetConfig entry)
 
     public override bool Possible => Matters;
 
-    /// <summary>Under its icon: the name somebody gave it, or a word short enough for the bar.</summary>
-    private string Caption(SensorDescriptor sensor) =>
-        Names.Renamed(sensor.Key) ? Names.For(sensor) : SensorNames.Short(sensor);
+    /// <summary>Under its icon: its own caption, the name somebody gave the reading, or a word short enough for the bar.</summary>
+    private string Caption(SensorDescriptor sensor) => WidgetFields.Own(Options) is { } own ? own
+        : Names.Renamed(sensor.Key) ? Names.For(sensor) : SensorNames.Short(sensor);
 
-    public override string Called => Found is { } sensor ? Names.For(sensor) : Key;
+    public override string Called => WidgetFields.Own(Options) is { } own ? own : Found is { } sensor ? Names.For(sensor) : Key;
 
     public override string Summarise() => Called;
 
@@ -119,15 +121,50 @@ public sealed class ReadingWidget(WidgetContext context, WidgetConfig entry)
                 .ThenBy(d => d.Label, StringComparer.CurrentCulture),
         ];
 
-        return Mcd.App.Settings.Braun.Field(
+        var editor = new StackPanel { Spacing = 12 };
+        var rest = new StackPanel { Spacing = 12 };
+
+        editor.Children.Add(Mcd.App.Settings.Braun.Field(
             Loc.Tr("GaugeWhich", "Reading"),
             Mcd.App.Settings.Braun.Choice(
                 [.. all.Select(Describe)],
                 Array.FindIndex(all, d => d.Key.Value == Key),
-                i => changed(WidgetOptions.Merge(
-                    Options,
-                    ("sensor", JsonValue.Create(all[i].Key.Value)),
-                    ("unit", JsonValue.Create(all[i].Unit))))));
+                i =>
+                {
+                    changed(WidgetOptions.Merge(
+                        Options,
+                        ("sensor", JsonValue.Create(all[i].Key.Value)),
+                        ("unit", JsonValue.Create(all[i].Unit))));
+
+                    // Another reading has other settings.
+                    Fill();
+                })));
+
+        editor.Children.Add(rest);
+        Fill();
+
+        return editor;
+
+        void Fill()
+        {
+            rest.Children.Clear();
+            string? unit = WidgetOptions.Text(Options, "unit");
+
+            if (Found is { Group: HardwareGroup.Network, Kind: SensorKind.BytesPerSecond } net)
+            {
+                rest.Children.Add(WidgetFields.RateUnit(
+                    unit == Readable.BitRate,
+                    bits => changed(WidgetOptions.Merge(
+                        Options, ("unit", JsonValue.Create(bits ? Readable.BitRate : net.Unit))))));
+            }
+
+            if (unit == "%")
+            {
+                rest.Children.Add(WidgetFields.Limits(() => Options, changed));
+            }
+
+            rest.Children.Add(WidgetFields.Caption(() => Options, changed));
+        }
     }
 
     private string Describe(SensorDescriptor sensor) =>
@@ -147,5 +184,7 @@ public sealed class ReadingWidget(WidgetContext context, WidgetConfig entry)
 
     /// <summary>A press opens the last hour of what this widget reads.</summary>
     public override FrameworkElement? Details() =>
-        Front?.Sensor is { } sensor ? ReadingHistory.Panel([(Names.For(sensor), sensor)]) : null;
+        Front?.Sensor is { } sensor
+            ? ReadingHistory.Panel([(Names.For(sensor), sensor with { Unit = Front.Unit.Length > 0 ? Front.Unit : sensor.Unit })])
+            : null;
 }

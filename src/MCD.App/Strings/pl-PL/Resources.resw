@@ -1481,6 +1481,48 @@
   <data name="GaugeShowTempHint" xml:space="preserve">
     <value>Obok obciążenia, pod tą samą ikoną.</value>
   </data>
+  <data name="GaugeAmount" xml:space="preserve">
+    <value>Pokaż jako</value>
+  </data>
+  <data name="GaugeAmountPercent" xml:space="preserve">
+    <value>Zajęte, %</value>
+  </data>
+  <data name="GaugeAmountUsed" xml:space="preserve">
+    <value>Zajęte, GB</value>
+  </data>
+  <data name="GaugeAmountFree" xml:space="preserve">
+    <value>Wolne, GB</value>
+  </data>
+  <data name="LoadLimits" xml:space="preserve">
+    <value>Kolor przy wysokim obciążeniu</value>
+  </data>
+  <data name="LoadWarnAt" xml:space="preserve">
+    <value>Żółty od, %</value>
+  </data>
+  <data name="LoadCritAt" xml:space="preserve">
+    <value>Czerwony od, %</value>
+  </data>
+  <data name="LimitOff" xml:space="preserve">
+    <value>Wyłączone</value>
+  </data>
+  <data name="RateUnit" xml:space="preserve">
+    <value>Jednostka</value>
+  </data>
+  <data name="RateBytes" xml:space="preserve">
+    <value>Megabajty na sekundę (MB/s)</value>
+  </data>
+  <data name="RateBits" xml:space="preserve">
+    <value>Megabity na sekundę (Mbit/s)</value>
+  </data>
+  <data name="CaptionOwn" xml:space="preserve">
+    <value>Podpis</value>
+  </data>
+  <data name="CaptionAuto" xml:space="preserve">
+    <value>Automatyczny</value>
+  </data>
+  <data name="CaptionOwnHint" xml:space="preserve">
+    <value>Tylko dla tego widżetu. Na paskach kompaktowych i bocznych widoczny w etykiecie.</value>
+  </data>
   <data name="WidgetMicName" xml:space="preserve">
     <value>Mikrofon</value>
   </data>

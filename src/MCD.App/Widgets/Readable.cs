@@ -44,11 +44,31 @@ public static class Readable
         _ => Round(bytesPerSecond) + (narrow ? " B" : " B/s"),
     };
 
+    /// <summary>
+    /// The same rate as a provider sells it: "94.6 Mbit/s". Counted in
+    /// thousands, as every tariff and speed test counts bits.
+    /// </summary>
+    public static string Bits(double bytesPerSecond, bool narrow = false) => (bytesPerSecond * 8) switch
+    {
+        // By what is written, not by what is measured: 999.7 is "1 Gbit/s".
+        >= 999.5e6 => Trim(bytesPerSecond * 8 / 1e9) + (narrow ? "Gb" : " Gbit/s"),
+        >= 999.5e3 => Megabits(bytesPerSecond * 8 / 1e6) + (narrow ? "Mb" : " Mbit/s"),
+        >= 1e3 => Round(bytesPerSecond * 8 / 1e3) + (narrow ? "kb" : " kbit/s"),
+        _ => Round(bytesPerSecond * 8) + (narrow ? "b" : " bit/s"),
+    };
+
+    /// <summary>A tenth matters at 5 Mbit/s and is noise at 500.</summary>
+    private static string Megabits(double value) => value >= 99.95 ? Round(value) : Trim(value);
+
+    /// <summary>The unit <see cref="Bits"/> is asked for by.</summary>
+    public const string BitRate = "bit/s";
+
     /// <summary>Any reading at all, with the unit its source declared.</summary>
     public static string Value(double value, string unit, bool narrow = false) => unit switch
     {
         "B" => Size(value),
         "B/s" => Rate(value, narrow),
+        BitRate => Bits(value, narrow),
 
         // A processor's speed: "4.2 GHz". Whole gigahertz alone would hide
         // every change that matters, and megahertz is four digits of noise.
@@ -60,6 +80,7 @@ public static class Readable
     public static string Widest(string unit) => unit switch
     {
         "B/s" => "888 MB/s",
+        BitRate => "88.8 Mbit/s",
         "B" => "88.8 GB",
         "GHz" => "8.8 GHz",
         "MHz" or "RPM" => "8888 " + unit,
