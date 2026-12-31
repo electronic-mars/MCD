@@ -82,9 +82,11 @@ public static class IconPicker
 
         List<string> ids = [.. IconLibrary.GroupIds.Where(members.ContainsKey)];
 
+        // One above the other: side by side, a long group name left the search
+        // less room than it needs, and it was cut off at the edge.
         var groups = new ComboBox
         {
-            MinWidth = 200,
+            HorizontalAlignment = HorizontalAlignment.Stretch,
             ItemsSource = ids.Select(id => $"{GroupName(id)} ({members[id].Count})").ToList(),
             SelectedIndex = Math.Max(
                 0,
@@ -94,8 +96,6 @@ public static class IconPicker
         var search = new TextBox
         {
             PlaceholderText = Loc.Tr("IconSearch", "Search by name"),
-            MinWidth = 150,
-            HorizontalAlignment = HorizontalAlignment.Stretch,
         };
 
         var grid = new VariableSizedWrapGrid
@@ -151,13 +151,6 @@ public static class IconPicker
         groups.SelectionChanged += (_, _) => Fill();
         search.TextChanged += (_, _) => Fill();
 
-        var header = new Grid { ColumnSpacing = 8 };
-        header.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
-        header.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
-        Grid.SetColumn(search, 1);
-        header.Children.Add(groups);
-        header.Children.Add(search);
-
         Fill();
 
         return new StackPanel
@@ -166,7 +159,8 @@ public static class IconPicker
             Width = (Columns * 36) + 24,
             Children =
             {
-                header,
+                groups,
+                search,
                 new ScrollViewer { Content = grid, MaxHeight = 288 },
             },
         };
