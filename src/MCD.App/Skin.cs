@@ -27,7 +27,7 @@ public static class Skin
     /// <summary>What each style is called in config.json, in the order offered.</summary>
     public static readonly string[] Names = ["standard", "glass", "classic"];
 
-    /// <summary>The style worn now. Anything unknown is the standard one.</summary>
+    /// <summary>The style worn now. Anything unknown is the classic one.</summary>
     public static string Worn { get; private set; } = string.Empty;
 
     public static bool Glass => Worn == "glass";
@@ -71,7 +71,7 @@ public static class Skin
     /// <summary>Puts a style on. On the interface thread.</summary>
     public static void Wear(string? style)
     {
-        string wanted = Array.IndexOf(Names, style) >= 0 ? style! : Names[0];
+        string wanted = Array.IndexOf(Names, style) >= 0 ? style! : "classic";
 
         if (_ui is null)
         {

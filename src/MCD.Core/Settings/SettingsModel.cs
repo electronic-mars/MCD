@@ -68,7 +68,7 @@ public sealed record AppSettings
     /// What the settings window is drawn as, and the program's accent:
     /// "standard", "glass" or "classic", which wears Windows' own accent.
     /// </summary>
-    public string Style { get; init; } = "standard";
+    public string Style { get; init; } = "classic";
 
     /// <summary>"system", "light" or "dark".</summary>
     public string Theme { get; init; } = "system";
