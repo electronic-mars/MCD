@@ -3,7 +3,7 @@
        assembly info, Package.appxmanifest, the About page, and check-version.ps1,
        which refuses a release whose git tag disagrees with this number. -->
   <PropertyGroup>
-    <McdVersion>0.1.25</McdVersion>
+    <McdVersion>0.1.26</McdVersion>
 
     <!-- The sensor service's own version: the program's version when the
          service last changed. Updating the service takes an administrator's
