@@ -77,6 +77,13 @@ public sealed class SensorHub : IDisposable
 
     private volatile bool _watched = true;
 
+    /// <summary>
+    /// Asked while nobody is looking: whether something needs the readings all
+    /// the same - the heat guard, on a computer left working behind its lock
+    /// screen.
+    /// </summary>
+    public Func<bool>? Needed { get; set; }
+
     /// <summary>Samples kept per watched sensor: a minute at one a second.</summary>
     private const int TrendLength = 60;
 
@@ -211,12 +218,14 @@ public sealed class SensorHub : IDisposable
         {
             while (!_stopping.IsCancellationRequested)
             {
-                if (_watched)
+                bool needed = _watched || Needed?.Invoke() == true;
+
+                if (needed)
                 {
                     Pump(DateTimeOffset.UtcNow);
                 }
 
-                _stopping.Token.WaitHandle.WaitOne(_watched ? Tick : Asleep);
+                _stopping.Token.WaitHandle.WaitOne(needed ? Tick : Asleep);
             }
         }
         finally

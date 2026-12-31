@@ -2130,7 +2130,7 @@
     <value>Deze instellingen wijzigen het Windows-energieplan</value>
   </data>
   <data name="CpuWarning" xml:space="preserve">
-    <value>Ze blijven van kracht als de app wordt gesloten. Een frequentielimiet opheffen laat de processor zo heet draaien als hij kan: luider ventilatoren, vertraging door hitte, haperingen. De turbo uitzetten, of een programma beperken tot de E-kernen, maakt het langzamer. Als iets niet goed werkt, herstel dan de standaardinstellingen hieronder. Kies Normaal voordat u de app verwijdert.</value>
+    <value>Ze blijven van kracht als de app wordt gesloten. Een frequentielimiet opheffen laat de processor zo heet draaien als hij kan: luider ventilatoren, vertraging door hitte, haperingen. De turbo uitzetten, of een programma beperken tot de E-kernen, maakt het langzamer. Als iets niet goed werkt, herstel dan de standaardinstellingen hieronder. Kies Normaal en hef de limiet voor elk profiel op voordat u de app verwijdert.</value>
   </data>
   <data name="CpuResetRow" xml:space="preserve">
     <value>Standaardprocessorinstellingen</value>
@@ -2145,10 +2145,10 @@
     <value>herstellen van standaardprocessorinstellingen</value>
   </data>
   <data name="CpuMaxSoftHint" xml:space="preserve">
-    <value>Windows' beste prestatiemodus, binnen de limieten die de laptopfabrikant heeft ingesteld.</value>
+    <value>Standaard alleen de Windows-modus ‘Beste prestaties’: de turbo en de frequentielimieten blijven zoals in het energieplan.</value>
   </data>
   <data name="CpuCeilingHint" xml:space="preserve">
-    <value>Geen limiet verhoogt het plafond dat de laptopfabrikant heeft ingesteld: heter, luider en vertraagd door de hitte.</value>
+    <value>Zonder limiet wordt de processor onder belasting heter en luider, en de hitte kan hem vertragen.</value>
   </data>
   <data name="HideFromCaptureLabel" xml:space="preserve">
     <value>Balken verbergen bij schermopnamen</value>
@@ -2248,5 +2248,92 @@
   </data>
   <data name="ServiceUpdate" xml:space="preserve">
     <value>Service bijwerken…</value>
+  </data>
+  <data name="CpuCooledTitle" xml:space="preserve">
+    <value>De processor raakte oververhit: Stil staat aan</value>
+  </data>
+  <data name="CpuCooledText" xml:space="preserve">
+    <value>Hij was langer dan {1} seconden warmer dan {0} °C. Een ander profiel kiest u op de pagina Processor.</value>
+  </data>
+  <data name="CpuFieldAll" xml:space="preserve">
+    <value>Kernen, MHz</value>
+  </data>
+  <data name="CpuFieldE" xml:space="preserve">
+    <value>E-kernen, MHz</value>
+  </data>
+  <data name="CpuFieldP" xml:space="preserve">
+    <value>P-kernen, MHz</value>
+  </data>
+  <data name="CpuGuardBlind" xml:space="preserve">
+    <value>De processortemperatuur wordt nu niet gelezen, dus de beveiliging werkt niet: zie de pagina Sensoren.</value>
+  </data>
+  <data name="CpuGuardHint" xml:space="preserve">
+    <value>Boven {0} °C gedurende meer dan {1} seconden schakelt de app over op Stil en toont een melding. Terugschakelen doet de app niet vanzelf. Werkt zolang de app open is, behalve bij Normaal zonder limiet en zonder regels.</value>
+  </data>
+  <data name="CpuGuardRow" xml:space="preserve">
+    <value>Beveiliging tegen oververhitting</value>
+  </data>
+  <data name="CpuGuardStop" xml:space="preserve">
+    <value>Beveiliging uitzetten</value>
+  </data>
+  <data name="CpuKeptTitle" xml:space="preserve">
+    <value>De frequentielimiet blijft gelden</value>
+  </data>
+  <data name="CpuKeptText" xml:space="preserve">
+    <value>{0}. Zonder limiet kan de processor oververhit raken, daarom geldt deze in elk profiel.</value>
+  </data>
+  <data name="CpuLimitOffHint" xml:space="preserve">
+    <value>Windows stelt standaard geen frequentielimiet in. Als deze computer oververhit raakt, kan de app een limiet aanhouden in elk profiel en energieplan dat er zelf geen heeft.</value>
+  </data>
+  <data name="CpuLimitOnHint" xml:space="preserve">
+    <value>Geldt in elk profiel en energieplan zonder eigen limiet, ook als de app gesloten is. Zonder limiet kan de processor oververhit raken.</value>
+  </data>
+  <data name="CpuLimitPut" xml:space="preserve">
+    <value>Limiet instellen</value>
+  </data>
+  <data name="CpuLimitRow" xml:space="preserve">
+    <value>Limiet voor elk profiel</value>
+  </data>
+  <data name="CpuLimitTake" xml:space="preserve">
+    <value>Limiet opheffen</value>
+  </data>
+  <data name="CpuMaxSlow" xml:space="preserve">
+    <value>Met de turbo uit gaat Maximaal niet sneller dan {0}.</value>
+  </data>
+  <data name="CpuMhz" xml:space="preserve">
+    <value>{0} MHz</value>
+  </data>
+  <data name="CpuNowGroup" xml:space="preserve">
+    <value>Nu van kracht</value>
+  </data>
+  <data name="CpuOffer" xml:space="preserve">
+    <value>{0} instellen</value>
+  </data>
+  <data name="CpuOpenCaution" xml:space="preserve">
+    <value>Met de turbo aan en zonder frequentielimiet kan de processor onder belasting oververhit raken: luide ventilatoren en vertraging door de hitte.</value>
+  </data>
+  <data name="CpuOpenText" xml:space="preserve">
+    <value>Het energieplan heeft geen limiet. Als de processor oververhit raakt, kan de app er een aanhouden.</value>
+  </data>
+  <data name="CpuOpenTitle" xml:space="preserve">
+    <value>Turbo zonder frequentielimiet</value>
+  </data>
+  <data name="CpuOwnLimit" xml:space="preserve">
+    <value>Eigen limiet, MHz</value>
+  </data>
+  <data name="CpuPlan" xml:space="preserve">
+    <value>Energieplan</value>
+  </data>
+  <data name="CpuProfileCooled" xml:space="preserve">
+    <value>De processor raakte oververhit, daarom geldt Stil totdat u een profiel kiest.</value>
+  </data>
+  <data name="CpuResetKeeps" xml:space="preserve">
+    <value>De limiet voor elk profiel blijft.</value>
+  </data>
+  <data name="CpuTurboOffNow" xml:space="preserve">
+    <value>Uit, hoogstens {0}</value>
+  </data>
+  <data name="UndoCpuGuard" xml:space="preserve">
+    <value>wijziging van de beveiliging tegen oververhitting</value>
   </data>
 </root>

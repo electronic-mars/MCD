@@ -2130,7 +2130,7 @@
     <value>Ces paramètres modifient le schéma d'alimentation Windows</value>
   </data>
   <data name="CpuWarning" xml:space="preserve">
-    <value>Ils restent en vigueur lorsque l'application est fermée. Supprimer une limite de fréquence permet au processeur de monter en température autant qu'il le peut : ventilateurs plus bruyants, ralentissement dû à la chaleur, saccades. Désactiver le turbo, ou maintenir un programme sur les cœurs E, le rend plus lent. Si quelque chose ne fonctionne pas correctement, restaurez les valeurs par défaut ci-dessous. Choisissez Normal avant de désinstaller l'application.</value>
+    <value>Ils restent en vigueur lorsque l'application est fermée. Supprimer une limite de fréquence permet au processeur de monter en température autant qu'il le peut : ventilateurs plus bruyants, ralentissement dû à la chaleur, saccades. Désactiver le turbo, ou maintenir un programme sur les cœurs E, le rend plus lent. Si quelque chose ne fonctionne pas correctement, restaurez les valeurs par défaut ci-dessous. Avant de désinstaller l'application, choisissez Normal et supprimez la limite pour tous les profils.</value>
   </data>
   <data name="CpuResetRow" xml:space="preserve">
     <value>Paramètres par défaut du processeur</value>
@@ -2145,10 +2145,10 @@
     <value>restauration des valeurs par défaut du processeur</value>
   </data>
   <data name="CpuMaxSoftHint" xml:space="preserve">
-    <value>Mode Meilleures performances de Windows, dans les limites définies par le constructeur de l'ordinateur portable.</value>
+    <value>D'origine, seulement le mode « Meilleures performances » de Windows : le turbo et les limites de fréquence restent ceux du schéma d'alimentation.</value>
   </data>
   <data name="CpuCeilingHint" xml:space="preserve">
-    <value>« Sans limite » supprime le plafond fixé par le fabricant de l'ordinateur portable : plus chaud, plus bruyant et ralenti par la chaleur.</value>
+    <value>Sans limite, le processeur chauffe davantage et fait plus de bruit en charge, et la chaleur peut le ralentir.</value>
   </data>
   <data name="HideFromCaptureLabel" xml:space="preserve">
     <value>Masquer les barres lors des captures d'écran</value>
@@ -2248,5 +2248,92 @@
   </data>
   <data name="ServiceUpdate" xml:space="preserve">
     <value>Mettre à jour le service…</value>
+  </data>
+  <data name="CpuCooledTitle" xml:space="preserve">
+    <value>Le processeur a surchauffé : Silencieux est activé</value>
+  </data>
+  <data name="CpuCooledText" xml:space="preserve">
+    <value>Il a dépassé {0} °C pendant plus de {1} secondes. Vous pouvez choisir un autre profil sur la page Processeur.</value>
+  </data>
+  <data name="CpuFieldAll" xml:space="preserve">
+    <value>Cœurs, MHz</value>
+  </data>
+  <data name="CpuFieldE" xml:space="preserve">
+    <value>Cœurs E, MHz</value>
+  </data>
+  <data name="CpuFieldP" xml:space="preserve">
+    <value>Cœurs P, MHz</value>
+  </data>
+  <data name="CpuGuardBlind" xml:space="preserve">
+    <value>La température du processeur n'est pas lue actuellement, la protection ne peut donc pas agir : voir la page Capteurs.</value>
+  </data>
+  <data name="CpuGuardHint" xml:space="preserve">
+    <value>Au-delà de {0} °C pendant plus de {1} secondes, l'application passe en Silencieux et affiche une notification. Elle ne revient pas en arrière d'elle-même. Agit tant que l'application est ouverte, sauf en Normal sans limite ni règles.</value>
+  </data>
+  <data name="CpuGuardRow" xml:space="preserve">
+    <value>Protection contre la surchauffe</value>
+  </data>
+  <data name="CpuGuardStop" xml:space="preserve">
+    <value>Désactiver la protection</value>
+  </data>
+  <data name="CpuKeptTitle" xml:space="preserve">
+    <value>La limite de fréquence est conservée</value>
+  </data>
+  <data name="CpuKeptText" xml:space="preserve">
+    <value>{0}. Sans elle, le processeur peut surchauffer ; elle est donc conservée dans tous les profils.</value>
+  </data>
+  <data name="CpuLimitOffHint" xml:space="preserve">
+    <value>Par défaut, Windows ne limite pas la fréquence. Si cet ordinateur surchauffe, l'application peut maintenir une limite dans tous les profils et schémas d'alimentation qui n'en ont pas.</value>
+  </data>
+  <data name="CpuLimitOnHint" xml:space="preserve">
+    <value>Appliquée dans tous les profils et schémas d'alimentation sans limite propre, même application fermée. Sans elle, le processeur peut surchauffer.</value>
+  </data>
+  <data name="CpuLimitPut" xml:space="preserve">
+    <value>Fixer la limite</value>
+  </data>
+  <data name="CpuLimitRow" xml:space="preserve">
+    <value>Limite pour tous les profils</value>
+  </data>
+  <data name="CpuLimitTake" xml:space="preserve">
+    <value>Supprimer la limite</value>
+  </data>
+  <data name="CpuMaxSlow" xml:space="preserve">
+    <value>Turbo désactivé, Maximum ne dépasse pas {0}.</value>
+  </data>
+  <data name="CpuMhz" xml:space="preserve">
+    <value>{0} MHz</value>
+  </data>
+  <data name="CpuNowGroup" xml:space="preserve">
+    <value>En vigueur actuellement</value>
+  </data>
+  <data name="CpuOffer" xml:space="preserve">
+    <value>Fixer {0}</value>
+  </data>
+  <data name="CpuOpenCaution" xml:space="preserve">
+    <value>Avec le turbo et sans limite de fréquence, le processeur peut surchauffer en charge : ventilateurs bruyants et ralentissement dû à la chaleur.</value>
+  </data>
+  <data name="CpuOpenText" xml:space="preserve">
+    <value>Le schéma d'alimentation n'a pas de limite. Si le processeur surchauffe, l'application peut en maintenir une.</value>
+  </data>
+  <data name="CpuOpenTitle" xml:space="preserve">
+    <value>Turbo sans limite de fréquence</value>
+  </data>
+  <data name="CpuOwnLimit" xml:space="preserve">
+    <value>Limite propre, MHz</value>
+  </data>
+  <data name="CpuPlan" xml:space="preserve">
+    <value>Schéma d'alimentation</value>
+  </data>
+  <data name="CpuProfileCooled" xml:space="preserve">
+    <value>Le processeur a surchauffé : Silencieux reste appliqué jusqu'à ce que vous choisissiez un profil.</value>
+  </data>
+  <data name="CpuResetKeeps" xml:space="preserve">
+    <value>La limite pour tous les profils reste en place.</value>
+  </data>
+  <data name="CpuTurboOffNow" xml:space="preserve">
+    <value>Désactivé, {0} au plus</value>
+  </data>
+  <data name="UndoCpuGuard" xml:space="preserve">
+    <value>modification de la protection contre la surchauffe</value>
   </data>
 </root>

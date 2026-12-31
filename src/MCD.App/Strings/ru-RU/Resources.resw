@@ -2130,7 +2130,7 @@
     <value>Эти настройки меняют план электропитания Windows</value>
   </data>
   <data name="CpuWarning" xml:space="preserve">
-    <value>Они действуют и при закрытой программе. Снятый предел частоты даёт процессору греться до предела: громче вентиляторы, процессор сбрасывает частоту от перегрева, система подтормаживает. Выключенный турбо или программа только на E-ядрах работают медленнее. Если что-то не так, верните настройки по умолчанию ниже. Перед удалением программы выберите «Обычный».</value>
+    <value>Они действуют и при закрытой программе. Снятый предел частоты даёт процессору греться до предела: громче вентиляторы, процессор сбрасывает частоту от перегрева, система подтормаживает. Выключенный турбо или программа только на E-ядрах работают медленнее. Если что-то не так, верните настройки по умолчанию ниже. Перед удалением программы выберите «Обычный» и снимите предел для всех профилей.</value>
   </data>
   <data name="CpuResetRow" xml:space="preserve">
     <value>Настройки процессора по умолчанию</value>
@@ -2145,10 +2145,10 @@
     <value>сброс настроек процессора</value>
   </data>
   <data name="CpuMaxSoftHint" xml:space="preserve">
-    <value>Режим «Лучшая производительность» Windows в пределах, заданных производителем ноутбука.</value>
+    <value>Изначально включает только режим питания Windows «Лучшая производительность»; турборежим и пределы частоты остаются как в плане электропитания.</value>
   </data>
   <data name="CpuCeilingHint" xml:space="preserve">
-    <value>«Без ограничения» снимает предел производителя ноутбука: горячее, громче и медленнее от перегрева.</value>
+    <value>Без предела процессор под нагрузкой горячее и громче, а от перегрева может и замедляться.</value>
   </data>
   <data name="HideFromCaptureLabel" xml:space="preserve">
     <value>Скрывать панели при записи экрана</value>
@@ -2248,5 +2248,92 @@
   </data>
   <data name="ServiceUpdate" xml:space="preserve">
     <value>Обновить службу…</value>
+  </data>
+  <data name="CpuCooledTitle" xml:space="preserve">
+    <value>Процессор перегрелся: включён «Тихий»</value>
+  </data>
+  <data name="CpuCooledText" xml:space="preserve">
+    <value>Температура держалась выше {0} °C дольше {1} секунд. Другой профиль можно выбрать на странице «Процессор».</value>
+  </data>
+  <data name="CpuFieldAll" xml:space="preserve">
+    <value>Ядра, МГц</value>
+  </data>
+  <data name="CpuFieldE" xml:space="preserve">
+    <value>E-ядра, МГц</value>
+  </data>
+  <data name="CpuFieldP" xml:space="preserve">
+    <value>P-ядра, МГц</value>
+  </data>
+  <data name="CpuGuardBlind" xml:space="preserve">
+    <value>Сейчас температура процессора не считывается, поэтому защита не работает: загляните на страницу «Датчики».</value>
+  </data>
+  <data name="CpuGuardHint" xml:space="preserve">
+    <value>Если температура держится выше {0} °C дольше {1} секунд, программа включает «Тихий» и показывает уведомление. Обратно сама не переключает. Работает, пока программа открыта, кроме «Обычного» без предела и правил.</value>
+  </data>
+  <data name="CpuGuardRow" xml:space="preserve">
+    <value>Защита от перегрева</value>
+  </data>
+  <data name="CpuGuardStop" xml:space="preserve">
+    <value>Отключить защиту</value>
+  </data>
+  <data name="CpuKeptTitle" xml:space="preserve">
+    <value>Предел частоты остался</value>
+  </data>
+  <data name="CpuKeptText" xml:space="preserve">
+    <value>{0}. Без него процессор может перегреваться, поэтому он действует во всех профилях.</value>
+  </data>
+  <data name="CpuLimitOffHint" xml:space="preserve">
+    <value>По умолчанию Windows не ограничивает частоту. Если этот компьютер перегревается, программа может держать предел во всех профилях и планах электропитания, где нет своего.</value>
+  </data>
+  <data name="CpuLimitOnHint" xml:space="preserve">
+    <value>Действует во всех профилях и планах электропитания, где нет своего предела, и при закрытой программе тоже. Без него процессор может перегреваться.</value>
+  </data>
+  <data name="CpuLimitPut" xml:space="preserve">
+    <value>Поставить предел</value>
+  </data>
+  <data name="CpuLimitRow" xml:space="preserve">
+    <value>Предел для всех профилей</value>
+  </data>
+  <data name="CpuLimitTake" xml:space="preserve">
+    <value>Снять предел</value>
+  </data>
+  <data name="CpuMaxSlow" xml:space="preserve">
+    <value>С выключенным турборежимом «Максимум» не быстрее {0}.</value>
+  </data>
+  <data name="CpuMhz" xml:space="preserve">
+    <value>{0} МГц</value>
+  </data>
+  <data name="CpuNowGroup" xml:space="preserve">
+    <value>Сейчас действует</value>
+  </data>
+  <data name="CpuOffer" xml:space="preserve">
+    <value>Поставить {0}</value>
+  </data>
+  <data name="CpuOpenCaution" xml:space="preserve">
+    <value>С турборежимом и без предела частоты процессор под нагрузкой может перегреваться: громкие вентиляторы и падение частоты от перегрева.</value>
+  </data>
+  <data name="CpuOpenText" xml:space="preserve">
+    <value>В плане электропитания предела нет. Если процессор перегревается, программа может его держать.</value>
+  </data>
+  <data name="CpuOpenTitle" xml:space="preserve">
+    <value>Турборежим без предела частоты</value>
+  </data>
+  <data name="CpuOwnLimit" xml:space="preserve">
+    <value>Свой предел, МГц</value>
+  </data>
+  <data name="CpuPlan" xml:space="preserve">
+    <value>План электропитания</value>
+  </data>
+  <data name="CpuProfileCooled" xml:space="preserve">
+    <value>Процессор перегрелся, поэтому действует «Тихий», пока вы не выберете профиль.</value>
+  </data>
+  <data name="CpuResetKeeps" xml:space="preserve">
+    <value>Предел для всех профилей останется.</value>
+  </data>
+  <data name="CpuTurboOffNow" xml:space="preserve">
+    <value>Выключен, не быстрее {0}</value>
+  </data>
+  <data name="UndoCpuGuard" xml:space="preserve">
+    <value>изменение защиты от перегрева</value>
   </data>
 </root>

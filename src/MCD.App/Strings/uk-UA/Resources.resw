@@ -2031,7 +2031,7 @@
     <value>Перемикається на цей профіль, коли зарядний пристрій відключено.</value>
   </data>
   <data name="CpuOnMains" xml:space="preserve">
-    <value>З мережею</value>
+    <value>Від мережі</value>
   </data>
   <data name="CpuOnMainsHint" xml:space="preserve">
     <value>Перемикається на цей профіль, коли зарядний пристрій підключено.</value>
@@ -2130,7 +2130,7 @@
     <value>Ці налаштування змінюють схему живлення Windows</value>
   </data>
   <data name="CpuWarning" xml:space="preserve">
-    <value>Вони діють і тоді, коли програму закрито. Зняте обмеження частоти дає процесору грітися до межі: гучніші вентилятори, скидання частоти через перегрів, підгальмовування. Вимкнений турбо або програма лише на E-ядрах працюють повільніше. Якщо щось не так, поверніть налаштування за замовчуванням нижче. Перед видаленням програми оберіть «Звичайний».</value>
+    <value>Вони діють і тоді, коли програму закрито. Зняте обмеження частоти дає процесору грітися до межі: гучніші вентилятори, скидання частоти через перегрів, підгальмовування. Вимкнений турбо або програма лише на E-ядрах працюють повільніше. Якщо щось не так, поверніть налаштування за замовчуванням нижче. Перед видаленням програми оберіть «Звичайний» і зніміть обмеження для всіх профілів.</value>
   </data>
   <data name="CpuResetRow" xml:space="preserve">
     <value>Налаштування процесора за замовчуванням</value>
@@ -2145,10 +2145,10 @@
     <value>відновлення налаштувань процесора за замовчуванням</value>
   </data>
   <data name="CpuMaxSoftHint" xml:space="preserve">
-    <value>Режим найкращої продуктивності Windows в межах обмежень виробника ноутбука.</value>
+    <value>Початково вмикає лише режим живлення Windows «Найкраща продуктивність»; турборежим і обмеження частоти лишаються як у схемі живлення.</value>
   </data>
   <data name="CpuCeilingHint" xml:space="preserve">
-    <value>«Без обмеження» знімає обмеження виробника ноутбука: більше тепла, гучні вентилятори, сповільнення через перегрів.</value>
+    <value>Без обмеження процесор під навантаженням гарячіший і гучніший, а через перегрів може й сповільнюватися.</value>
   </data>
   <data name="HideFromCaptureLabel" xml:space="preserve">
     <value>Приховати панелі при записі екрана</value>
@@ -2248,5 +2248,92 @@
   </data>
   <data name="ServiceUpdate" xml:space="preserve">
     <value>Оновити службу…</value>
+  </data>
+  <data name="CpuCooledTitle" xml:space="preserve">
+    <value>Процесор перегрівся: увімкнено «Тихий»</value>
+  </data>
+  <data name="CpuCooledText" xml:space="preserve">
+    <value>Температура трималася вище {0} °C понад {1} секунд. Інший профіль можна вибрати на сторінці «Процесор».</value>
+  </data>
+  <data name="CpuFieldAll" xml:space="preserve">
+    <value>Ядра, МГц</value>
+  </data>
+  <data name="CpuFieldE" xml:space="preserve">
+    <value>E-ядра, МГц</value>
+  </data>
+  <data name="CpuFieldP" xml:space="preserve">
+    <value>P-ядра, МГц</value>
+  </data>
+  <data name="CpuGuardBlind" xml:space="preserve">
+    <value>Зараз температура процесора не зчитується, тому захист не працює: дивіться сторінку «Датчики».</value>
+  </data>
+  <data name="CpuGuardHint" xml:space="preserve">
+    <value>Якщо температура тримається вище {0} °C понад {1} секунд, програма вмикає «Тихий» і показує сповіщення. Назад сама не перемикає. Працює, поки програму відкрито, крім «Звичайного» без обмеження та правил.</value>
+  </data>
+  <data name="CpuGuardRow" xml:space="preserve">
+    <value>Захист від перегріву</value>
+  </data>
+  <data name="CpuGuardStop" xml:space="preserve">
+    <value>Вимкнути захист</value>
+  </data>
+  <data name="CpuKeptTitle" xml:space="preserve">
+    <value>Обмеження частоти залишилося</value>
+  </data>
+  <data name="CpuKeptText" xml:space="preserve">
+    <value>{0}. Без нього процесор може перегріватися, тому воно діє в усіх профілях.</value>
+  </data>
+  <data name="CpuLimitOffHint" xml:space="preserve">
+    <value>За замовчуванням Windows не обмежує частоту. Якщо цей комп'ютер перегрівається, програма може тримати обмеження в усіх профілях і схемах живлення, де немає власного.</value>
+  </data>
+  <data name="CpuLimitOnHint" xml:space="preserve">
+    <value>Діє в усіх профілях і схемах живлення, де немає власного обмеження, і коли програму закрито теж. Без нього процесор може перегріватися.</value>
+  </data>
+  <data name="CpuLimitPut" xml:space="preserve">
+    <value>Поставити обмеження</value>
+  </data>
+  <data name="CpuLimitRow" xml:space="preserve">
+    <value>Обмеження для всіх профілів</value>
+  </data>
+  <data name="CpuLimitTake" xml:space="preserve">
+    <value>Зняти обмеження</value>
+  </data>
+  <data name="CpuMaxSlow" xml:space="preserve">
+    <value>З вимкненим турборежимом «Максимум» не швидший за {0}.</value>
+  </data>
+  <data name="CpuMhz" xml:space="preserve">
+    <value>{0} МГц</value>
+  </data>
+  <data name="CpuNowGroup" xml:space="preserve">
+    <value>Зараз діє</value>
+  </data>
+  <data name="CpuOffer" xml:space="preserve">
+    <value>Поставити {0}</value>
+  </data>
+  <data name="CpuOpenCaution" xml:space="preserve">
+    <value>З турборежимом і без обмеження частоти процесор під навантаженням може перегріватися: гучні вентилятори та сповільнення через перегрів.</value>
+  </data>
+  <data name="CpuOpenText" xml:space="preserve">
+    <value>У схемі живлення обмеження немає. Якщо процесор перегрівається, програма може його тримати.</value>
+  </data>
+  <data name="CpuOpenTitle" xml:space="preserve">
+    <value>Турборежим без обмеження частоти</value>
+  </data>
+  <data name="CpuOwnLimit" xml:space="preserve">
+    <value>Власне обмеження, МГц</value>
+  </data>
+  <data name="CpuPlan" xml:space="preserve">
+    <value>Схема живлення</value>
+  </data>
+  <data name="CpuProfileCooled" xml:space="preserve">
+    <value>Процесор перегрівся, тому діє «Тихий», доки ви не виберете профіль.</value>
+  </data>
+  <data name="CpuResetKeeps" xml:space="preserve">
+    <value>Обмеження для всіх профілів залишиться.</value>
+  </data>
+  <data name="CpuTurboOffNow" xml:space="preserve">
+    <value>Вимкнено, не швидше {0}</value>
+  </data>
+  <data name="UndoCpuGuard" xml:space="preserve">
+    <value>зміна захисту від перегріву</value>
   </data>
 </root>

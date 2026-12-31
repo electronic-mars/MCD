@@ -2130,7 +2130,7 @@
     <value>これらの設定は Windows の電源プランを変更します</value>
   </data>
   <data name="CpuWarning" xml:space="preserve">
-    <value>アプリを閉じても設定は有効のままです。周波数制限を解除すると、プロセッサは限界まで高温になり、ファンの騒音が大きくなり、発熱による速度低下やカクつきが発生します。ターボをオフにしたり、プログラムを E コアに限定したりすると、動作が遅くなります。異常を感じたら、下の既定値に戻してください。アプリをアンインストールする前に「通常」を選択してください。</value>
+    <value>アプリを閉じても設定は有効のままです。周波数制限を解除すると、プロセッサは限界まで高温になり、ファンの騒音が大きくなり、発熱による速度低下やカクつきが発生します。ターボをオフにしたり、プログラムを E コアに限定したりすると、動作が遅くなります。異常を感じたら、下の既定値に戻してください。アプリをアンインストールする前に「通常」を選択し、全プロファイル共通の制限を解除してください。</value>
   </data>
   <data name="CpuResetRow" xml:space="preserve">
     <value>プロセッサの既定設定</value>
@@ -2145,10 +2145,10 @@
     <value>プロセッサ既定値の復元</value>
   </data>
   <data name="CpuMaxSoftHint" xml:space="preserve">
-    <value>Windows の最適なパフォーマンス モードです。ノート PC 製造元が設定した制限範囲内です。</value>
+    <value>初期状態では Windows の「最高パフォーマンス」モードにするだけです。ターボと周波数の制限は電源プランのままです。</value>
   </data>
   <data name="CpuCeilingHint" xml:space="preserve">
-    <value>制限なし。ノート PC 製造元が設定した上限を解除すると、発熱とファン音が増え、熱で動作が遅くなります。</value>
+    <value>制限がないと、負荷時にプロセッサの発熱とファンの音が大きくなり、熱で動作が遅くなることがあります。</value>
   </data>
   <data name="HideFromCaptureLabel" xml:space="preserve">
     <value>画面キャプチャ非表示</value>
@@ -2248,5 +2248,92 @@
   </data>
   <data name="ServiceUpdate" xml:space="preserve">
     <value>サービスの更新…</value>
+  </data>
+  <data name="CpuCooledTitle" xml:space="preserve">
+    <value>プロセッサが過熱したため「静音」に切り替えました</value>
+  </data>
+  <data name="CpuCooledText" xml:space="preserve">
+    <value>{0} °C を超えた状態が {1} 秒より長く続きました。別のプロファイルは「プロセッサー」ページで選べます。</value>
+  </data>
+  <data name="CpuFieldAll" xml:space="preserve">
+    <value>コア (MHz)</value>
+  </data>
+  <data name="CpuFieldE" xml:space="preserve">
+    <value>E コア (MHz)</value>
+  </data>
+  <data name="CpuFieldP" xml:space="preserve">
+    <value>P コア (MHz)</value>
+  </data>
+  <data name="CpuGuardBlind" xml:space="preserve">
+    <value>現在プロセッサの温度を読み取れないため、保護は働きません。「センサー」ページを確認してください。</value>
+  </data>
+  <data name="CpuGuardHint" xml:space="preserve">
+    <value>{0} °C を超えた状態が {1} 秒より長く続くと、「静音」に切り替えて通知します。自動では元に戻しません。アプリの起動中に働きますが、制限もルールもない「通常」では働きません。</value>
+  </data>
+  <data name="CpuGuardRow" xml:space="preserve">
+    <value>過熱保護</value>
+  </data>
+  <data name="CpuGuardStop" xml:space="preserve">
+    <value>保護をオフにする</value>
+  </data>
+  <data name="CpuKeptTitle" xml:space="preserve">
+    <value>周波数の制限を維持しています</value>
+  </data>
+  <data name="CpuKeptText" xml:space="preserve">
+    <value>{0}。制限がないとプロセッサが過熱するおそれがあるため、すべてのプロファイルで維持します。</value>
+  </data>
+  <data name="CpuLimitOffHint" xml:space="preserve">
+    <value>Windows の既定では周波数に制限はありません。このコンピューターが過熱する場合は、独自の制限がないすべてのプロファイルと電源プランで、アプリが制限を維持できます。</value>
+  </data>
+  <data name="CpuLimitOnHint" xml:space="preserve">
+    <value>独自の制限がないすべてのプロファイルと電源プランで有効です。アプリを閉じても続きます。制限がないとプロセッサが過熱するおそれがあります。</value>
+  </data>
+  <data name="CpuLimitPut" xml:space="preserve">
+    <value>制限を設定</value>
+  </data>
+  <data name="CpuLimitRow" xml:space="preserve">
+    <value>全プロファイル共通の制限</value>
+  </data>
+  <data name="CpuLimitTake" xml:space="preserve">
+    <value>制限を解除</value>
+  </data>
+  <data name="CpuMaxSlow" xml:space="preserve">
+    <value>ターボがオフのとき、「最大」でも {0} を超えません。</value>
+  </data>
+  <data name="CpuMhz" xml:space="preserve">
+    <value>{0} MHz</value>
+  </data>
+  <data name="CpuNowGroup" xml:space="preserve">
+    <value>現在の状態</value>
+  </data>
+  <data name="CpuOffer" xml:space="preserve">
+    <value>{0} に設定</value>
+  </data>
+  <data name="CpuOpenCaution" xml:space="preserve">
+    <value>ターボがオンで周波数の制限がないと、負荷時にプロセッサが過熱するおそれがあります。ファンの音が大きくなり、熱で動作が遅くなります。</value>
+  </data>
+  <data name="CpuOpenText" xml:space="preserve">
+    <value>電源プランに制限がありません。プロセッサが過熱する場合は、アプリが制限を維持できます。</value>
+  </data>
+  <data name="CpuOpenTitle" xml:space="preserve">
+    <value>周波数の制限なしでターボが動作しています</value>
+  </data>
+  <data name="CpuOwnLimit" xml:space="preserve">
+    <value>独自の制限 (MHz)</value>
+  </data>
+  <data name="CpuPlan" xml:space="preserve">
+    <value>電源プラン</value>
+  </data>
+  <data name="CpuProfileCooled" xml:space="preserve">
+    <value>プロセッサが過熱したため、プロファイルを選ぶまで「静音」が有効です。</value>
+  </data>
+  <data name="CpuResetKeeps" xml:space="preserve">
+    <value>全プロファイル共通の制限はそのまま残ります。</value>
+  </data>
+  <data name="CpuTurboOffNow" xml:space="preserve">
+    <value>オフ ({0} まで)</value>
+  </data>
+  <data name="UndoCpuGuard" xml:space="preserve">
+    <value>過熱保護の変更</value>
   </data>
 </root>

@@ -494,10 +494,10 @@ public sealed record ProcessorSettings
     };
 
     /// <summary>
-    /// Faster within the machine's own limits: Windows' "Best performance"
-    /// mode, and nothing else. The turbo and the frequency ceilings stay as
-    /// the maker set them - those ceilings are what keeps a laptop's processor
-    /// within what its cooling can carry.
+    /// Faster within what the plan allows: Windows' "Best performance" mode,
+    /// and nothing else. The turbo and the frequency ceilings stay as the plan
+    /// has them - and Windows' own plans have no ceilings: one that is there
+    /// was put there by somebody who needed it.
     /// </summary>
     public CpuProfile Max { get; init; } = new()
     {
@@ -506,6 +506,19 @@ public sealed record ProcessorSettings
 
     /// <summary>Programs with a kind of core or a profile of their own.</summary>
     public ImmutableArray<ProgramRule> Programs { get; init; } = [];
+
+    /// <summary>
+    /// Whether a processor that stays too hot is put on the Quiet profile. On
+    /// unless switched off: it is there for the time nobody is looking.
+    /// </summary>
+    public bool HeatGuard { get; init; } = true;
+
+    /// <summary>
+    /// Whether the profile in force was put there by the heat. It then stays
+    /// until the person chooses one: neither the power source nor a program's
+    /// own profile may bring the heat back.
+    /// </summary>
+    public bool Guarded { get; init; }
 }
 
 /// <summary>
@@ -566,4 +579,24 @@ public sealed record PlanBackup
     /// </summary>
     public ImmutableDictionary<string, string> Values { get; init; } =
         ImmutableDictionary<string, string>.Empty;
+
+    /// <summary>
+    /// What this program wrote over each of those values. One that says
+    /// something else by now was changed by somebody else, and is theirs.
+    /// </summary>
+    public ImmutableDictionary<string, string> Wrote { get; init; } =
+        ImmutableDictionary<string, string>.Empty;
+
+    /// <summary>
+    /// The ceiling kept over the performance cores - over every core, on a
+    /// processor with one kind - where neither the profile nor the plan has
+    /// one, in MHz. 0: the person said it may go without. -1: never asked.
+    /// </summary>
+    public int HoldP { get; init; } = -1;
+
+    /// <summary>The same for the efficient cores.</summary>
+    public int HoldE { get; init; } = -1;
+
+    /// <summary>Whether the person has been told that the turbo runs without a ceiling. Said once.</summary>
+    public bool Told { get; init; }
 }

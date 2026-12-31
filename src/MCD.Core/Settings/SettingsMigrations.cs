@@ -212,8 +212,8 @@ public static class SettingsMigrations
     /// Version 10 makes the Maximum profile the soft one.
     /// </summary>
     /// <remarks>
-    /// 0.1.24 shipped a Maximum that lifted the laptop maker's frequency
-    /// ceilings and set the keenest turbo; on an i9-14900HX that took the
+    /// 0.1.24 shipped a Maximum that lifted whatever frequency ceilings the
+    /// plan had and set the keenest turbo; on an i9-14900HX that took the
     /// processor to its 100 °C limit in seconds, and the machine stuttered as
     /// it throttled. That version wrote the profile into every settings file
     /// on its first start, so a new default alone would never reach them: a

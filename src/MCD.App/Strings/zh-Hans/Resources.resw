@@ -2130,7 +2130,7 @@
     <value>这些设置更改 Windows 电源计划</value>
   </data>
   <data name="CpuWarning" xml:space="preserve">
-    <value>关闭应用后这些设置仍然生效。解除频率限制会让处理器尽可能高温运行：风扇噪声变大、因发热而降频、出现卡顿。关闭睿频，或将程序限制在 E 核心上运行，会使其变慢。如果感觉有问题，请恢复下面的默认设置。卸载应用前请选择“正常”。</value>
+    <value>关闭应用后这些设置仍然生效。解除频率限制会让处理器尽可能高温运行：风扇噪声变大、因发热而降频、出现卡顿。关闭睿频，或将程序限制在 E 核心上运行，会使其变慢。如果感觉有问题，请恢复下面的默认设置。卸载应用前请选择“正常”，并取消所有配置文件的限制。</value>
   </data>
   <data name="CpuResetRow" xml:space="preserve">
     <value>默认处理器设置</value>
@@ -2145,10 +2145,10 @@
     <value>恢复处理器默认设置</value>
   </data>
   <data name="CpuMaxSoftHint" xml:space="preserve">
-    <value>Windows 最佳性能模式，在笔记本电脑制造商设定的限制范围内。</value>
+    <value>默认只使用 Windows 的“最佳性能”模式：睿频和频率限制保持电源计划中的设置。</value>
   </data>
   <data name="CpuCeilingHint" xml:space="preserve">
-    <value>“无限制”会解除笔记本电脑制造商设定的上限：温度更高、噪声更大，并因发热而降频。</value>
+    <value>没有限制时，处理器在负载下温度更高、噪声更大，还可能因发热而降频。</value>
   </data>
   <data name="HideFromCaptureLabel" xml:space="preserve">
     <value>屏幕捕获中隐藏栏</value>
@@ -2248,5 +2248,92 @@
   </data>
   <data name="ServiceUpdate" xml:space="preserve">
     <value>更新服务…</value>
+  </data>
+  <data name="CpuCooledTitle" xml:space="preserve">
+    <value>处理器过热：已切换到“安静”</value>
+  </data>
+  <data name="CpuCooledText" xml:space="preserve">
+    <value>温度超过 {0} °C 并持续了 {1} 秒以上。可在“处理器”页面选择其他配置文件。</value>
+  </data>
+  <data name="CpuFieldAll" xml:space="preserve">
+    <value>核心 (MHz)</value>
+  </data>
+  <data name="CpuFieldE" xml:space="preserve">
+    <value>E 核 (MHz)</value>
+  </data>
+  <data name="CpuFieldP" xml:space="preserve">
+    <value>P 核 (MHz)</value>
+  </data>
+  <data name="CpuGuardBlind" xml:space="preserve">
+    <value>目前无法读取处理器温度，因此保护不起作用：请查看“传感器”页面。</value>
+  </data>
+  <data name="CpuGuardHint" xml:space="preserve">
+    <value>温度超过 {0} °C 并持续 {1} 秒以上时，应用会切换到“安静”并显示通知，不会自动切换回来。应用打开时有效；在没有限制和规则的“正常”下不起作用。</value>
+  </data>
+  <data name="CpuGuardRow" xml:space="preserve">
+    <value>过热保护</value>
+  </data>
+  <data name="CpuGuardStop" xml:space="preserve">
+    <value>关闭保护</value>
+  </data>
+  <data name="CpuKeptTitle" xml:space="preserve">
+    <value>频率限制继续生效</value>
+  </data>
+  <data name="CpuKeptText" xml:space="preserve">
+    <value>{0}。没有限制时处理器可能过热，因此该限制在所有配置文件中保留。</value>
+  </data>
+  <data name="CpuLimitOffHint" xml:space="preserve">
+    <value>Windows 默认不限制频率。如果这台电脑过热，应用可以在所有没有自身限制的配置文件和电源计划中保持一个限制。</value>
+  </data>
+  <data name="CpuLimitOnHint" xml:space="preserve">
+    <value>在所有没有自身限制的配置文件和电源计划中生效，关闭应用后仍然有效。没有限制时处理器可能过热。</value>
+  </data>
+  <data name="CpuLimitPut" xml:space="preserve">
+    <value>设置限制</value>
+  </data>
+  <data name="CpuLimitRow" xml:space="preserve">
+    <value>所有配置文件的限制</value>
+  </data>
+  <data name="CpuLimitTake" xml:space="preserve">
+    <value>取消限制</value>
+  </data>
+  <data name="CpuMaxSlow" xml:space="preserve">
+    <value>关闭睿频时，“最高”不会超过 {0}。</value>
+  </data>
+  <data name="CpuMhz" xml:space="preserve">
+    <value>{0} MHz</value>
+  </data>
+  <data name="CpuNowGroup" xml:space="preserve">
+    <value>当前生效</value>
+  </data>
+  <data name="CpuOffer" xml:space="preserve">
+    <value>设为 {0}</value>
+  </data>
+  <data name="CpuOpenCaution" xml:space="preserve">
+    <value>开启睿频且没有频率限制时，处理器在负载下可能过热：风扇噪声大，并因发热而降频。</value>
+  </data>
+  <data name="CpuOpenText" xml:space="preserve">
+    <value>电源计划没有限制。如果处理器过热，应用可以保持一个限制。</value>
+  </data>
+  <data name="CpuOpenTitle" xml:space="preserve">
+    <value>睿频没有频率限制</value>
+  </data>
+  <data name="CpuOwnLimit" xml:space="preserve">
+    <value>自定义限制 (MHz)</value>
+  </data>
+  <data name="CpuPlan" xml:space="preserve">
+    <value>电源计划</value>
+  </data>
+  <data name="CpuProfileCooled" xml:space="preserve">
+    <value>处理器过热，因此在您选择配置文件之前一直使用“安静”。</value>
+  </data>
+  <data name="CpuResetKeeps" xml:space="preserve">
+    <value>所有配置文件的限制会保留。</value>
+  </data>
+  <data name="CpuTurboOffNow" xml:space="preserve">
+    <value>关，最高 {0}</value>
+  </data>
+  <data name="UndoCpuGuard" xml:space="preserve">
+    <value>更改过热保护</value>
   </data>
 </root>

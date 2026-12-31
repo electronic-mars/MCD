@@ -40,6 +40,7 @@ public partial class App : Application
 
     /// <summary>The processor's profile and the programs kept to one kind of core.</summary>
     private Mcd.Core.Processor.CpuControl? _cpu;
+    private CpuWatch? _cpuWatch;
     private bool _shutDown;
 
     /// <remarks>
@@ -226,11 +227,24 @@ public partial class App : Application
             _services.GetRequiredService<SensorHub>(),
             _uiQueue!);
 
+        Mcd.Core.Processor.IPowerPlan? plan = null;
+#if SELFTEST
+        plan = StandInPlan.Asked();
+#endif
+
         // Asleep until a profile or a program is chosen; on a fresh start it
         // reads the plan and writes nothing at all.
         _cpu = new Mcd.Core.Processor.CpuControl(
             loggers.CreateLogger<Mcd.Core.Processor.CpuControl>(),
-            _services.GetRequiredService<SettingsService>());
+            _services.GetRequiredService<SettingsService>(),
+            plan);
+        _cpuWatch = new CpuWatch(
+            start,
+            _services.GetRequiredService<SettingsService>(),
+            _services.GetRequiredService<SensorHub>(),
+            _cpu,
+            _uiQueue!);
+        _cpu.Start();
 
         // The keys the whole machine listens for. Taken again whenever the
         // settings change, because that is the only thing that alters them.

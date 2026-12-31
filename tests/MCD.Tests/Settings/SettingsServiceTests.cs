@@ -475,6 +475,79 @@ public sealed class SettingsServiceTests : IDisposable
     }
 
     [Fact]
+    public void AnImportLeavesTheRecordOfThisComputersPlanAlone()
+    {
+        string copy = Path.Combine(_dir, "copy.json");
+
+        using SettingsService service = Open();
+        service.Export(copy);
+
+        // Quiet has been switched on since the copy was made.
+        var record = new PlanBackup
+        {
+            Machine = "THIS-PC",
+            Values = System.Collections.Immutable.ImmutableDictionary<string, string>.Empty.Add("a/b/ac", "4"),
+            HoldP = 3800,
+        };
+        service.Commit(service.Current with { PlanBefore = record }, WriteReason.PowerPlan);
+
+        service.Import(copy, "loaded").ShouldNotBeNull();
+
+        service.Current.PlanBefore.ShouldBe(record);
+    }
+
+    [Fact]
+    public void AFileFromTheVersionBeforeTheCeilingsIsReadWhole()
+    {
+        // 0.1.25 on a computer with Maximum in force and its turbo switched
+        // off, and a program kept to its cores.
+        Write("""
+            {
+              "schemaVersion": 10,
+              "monitors": [],
+              "processor": {
+                "profile": "max",
+                "onBattery": "max",
+                "onMains": "max",
+                "quiet": { "mode": "efficiency", "boost": 0, "maxP": 3000, "maxE": -1 },
+                "max": { "mode": "performance", "boost": 0, "maxP": -1, "maxE": -1 },
+                "programs": [ { "program": "game.exe", "cores": "p", "profile": "quiet" } ]
+              },
+              "planBefore": {
+                "machine": "HOME",
+                "values": {
+                  "8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c/be337238-0d82-4146-a960-4f3749d470c7/ac": "2",
+                  "8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c/be337238-0d82-4146-a960-4f3749d470c7/dc": "2",
+                  "mode": "00000000-0000-0000-0000-000000000000"
+                }
+              }
+            }
+            """);
+
+        using SettingsService service = Open();
+        ProcessorSettings processor = service.Current.Processor;
+        PlanBackup before = service.Current.PlanBefore;
+
+        processor.Profile.ShouldBe(CpuProfile.Max);
+        processor.OnBattery.ShouldBe(CpuProfile.Max);
+        processor.OnMains.ShouldBe(CpuProfile.Max);
+        processor.Quiet.ShouldBe(new CpuProfile { Mode = CpuProfile.Efficiency, Boost = 0, MaxP = 3000 });
+        processor.Max.ShouldBe(new CpuProfile { Mode = CpuProfile.Performance, Boost = 0 });
+        processor.Programs.ShouldBe([new ProgramRule { Program = "game.exe", Cores = "p", Profile = CpuProfile.Quiet }]);
+        before.Machine.ShouldBe("HOME");
+        before.Values.Count.ShouldBe(3);
+        before.Values["8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c/be337238-0d82-4146-a960-4f3749d470c7/ac"].ShouldBe("2");
+
+        // What it could not say yet.
+        processor.HeatGuard.ShouldBeTrue();
+        processor.Guarded.ShouldBeFalse();
+        before.Wrote.ShouldBeEmpty();
+        before.HoldP.ShouldBe(-1);
+        before.HoldE.ShouldBe(-1);
+        before.Told.ShouldBeFalse();
+    }
+
+    [Fact]
     public void UndoingAProfileLeavesTheRecordOfThePlanAlone()
     {
         using SettingsService service = Open();

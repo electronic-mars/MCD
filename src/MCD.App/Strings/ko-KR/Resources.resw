@@ -2130,7 +2130,7 @@
     <value>이 설정은 Windows 전원 계획을 변경합니다</value>
   </data>
   <data name="CpuWarning" xml:space="preserve">
-    <value>앱을 닫아도 계속 적용됩니다. 주파수 제한을 해제하면 프로세서가 가능한 한 뜨겁게 작동합니다. 팬 소음이 커지고, 열로 인해 속도가 느려지며, 끊김이 발생합니다. 터보를 끄거나 프로그램을 E 코어에 고정하면 속도가 느려집니다. 문제가 있으면 아래의 기본값을 복원하세요. 앱을 제거하기 전에 보통을 선택하세요.</value>
+    <value>앱을 닫아도 계속 적용됩니다. 주파수 제한을 해제하면 프로세서가 가능한 한 뜨겁게 작동합니다. 팬 소음이 커지고, 열로 인해 속도가 느려지며, 끊김이 발생합니다. 터보를 끄거나 프로그램을 E 코어에 고정하면 속도가 느려집니다. 문제가 있으면 아래의 기본값을 복원하세요. 앱을 제거하기 전에 보통을 선택하고 모든 프로필의 제한을 해제하세요.</value>
   </data>
   <data name="CpuResetRow" xml:space="preserve">
     <value>기본 프로세서 설정</value>
@@ -2145,10 +2145,10 @@
     <value>프로세서 기본값 복원</value>
   </data>
   <data name="CpuMaxSoftHint" xml:space="preserve">
-    <value>Windows 최고의 성능 모드이며, 노트북 제조사가 설정한 한도 내에서 적용됩니다.</value>
+    <value>초기 설정은 Windows의 '최고 성능' 모드만 사용합니다. 터보와 주파수 제한은 전원 계획에 있는 그대로입니다.</value>
   </data>
   <data name="CpuCeilingHint" xml:space="preserve">
-    <value>'제한 없음'은 노트북 제조사가 정한 상한을 해제합니다. 더 뜨겁고 시끄러워지며 열 때문에 느려집니다.</value>
+    <value>제한이 없으면 부하가 걸릴 때 프로세서가 더 뜨겁고 시끄러워지며 열 때문에 느려질 수 있습니다.</value>
   </data>
   <data name="HideFromCaptureLabel" xml:space="preserve">
     <value>바 캡처 숨기기</value>
@@ -2248,5 +2248,92 @@
   </data>
   <data name="ServiceUpdate" xml:space="preserve">
     <value>서비스 업데이트…</value>
+  </data>
+  <data name="CpuCooledTitle" xml:space="preserve">
+    <value>프로세서가 과열되어 '조용함'으로 전환했습니다</value>
+  </data>
+  <data name="CpuCooledText" xml:space="preserve">
+    <value>{0} °C를 넘는 상태가 {1}초보다 오래 계속되었습니다. 다른 프로필은 프로세서 페이지에서 선택할 수 있습니다.</value>
+  </data>
+  <data name="CpuFieldAll" xml:space="preserve">
+    <value>코어, MHz</value>
+  </data>
+  <data name="CpuFieldE" xml:space="preserve">
+    <value>E-코어, MHz</value>
+  </data>
+  <data name="CpuFieldP" xml:space="preserve">
+    <value>P-코어, MHz</value>
+  </data>
+  <data name="CpuGuardBlind" xml:space="preserve">
+    <value>지금은 프로세서 온도를 읽을 수 없어 보호가 작동하지 않습니다. 센서 페이지를 확인하세요.</value>
+  </data>
+  <data name="CpuGuardHint" xml:space="preserve">
+    <value>{0} °C를 넘는 상태가 {1}초보다 오래 계속되면 '조용함'으로 전환하고 알림을 표시합니다. 자동으로 되돌리지는 않습니다. 앱이 열려 있는 동안 작동하며, 제한과 규칙이 없는 '보통'에서는 작동하지 않습니다.</value>
+  </data>
+  <data name="CpuGuardRow" xml:space="preserve">
+    <value>과열 보호</value>
+  </data>
+  <data name="CpuGuardStop" xml:space="preserve">
+    <value>보호 끄기</value>
+  </data>
+  <data name="CpuKeptTitle" xml:space="preserve">
+    <value>주파수 제한을 유지합니다</value>
+  </data>
+  <data name="CpuKeptText" xml:space="preserve">
+    <value>{0}. 제한이 없으면 프로세서가 과열될 수 있어 모든 프로필에서 유지합니다.</value>
+  </data>
+  <data name="CpuLimitOffHint" xml:space="preserve">
+    <value>Windows는 기본적으로 주파수를 제한하지 않습니다. 이 컴퓨터가 과열되면 자체 제한이 없는 모든 프로필과 전원 계획에서 앱이 제한을 유지할 수 있습니다.</value>
+  </data>
+  <data name="CpuLimitOnHint" xml:space="preserve">
+    <value>자체 제한이 없는 모든 프로필과 전원 계획에 적용되며 앱을 닫아도 유지됩니다. 제한이 없으면 프로세서가 과열될 수 있습니다.</value>
+  </data>
+  <data name="CpuLimitPut" xml:space="preserve">
+    <value>제한 설정</value>
+  </data>
+  <data name="CpuLimitRow" xml:space="preserve">
+    <value>모든 프로필의 제한</value>
+  </data>
+  <data name="CpuLimitTake" xml:space="preserve">
+    <value>제한 해제</value>
+  </data>
+  <data name="CpuMaxSlow" xml:space="preserve">
+    <value>터보를 끄면 '최대'도 {0}를 넘지 않습니다.</value>
+  </data>
+  <data name="CpuMhz" xml:space="preserve">
+    <value>{0} MHz</value>
+  </data>
+  <data name="CpuNowGroup" xml:space="preserve">
+    <value>현재 적용 중</value>
+  </data>
+  <data name="CpuOffer" xml:space="preserve">
+    <value>{0}로 설정</value>
+  </data>
+  <data name="CpuOpenCaution" xml:space="preserve">
+    <value>터보가 켜져 있고 주파수 제한이 없으면 부하가 걸릴 때 프로세서가 과열될 수 있습니다. 팬 소음이 커지고 열 때문에 느려집니다.</value>
+  </data>
+  <data name="CpuOpenText" xml:space="preserve">
+    <value>전원 계획에 제한이 없습니다. 프로세서가 과열되면 앱이 제한을 유지할 수 있습니다.</value>
+  </data>
+  <data name="CpuOpenTitle" xml:space="preserve">
+    <value>주파수 제한 없이 터보 작동 중</value>
+  </data>
+  <data name="CpuOwnLimit" xml:space="preserve">
+    <value>자체 제한, MHz</value>
+  </data>
+  <data name="CpuPlan" xml:space="preserve">
+    <value>전원 계획</value>
+  </data>
+  <data name="CpuProfileCooled" xml:space="preserve">
+    <value>프로세서가 과열되어 프로필을 선택할 때까지 '조용함'이 적용됩니다.</value>
+  </data>
+  <data name="CpuResetKeeps" xml:space="preserve">
+    <value>모든 프로필의 제한은 그대로 유지됩니다.</value>
+  </data>
+  <data name="CpuTurboOffNow" xml:space="preserve">
+    <value>끔, 최대 {0}</value>
+  </data>
+  <data name="UndoCpuGuard" xml:space="preserve">
+    <value>과열 보호 변경</value>
   </data>
 </root>

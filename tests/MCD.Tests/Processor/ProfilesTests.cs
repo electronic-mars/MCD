@@ -15,69 +15,8 @@ public sealed class ProfilesTests
 {
     private const string Here = "THIS-PC";
 
-    private static readonly Guid Balanced = new("381b4222-f694-41f0-9685-ff5bb260df2e");
-    private static readonly Guid HighPerformance = new("8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c");
-
-    /// <summary>A plan in memory, set up the way an Alienware m18 R2 ships.</summary>
-    private sealed class FakePlan : IPowerPlan
-    {
-        public Guid Scheme = Balanced;
-        public Guid CurrentMode = PowerPlan.Balanced;
-        public bool Modes = true;
-        public bool Locked;
-        public int Applied;
-        public readonly Dictionary<(Guid, Guid, bool), uint> Values = [];
-
-        public FakePlan()
-        {
-            foreach (bool mains in new[] { true, false })
-            {
-                Values[(Balanced, PowerPlan.Boost, mains)] = 4;
-                Values[(Balanced, PowerPlan.MaxFrequency, mains)] = 3600;
-                Values[(Balanced, PowerPlan.MaxFrequencyFast, mains)] = 3800;
-                Values[(HighPerformance, PowerPlan.Boost, mains)] = 2;
-                Values[(HighPerformance, PowerPlan.MaxFrequency, mains)] = 0;
-                Values[(HighPerformance, PowerPlan.MaxFrequencyFast, mains)] = 0;
-            }
-        }
-
-        public Guid? Active() => Scheme;
-
-        public uint? Read(Guid scheme, Guid setting, bool mains) =>
-            Values.TryGetValue((scheme, setting, mains), out uint v) ? v : null;
-
-        public bool Write(Guid scheme, Guid setting, bool mains, uint value)
-        {
-            if (Locked)
-            {
-                return false;
-            }
-
-            Values[(scheme, setting, mains)] = value;
-            return true;
-        }
-
-        public bool Apply(Guid scheme)
-        {
-            Applied++;
-            return true;
-        }
-
-        public Guid? Mode() => Modes ? CurrentMode : null;
-
-        public bool SetMode(Guid mode)
-        {
-            if (!Modes)
-            {
-                return false;
-            }
-
-            CurrentMode = mode;
-            return true;
-        }
-
-        public Dictionary<(Guid, Guid, bool), uint> Copy() => new(Values);
-    }
+    private static readonly Guid Balanced = FakePlan.Balanced;
+    private static readonly Guid HighPerformance = FakePlan.HighPerformance;
 
     private static readonly CpuProfile Quiet = new ProcessorSettings().Quiet;
     private static readonly CpuProfile Max = new ProcessorSettings().Max;
@@ -214,7 +153,7 @@ public sealed class ProfilesTests
     }
 
     [Fact]
-    public void MaximumOnlyChoosesThePowerModeAndLeavesTheMakersLimits()
+    public void MaximumOnlyChoosesThePowerModeAndLeavesTheLimitsAsTheyAre()
     {
         var plan = new FakePlan();
         var original = plan.Copy();
@@ -244,6 +183,139 @@ public sealed class ProfilesTests
         Profiles.Apply(plan, null, hybrid: true, before, Here);
 
         plan.CurrentMode.ShouldBe(PowerPlan.Balanced);
+    }
+
+    [Fact]
+    public void AValueSomebodyElseHasChangedIsLeftAsItIs()
+    {
+        var plan = new FakePlan();
+        PlanBackup before = Profiles.Apply(plan, Quiet, hybrid: true, new PlanBackup(), Here).Before;
+
+        // A batch file, while Quiet holds the turbo off.
+        plan.Set(Balanced, boost: 2);
+
+        ProfileResult normal = Profiles.Apply(plan, null, hybrid: true, before, Here);
+
+        plan.Of(Balanced).Boost.ShouldBe(2u);
+        normal.Before.Values.ShouldBeEmpty();
+    }
+
+    [Fact]
+    public void AValueSomebodyElseHasChangedIsWhatTheNextProfileComesBackTo()
+    {
+        var plan = new FakePlan();
+        PlanBackup before = Profiles.Apply(plan, Quiet, hybrid: true, new PlanBackup(), Here).Before;
+
+        plan.Set(Balanced, boost: 2);
+
+        before = Profiles.Apply(plan, new CpuProfile { Boost = 1 }, hybrid: true, before, Here).Before;
+        plan.Of(Balanced).Boost.ShouldBe(1u);
+
+        Profiles.Apply(plan, null, hybrid: true, before, Here);
+        plan.Of(Balanced).Boost.ShouldBe(2u);
+    }
+
+    [Fact]
+    public void ARecordFromBeforeItSaidWhatWasWrittenIsCheckedAgainstTheProfile()
+    {
+        // The home computer's: "it was 2", from Maximum with the turbo off.
+        PlanBackup old = new()
+        {
+            Machine = Here,
+            Values = System.Collections.Immutable.ImmutableDictionary<string, string>.Empty
+                .Add($"{Balanced:D}/{PowerPlan.Boost:D}/ac", "2")
+                .Add($"{Balanced:D}/{PowerPlan.Boost:D}/dc", "2"),
+        };
+
+        CpuProfile off = Max with { Boost = 0 };
+
+        var plan = new FakePlan();
+        plan.Set(Balanced, boost: 0);
+
+        ProfileResult again = Profiles.Apply(plan, off, hybrid: true, old, Here);
+        again.Written.ShouldBeEmpty();
+        Profiles.Apply(plan, null, hybrid: true, again.Before, Here);
+        plan.Of(Balanced).Boost.ShouldBe(2u);
+
+        // The same record, and a plan somebody has rewritten since.
+        plan.Set(Balanced, boost: 4);
+
+        again = Profiles.Apply(plan, off, hybrid: true, old, Here);
+        plan.Of(Balanced).Boost.ShouldBe(0u);
+        Profiles.Apply(plan, null, hybrid: true, again.Before, Here);
+        plan.Of(Balanced).Boost.ShouldBe(4u);
+    }
+
+    [Fact]
+    public void AnotherPlanInForceGetsTheProfileAndTheFirstOneKeepsIt()
+    {
+        var plan = new FakePlan();
+        var original = plan.Copy();
+        PlanBackup before = Profiles.Apply(plan, Quiet, hybrid: true, new PlanBackup(), Here).Before;
+
+        plan.Scheme = HighPerformance;
+        before = Profiles.Apply(plan, Quiet, hybrid: true, before, Here).Before;
+
+        plan.Of(HighPerformance).Boost.ShouldBe(0u);
+        plan.Of(Balanced).Boost.ShouldBe(0u);
+
+        Profiles.Apply(plan, null, hybrid: true, before, Here);
+        plan.Values.ShouldBe(original);
+    }
+
+    [Fact]
+    public void TheSameProfileAgainWritesNothing()
+    {
+        var plan = new FakePlan();
+        PlanBackup before = Profiles.Apply(plan, Quiet, hybrid: true, new PlanBackup(), Here).Before;
+        plan.Written.Clear();
+        plan.Applied = 0;
+
+        ProfileResult again = Profiles.Apply(plan, Quiet, hybrid: true, before, Here);
+
+        plan.Written.ShouldBeEmpty();
+        plan.Applied.ShouldBe(0);
+        again.Before.Values.Count.ShouldBe(before.Values.Count);
+    }
+
+    [Fact]
+    public void APlanThatIsGoneIsForgotten()
+    {
+        var plan = new FakePlan { Scheme = HighPerformance };
+        PlanBackup before = Profiles.Apply(plan, Quiet, hybrid: true, new PlanBackup(), Here).Before;
+
+        plan.Scheme = Balanced;
+
+        foreach (var key in plan.Values.Keys.Where(k => k.Scheme == HighPerformance).ToList())
+        {
+            plan.Values.Remove(key);
+        }
+
+        ProfileResult normal = Profiles.Apply(plan, null, hybrid: true, before, Here);
+
+        normal.Done.ShouldBeTrue();
+        normal.Before.Values.ShouldBeEmpty();
+        normal.Before.Wrote.ShouldBeEmpty();
+    }
+
+    [Fact]
+    public void EveryChangeIsListedForTheLog()
+    {
+        var plan = new FakePlan();
+        ProfileResult quiet = Profiles.Apply(plan, Quiet, hybrid: true, new PlanBackup(), Here);
+
+        quiet.Written.ShouldBe(
+        [
+            new PlanChange(Balanced, PowerPlan.Boost, Mains: true, Was: 4, Now: 0),
+            new PlanChange(Balanced, PowerPlan.Boost, Mains: false, Was: 4, Now: 0),
+        ]);
+        quiet.Foreign.ShouldBeEmpty();
+
+        plan.Values[(Balanced, PowerPlan.Boost, false)] = 2;
+        ProfileResult normal = Profiles.Apply(plan, null, hybrid: true, quiet.Before, Here);
+
+        normal.Written.ShouldBe([new PlanChange(Balanced, PowerPlan.Boost, Mains: true, Was: 0, Now: 4)]);
+        normal.Foreign.ShouldBe([new PlanChange(Balanced, PowerPlan.Boost, Mains: false, Was: 0, Now: 2)]);
     }
 
     [Fact]

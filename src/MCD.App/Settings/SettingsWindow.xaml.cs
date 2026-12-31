@@ -3585,6 +3585,9 @@ public sealed partial class SettingsWindow : Window
             ShowReadings();
         }
 
+        // The plan is anybody's to change, and nobody has to say so.
+        RefreshProcessor();
+
         // The widgets page, while it is open, follows what can be read: the
         // moment a temperature appears its widgets are on offer, without
         // leaving the page and coming back.
@@ -3981,13 +3984,7 @@ public sealed partial class SettingsWindow : Window
         _log.LogInformation("settings.dock {What} monitor={Monitor}", what, stableId);
     }
 
-    private void OnCpuChanged() => DispatcherQueue.TryEnqueue(() =>
-    {
-        if (ProcessorSection.Visibility == Visibility.Visible)
-        {
-            ShowProcessor();
-        }
-    });
+    private void OnCpuChanged() => DispatcherQueue.TryEnqueue(RefreshProcessor);
 
     private MonitorConfig? Dock() =>
         _settings.Current.Monitors.FirstOrDefault(m => m.StableId == _editing);
@@ -4032,7 +4029,7 @@ public sealed partial class SettingsWindow : Window
         // Only while the page that shows live figures is on screen. A window
         // sitting behind everything else has no business waking the machine
         // once a second.
-        if (tag is "sensors" or "widgets")
+        if (tag is "sensors" or "widgets" or "processor")
         {
             Tick();
             _refresh.Start();

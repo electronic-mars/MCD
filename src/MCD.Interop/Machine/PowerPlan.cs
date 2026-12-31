@@ -1,6 +1,7 @@
 using System.Runtime.InteropServices;
 using Windows.Win32;
 using Windows.Win32.Foundation;
+using Windows.Win32.System.Power;
 using Windows.Win32.System.Registry;
 
 namespace Mcd.Interop.Machine;
@@ -62,6 +63,21 @@ public static unsafe class PowerPlan
         return found;
     }
 
+    /// <summary>The name Windows shows for a plan, in its own language.</summary>
+    public static string? Name(Guid scheme)
+    {
+        char[] text = new char[256];
+        uint bytes = (uint)text.Length * sizeof(char);
+
+        fixed (char* buffer = text)
+        {
+            return PInvoke.PowerReadFriendlyName(HKEY.Null, &scheme, null, null, (byte*)buffer, &bytes)
+                == WIN32_ERROR.ERROR_SUCCESS
+                    ? new string(buffer)
+                    : null;
+        }
+    }
+
     /// <summary>One setting of a plan, on the mains or on the battery.</summary>
     public static uint? Read(Guid scheme, Guid setting, bool mains)
     {
@@ -91,6 +107,28 @@ public static unsafe class PowerPlan
     /// <summary>Makes the written values of a plan the ones in force.</summary>
     public static bool Apply(Guid scheme) =>
         PInvoke.PowerSetActiveScheme(HKEY.Null, &scheme) == WIN32_ERROR.ERROR_SUCCESS;
+
+    /// <summary>
+    /// What the processor runs at without the turbo, in MHz, or 0 when Windows
+    /// will not say. Of the performance cores: the efficient ones have a lower
+    /// one that Windows does not tell apart.
+    /// </summary>
+    public static uint BaseClock()
+    {
+        // PROCESSOR_POWER_INFORMATION, which the metadata leaves out: six
+        // numbers for each logical processor, the second of them MaxMhz.
+        const int Numbers = 6;
+        uint[] all = new uint[Numbers * 256];
+
+        fixed (uint* buffer = all)
+        {
+            return PInvoke.CallNtPowerInformation(
+                POWER_INFORMATION_LEVEL.ProcessorInformation, null, 0, buffer, (uint)all.Length * sizeof(uint)).SeverityCode
+                == NTSTATUS.Severity.Success
+                    ? all[1]
+                    : 0;
+        }
+    }
 
     /// <summary>The power mode in force: one of the three overlays, or null when Windows will not say.</summary>
     public static Guid? Mode() => PowerGetEffectiveOverlayScheme(out Guid mode) == 0 ? mode : null;

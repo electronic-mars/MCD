@@ -103,6 +103,17 @@ public sealed class SensorHubTests
             .Value.ShouldBe(7);
     }
 
+    [Fact]
+    public void ReadingGoesOnUnseenWhileSomethingNeedsIt()
+    {
+        var provider = new FakeProvider();
+        using var hub = new SensorHub(NullLogger<SensorHub>.Instance, [provider]) { Needed = () => true, Watched = false };
+
+        int before = provider.Reads;
+
+        SpinWait.SpinUntil(() => provider.Reads >= before + 2, TimeSpan.FromSeconds(20)).ShouldBeTrue();
+    }
+
     private static SensorHub Build(params ISensorProvider[] providers) =>
         new(NullLogger<SensorHub>.Instance, providers, pumpItself: false);
 

@@ -2130,7 +2130,7 @@
     <value>Queste impostazioni modificano il piano di alimentazione di Windows</value>
   </data>
   <data name="CpuWarning" xml:space="preserve">
-    <value>Restano in vigore anche ad app chiusa. Rimuovere un limite di frequenza lascia scaldare il processore al massimo: ventole più rumorose, rallentamenti per il calore, scatti. Disattivare il turbo o limitare un programma ai core E lo rende più lento. Se qualcosa non va, ripristina le impostazioni predefinite qui sotto. Prima di disinstallare l'app scegli «Normale».</value>
+    <value>Restano in vigore anche ad app chiusa. Rimuovere un limite di frequenza lascia scaldare il processore al massimo: ventole più rumorose, rallentamenti per il calore, scatti. Disattivare il turbo o limitare un programma ai core E lo rende più lento. Se qualcosa non va, ripristina le impostazioni predefinite qui sotto. Prima di disinstallare l'app scegli «Normale» e rimuovi il limite per tutti i profili.</value>
   </data>
   <data name="CpuResetRow" xml:space="preserve">
     <value>Impostazioni predefinite del processore</value>
@@ -2145,10 +2145,10 @@
     <value>ripristino dei valori predefiniti del processore</value>
   </data>
   <data name="CpuMaxSoftHint" xml:space="preserve">
-    <value>Modalità prestazioni ottimali di Windows, entro i limiti impostati dal produttore del portatile.</value>
+    <value>Di serie, solo la modalità «Prestazioni ottimali» di Windows: il turbo e i limiti di frequenza restano quelli del piano di alimentazione.</value>
   </data>
   <data name="CpuCeilingHint" xml:space="preserve">
-    <value>«Nessun limite» rimuove il limite impostato dal produttore del portatile: più caldo, più rumoroso e rallentato dal calore.</value>
+    <value>Senza limite il processore sotto carico è più caldo e rumoroso, e il calore può rallentarlo.</value>
   </data>
   <data name="HideFromCaptureLabel" xml:space="preserve">
     <value>Nascondi le barre nelle catture dello schermo</value>
@@ -2248,5 +2248,92 @@
   </data>
   <data name="ServiceUpdate" xml:space="preserve">
     <value>Aggiorna servizio…</value>
+  </data>
+  <data name="CpuCooledTitle" xml:space="preserve">
+    <value>Il processore si è surriscaldato: «Silenzioso» attivo</value>
+  </data>
+  <data name="CpuCooledText" xml:space="preserve">
+    <value>È rimasto sopra {0} °C per più di {1} secondi. Puoi scegliere un altro profilo nella pagina Processore.</value>
+  </data>
+  <data name="CpuFieldAll" xml:space="preserve">
+    <value>Core, MHz</value>
+  </data>
+  <data name="CpuFieldE" xml:space="preserve">
+    <value>Core E, MHz</value>
+  </data>
+  <data name="CpuFieldP" xml:space="preserve">
+    <value>Core P, MHz</value>
+  </data>
+  <data name="CpuGuardBlind" xml:space="preserve">
+    <value>Ora la temperatura del processore non viene letta, quindi la protezione non può funzionare: vedi la pagina Sensori.</value>
+  </data>
+  <data name="CpuGuardHint" xml:space="preserve">
+    <value>Oltre {0} °C per più di {1} secondi, l'app passa a «Silenzioso» e mostra una notifica. Non torna indietro da sola. Funziona con l'app aperta, tranne in «Normale» senza limite né regole.</value>
+  </data>
+  <data name="CpuGuardRow" xml:space="preserve">
+    <value>Protezione dal surriscaldamento</value>
+  </data>
+  <data name="CpuGuardStop" xml:space="preserve">
+    <value>Disattiva la protezione</value>
+  </data>
+  <data name="CpuKeptTitle" xml:space="preserve">
+    <value>Il limite di frequenza resta attivo</value>
+  </data>
+  <data name="CpuKeptText" xml:space="preserve">
+    <value>{0}. Senza, il processore può surriscaldarsi, quindi resta in tutti i profili.</value>
+  </data>
+  <data name="CpuLimitOffHint" xml:space="preserve">
+    <value>Windows non limita la frequenza per impostazione predefinita. Se questo computer si surriscalda, l'app può mantenere un limite in tutti i profili e piani di alimentazione che non ne hanno uno proprio.</value>
+  </data>
+  <data name="CpuLimitOnHint" xml:space="preserve">
+    <value>Vale in tutti i profili e piani di alimentazione senza un limite proprio, anche ad app chiusa. Senza, il processore può surriscaldarsi.</value>
+  </data>
+  <data name="CpuLimitPut" xml:space="preserve">
+    <value>Imposta il limite</value>
+  </data>
+  <data name="CpuLimitRow" xml:space="preserve">
+    <value>Limite per tutti i profili</value>
+  </data>
+  <data name="CpuLimitTake" xml:space="preserve">
+    <value>Rimuovi il limite</value>
+  </data>
+  <data name="CpuMaxSlow" xml:space="preserve">
+    <value>Con il turbo disattivato, «Massimo» non supera {0}.</value>
+  </data>
+  <data name="CpuMhz" xml:space="preserve">
+    <value>{0} MHz</value>
+  </data>
+  <data name="CpuNowGroup" xml:space="preserve">
+    <value>In vigore ora</value>
+  </data>
+  <data name="CpuOffer" xml:space="preserve">
+    <value>Imposta {0}</value>
+  </data>
+  <data name="CpuOpenCaution" xml:space="preserve">
+    <value>Con il turbo attivo e senza limite di frequenza, il processore può surriscaldarsi sotto carico: ventole rumorose e rallentamenti per il calore.</value>
+  </data>
+  <data name="CpuOpenText" xml:space="preserve">
+    <value>Il piano di alimentazione non ha limiti. Se il processore si surriscalda, l'app può mantenerne uno.</value>
+  </data>
+  <data name="CpuOpenTitle" xml:space="preserve">
+    <value>Turbo senza limite di frequenza</value>
+  </data>
+  <data name="CpuOwnLimit" xml:space="preserve">
+    <value>Limite proprio, MHz</value>
+  </data>
+  <data name="CpuPlan" xml:space="preserve">
+    <value>Piano di alimentazione</value>
+  </data>
+  <data name="CpuProfileCooled" xml:space="preserve">
+    <value>Il processore si è surriscaldato: «Silenzioso» resta attivo finché non scegli un profilo.</value>
+  </data>
+  <data name="CpuResetKeeps" xml:space="preserve">
+    <value>Il limite per tutti i profili resta.</value>
+  </data>
+  <data name="CpuTurboOffNow" xml:space="preserve">
+    <value>Disattivato, al massimo {0}</value>
+  </data>
+  <data name="UndoCpuGuard" xml:space="preserve">
+    <value>modifica della protezione dal surriscaldamento</value>
   </data>
 </root>

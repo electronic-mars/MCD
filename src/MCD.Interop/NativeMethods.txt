@@ -229,4 +229,9 @@ PowerReadDCValueIndex
 PowerWriteACValueIndex
 PowerWriteDCValueIndex
 PowerSetActiveScheme
+PowerReadFriendlyName
+PowerSettingRegisterNotification
+PowerSettingUnregisterNotification
+DEVICE_NOTIFY_SUBSCRIBE_PARAMETERS
+CallNtPowerInformation
 LocalFree

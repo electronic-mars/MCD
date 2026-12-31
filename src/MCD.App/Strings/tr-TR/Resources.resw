@@ -2130,7 +2130,7 @@
     <value>Bu ayarlar Windows güç planını değiştirir</value>
   </data>
   <data name="CpuWarning" xml:space="preserve">
-    <value>Uygulama kapatıldığında geçerliliğini korur. Frekans sınırının kaldırılması işlemcinin ısıya dayanabildiği kadar sıcak çalışmasına izin verir: daha yüksek fan gürültüsü, ısından yavaşlama, donmalar. Turbo kapatılması veya bir programın E-çekirdeklerinde tutulması onu yavaşlatır. Bir şey yanlış hissederseniz aşağıdaki varsayılanları geri yükleyin. Uygulamayı kaldırmadan önce Normal'i seçin.</value>
+    <value>Uygulama kapatıldığında geçerliliğini korur. Frekans sınırının kaldırılması işlemcinin ısıya dayanabildiği kadar sıcak çalışmasına izin verir: daha yüksek fan gürültüsü, ısından yavaşlama, donmalar. Turbo kapatılması veya bir programın E-çekirdeklerinde tutulması onu yavaşlatır. Bir şey yanlış hissederseniz aşağıdaki varsayılanları geri yükleyin. Uygulamayı kaldırmadan önce Normal'i seçin ve tüm profiller için sınırı kaldırın.</value>
   </data>
   <data name="CpuResetRow" xml:space="preserve">
     <value>İşlemci varsayılan ayarları</value>
@@ -2145,10 +2145,10 @@
     <value>İşlemci varsayılanlarını geri yükleme</value>
   </data>
   <data name="CpuMaxSoftHint" xml:space="preserve">
-    <value>Windows'ın en iyi performans modu, dizüstü bilgisayar üreticisinin belirlediği sınırlar içinde.</value>
+    <value>İlk hâlinde yalnızca Windows'un “En iyi performans” modudur: turbo ve frekans sınırları güç planındaki gibi kalır.</value>
   </data>
   <data name="CpuCeilingHint" xml:space="preserve">
-    <value>Sınır yok: dizüstü bilgisayar üreticisinin belirlediği üst sınır kaldırılıyor, daha sıcak, daha sesli ve ısından yavaşlar.</value>
+    <value>Sınır yokken işlemci yük altında daha sıcak ve daha gürültülü çalışır, ısı da onu yavaşlatabilir.</value>
   </data>
   <data name="HideFromCaptureLabel" xml:space="preserve">
     <value>Çubukları ekran kaydında gizle</value>
@@ -2248,5 +2248,92 @@
   </data>
   <data name="ServiceUpdate" xml:space="preserve">
     <value>Hizmeti güncelleştir…</value>
+  </data>
+  <data name="CpuCooledTitle" xml:space="preserve">
+    <value>İşlemci aşırı ısındı: Sessiz açıldı</value>
+  </data>
+  <data name="CpuCooledText" xml:space="preserve">
+    <value>Sıcaklık {1} saniyeden uzun süre {0} °C üzerinde kaldı. İşlemci sayfasından başka bir profil seçebilirsiniz.</value>
+  </data>
+  <data name="CpuFieldAll" xml:space="preserve">
+    <value>Çekirdekler, MHz</value>
+  </data>
+  <data name="CpuFieldE" xml:space="preserve">
+    <value>E-çekirdekler, MHz</value>
+  </data>
+  <data name="CpuFieldP" xml:space="preserve">
+    <value>P-çekirdekler, MHz</value>
+  </data>
+  <data name="CpuGuardBlind" xml:space="preserve">
+    <value>İşlemci sıcaklığı şu anda okunmuyor, bu yüzden koruma çalışmıyor: Sensörler sayfasına bakın.</value>
+  </data>
+  <data name="CpuGuardHint" xml:space="preserve">
+    <value>Sıcaklık {1} saniyeden uzun süre {0} °C üzerinde kalırsa uygulama Sessiz profiline geçer ve bildirim gösterir. Kendiliğinden geri dönmez. Uygulama açıkken çalışır; sınırı ve kuralı olmayan Normal profilinde çalışmaz.</value>
+  </data>
+  <data name="CpuGuardRow" xml:space="preserve">
+    <value>Aşırı ısınma koruması</value>
+  </data>
+  <data name="CpuGuardStop" xml:space="preserve">
+    <value>Korumayı kapat</value>
+  </data>
+  <data name="CpuKeptTitle" xml:space="preserve">
+    <value>Frekans sınırı yerinde kalıyor</value>
+  </data>
+  <data name="CpuKeptText" xml:space="preserve">
+    <value>{0}. Sınır olmazsa işlemci aşırı ısınabilir, bu yüzden her profilde geçerlidir.</value>
+  </data>
+  <data name="CpuLimitOffHint" xml:space="preserve">
+    <value>Windows varsayılan olarak frekans sınırı koymaz. Bu bilgisayar aşırı ısınıyorsa uygulama, kendi sınırı olmayan her profilde ve güç planında bir sınır tutabilir.</value>
+  </data>
+  <data name="CpuLimitOnHint" xml:space="preserve">
+    <value>Kendi sınırı olmayan her profilde ve güç planında, uygulama kapalıyken de geçerlidir. Sınır olmazsa işlemci aşırı ısınabilir.</value>
+  </data>
+  <data name="CpuLimitPut" xml:space="preserve">
+    <value>Sınırı koy</value>
+  </data>
+  <data name="CpuLimitRow" xml:space="preserve">
+    <value>Tüm profiller için sınır</value>
+  </data>
+  <data name="CpuLimitTake" xml:space="preserve">
+    <value>Sınırı kaldır</value>
+  </data>
+  <data name="CpuMaxSlow" xml:space="preserve">
+    <value>Turbo kapalıyken Maksimum {0} değerini aşmaz.</value>
+  </data>
+  <data name="CpuMhz" xml:space="preserve">
+    <value>{0} MHz</value>
+  </data>
+  <data name="CpuNowGroup" xml:space="preserve">
+    <value>Şu anda geçerli</value>
+  </data>
+  <data name="CpuOffer" xml:space="preserve">
+    <value>{0} olarak ayarla</value>
+  </data>
+  <data name="CpuOpenCaution" xml:space="preserve">
+    <value>Turbo açıkken ve frekans sınırı yokken işlemci yük altında aşırı ısınabilir: gürültülü fanlar ve ısıdan yavaşlama.</value>
+  </data>
+  <data name="CpuOpenText" xml:space="preserve">
+    <value>Güç planında sınır yok. İşlemci aşırı ısınıyorsa uygulama bir sınır tutabilir.</value>
+  </data>
+  <data name="CpuOpenTitle" xml:space="preserve">
+    <value>Frekans sınırı olmadan turbo</value>
+  </data>
+  <data name="CpuOwnLimit" xml:space="preserve">
+    <value>Kendi sınırı, MHz</value>
+  </data>
+  <data name="CpuPlan" xml:space="preserve">
+    <value>Güç planı</value>
+  </data>
+  <data name="CpuProfileCooled" xml:space="preserve">
+    <value>İşlemci aşırı ısındı; siz bir profil seçene kadar Sessiz geçerlidir.</value>
+  </data>
+  <data name="CpuResetKeeps" xml:space="preserve">
+    <value>Tüm profiller için sınır kalır.</value>
+  </data>
+  <data name="CpuTurboOffNow" xml:space="preserve">
+    <value>Kapalı, en fazla {0}</value>
+  </data>
+  <data name="UndoCpuGuard" xml:space="preserve">
+    <value>aşırı ısınma korumasını değiştirme</value>
   </data>
 </root>

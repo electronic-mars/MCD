@@ -2130,7 +2130,7 @@
     <value>Diese Einstellungen ändern den Windows-Energieplan</value>
   </data>
   <data name="CpuWarning" xml:space="preserve">
-    <value>Diese Einstellungen bleiben auch nach dem Schließen der App aktiv. Das Aufheben eines Frequenzlimits lässt den Prozessor so heiß laufen wie möglich: lautere Lüfter, Drosselung durch Hitze, Ruckler. Das Deaktivieren des Turbos oder das Festlegen eines Programms auf die E-Kerne macht es langsamer. Wenn etwas nicht stimmt, stellen Sie die Standardeinstellungen unten wieder her. Wählen Sie Normal, bevor Sie die App deinstallieren.</value>
+    <value>Diese Einstellungen bleiben auch nach dem Schließen der App aktiv. Das Aufheben eines Frequenzlimits lässt den Prozessor so heiß laufen wie möglich: lautere Lüfter, Drosselung durch Hitze, Ruckler. Das Deaktivieren des Turbos oder das Festlegen eines Programms auf die E-Kerne macht es langsamer. Wenn etwas nicht stimmt, stellen Sie die Standardeinstellungen unten wieder her. Wählen Sie vor dem Deinstallieren der App „Normal“ und heben Sie das Limit für alle Profile auf.</value>
   </data>
   <data name="CpuResetRow" xml:space="preserve">
     <value>Standardeinstellungen des Prozessors</value>
@@ -2145,10 +2145,10 @@
     <value>Wiederherstellen der Prozessorstandardeinstellungen</value>
   </data>
   <data name="CpuMaxSoftHint" xml:space="preserve">
-    <value>Windows' bester Leistungsmodus innerhalb der vom Laptop-Hersteller festgelegten Grenzen.</value>
+    <value>Ab Werk nur der Windows-Modus „Beste Leistung“: Turbo und Frequenzlimits bleiben wie im Energieplan.</value>
   </data>
   <data name="CpuCeilingHint" xml:space="preserve">
-    <value>Kein Limit hebt die vom Laptop-Hersteller festgelegte Obergrenze auf: heißer, lauter, durch Hitze verlangsamt.</value>
+    <value>Ohne Limit wird der Prozessor unter Last heißer und lauter, und die Hitze kann ihn ausbremsen.</value>
   </data>
   <data name="HideFromCaptureLabel" xml:space="preserve">
     <value>Leisten bei Bildschirmaufnahmen ausblenden</value>
@@ -2248,5 +2248,92 @@
   </data>
   <data name="ServiceUpdate" xml:space="preserve">
     <value>Dienst aktualisieren…</value>
+  </data>
+  <data name="CpuCooledTitle" xml:space="preserve">
+    <value>Prozessor überhitzt: „Leise“ ist aktiv</value>
+  </data>
+  <data name="CpuCooledText" xml:space="preserve">
+    <value>Er war länger als {1} Sekunden über {0} °C. Ein anderes Profil lässt sich auf der Seite „Prozessor“ wählen.</value>
+  </data>
+  <data name="CpuFieldAll" xml:space="preserve">
+    <value>Kerne, MHz</value>
+  </data>
+  <data name="CpuFieldE" xml:space="preserve">
+    <value>E-Kerne, MHz</value>
+  </data>
+  <data name="CpuFieldP" xml:space="preserve">
+    <value>P-Kerne, MHz</value>
+  </data>
+  <data name="CpuGuardBlind" xml:space="preserve">
+    <value>Die Prozessortemperatur wird derzeit nicht gelesen, daher wirkt der Schutz nicht: siehe Seite „Sensoren“.</value>
+  </data>
+  <data name="CpuGuardHint" xml:space="preserve">
+    <value>Ist der Prozessor länger als {1} Sekunden über {0} °C, schaltet die App auf „Leise“ und zeigt eine Benachrichtigung. Von selbst schaltet sie nicht zurück. Wirkt, solange die App geöffnet ist, außer bei „Normal“ ohne Limit und ohne Regeln.</value>
+  </data>
+  <data name="CpuGuardRow" xml:space="preserve">
+    <value>Überhitzungsschutz</value>
+  </data>
+  <data name="CpuGuardStop" xml:space="preserve">
+    <value>Schutz ausschalten</value>
+  </data>
+  <data name="CpuKeptTitle" xml:space="preserve">
+    <value>Das Frequenzlimit bleibt aktiv</value>
+  </data>
+  <data name="CpuKeptText" xml:space="preserve">
+    <value>{0}. Ohne das Limit kann der Prozessor überhitzen, deshalb gilt es in jedem Profil.</value>
+  </data>
+  <data name="CpuLimitOffHint" xml:space="preserve">
+    <value>Windows setzt standardmäßig kein Frequenzlimit. Wenn dieser Computer überhitzt, kann die App in jedem Profil und Energieplan ohne eigenes Limit eines vorgeben.</value>
+  </data>
+  <data name="CpuLimitOnHint" xml:space="preserve">
+    <value>Gilt in jedem Profil und Energieplan ohne eigenes Limit, auch nach dem Schließen der App. Ohne das Limit kann der Prozessor überhitzen.</value>
+  </data>
+  <data name="CpuLimitPut" xml:space="preserve">
+    <value>Limit setzen</value>
+  </data>
+  <data name="CpuLimitRow" xml:space="preserve">
+    <value>Limit für alle Profile</value>
+  </data>
+  <data name="CpuLimitTake" xml:space="preserve">
+    <value>Limit aufheben</value>
+  </data>
+  <data name="CpuMaxSlow" xml:space="preserve">
+    <value>Ohne Turbo läuft „Maximum“ nicht schneller als {0}.</value>
+  </data>
+  <data name="CpuMhz" xml:space="preserve">
+    <value>{0} MHz</value>
+  </data>
+  <data name="CpuNowGroup" xml:space="preserve">
+    <value>Aktuell wirksam</value>
+  </data>
+  <data name="CpuOffer" xml:space="preserve">
+    <value>{0} setzen</value>
+  </data>
+  <data name="CpuOpenCaution" xml:space="preserve">
+    <value>Mit Turbo und ohne Frequenzlimit kann der Prozessor unter Last überhitzen: laute Lüfter und Drosselung durch Hitze.</value>
+  </data>
+  <data name="CpuOpenText" xml:space="preserve">
+    <value>Der Energieplan hat kein Limit. Wenn der Prozessor überhitzt, kann die App eines vorgeben.</value>
+  </data>
+  <data name="CpuOpenTitle" xml:space="preserve">
+    <value>Turbo ohne Frequenzlimit</value>
+  </data>
+  <data name="CpuOwnLimit" xml:space="preserve">
+    <value>Eigenes Limit, MHz</value>
+  </data>
+  <data name="CpuPlan" xml:space="preserve">
+    <value>Energieplan</value>
+  </data>
+  <data name="CpuProfileCooled" xml:space="preserve">
+    <value>Der Prozessor war überhitzt, deshalb gilt „Leise“, bis Sie ein Profil wählen.</value>
+  </data>
+  <data name="CpuResetKeeps" xml:space="preserve">
+    <value>Das Limit für alle Profile bleibt.</value>
+  </data>
+  <data name="CpuTurboOffNow" xml:space="preserve">
+    <value>Aus, höchstens {0}</value>
+  </data>
+  <data name="UndoCpuGuard" xml:space="preserve">
+    <value>Ändern des Überhitzungsschutzes</value>
   </data>
 </root>

@@ -2130,7 +2130,7 @@
     <value>Essas configurações alteram o plano de energia do Windows</value>
   </data>
   <data name="CpuWarning" xml:space="preserve">
-    <value>Permanecem em vigor quando o app é fechado. Remover um limite de frequência permite que o processador funcione no máximo que puder: ventiladores mais barulhentos, lentidão pelo calor, travamentos. Desligar o turbo, ou manter um programa nos E-cores, deixa mais lento. Se algo parecer estranho, restaure os padrões abaixo. Escolha Normal antes de desinstalar o app.</value>
+    <value>Permanecem em vigor quando o app é fechado. Remover um limite de frequência permite que o processador funcione no máximo que puder: ventiladores mais barulhentos, lentidão pelo calor, travamentos. Desligar o turbo, ou manter um programa nos E-cores, deixa mais lento. Se algo parecer estranho, restaure os padrões abaixo. Antes de desinstalar o app, escolha Normal e remova o limite para todos os perfis.</value>
   </data>
   <data name="CpuResetRow" xml:space="preserve">
     <value>Configurações padrão do processador</value>
@@ -2145,10 +2145,10 @@
     <value>restauração dos padrões do processador</value>
   </data>
   <data name="CpuMaxSoftHint" xml:space="preserve">
-    <value>Melhor modo de desempenho do Windows, dentro dos limites definidos pelo fabricante do laptop.</value>
+    <value>De fábrica, apenas o modo “Melhor desempenho” do Windows: o turbo e os limites de frequência ficam como no plano de energia.</value>
   </data>
   <data name="CpuCeilingHint" xml:space="preserve">
-    <value>Sem limite, remove o teto definido pelo fabricante do laptop: mais quente, mais barulhento e reduzido pelo calor.</value>
+    <value>Sem limite, o processador fica mais quente e barulhento sob carga, e o calor pode deixá-lo mais lento.</value>
   </data>
   <data name="HideFromCaptureLabel" xml:space="preserve">
     <value>Ocultar barras em capturas de tela</value>
@@ -2248,5 +2248,92 @@
   </data>
   <data name="ServiceUpdate" xml:space="preserve">
     <value>Atualizar serviço…</value>
+  </data>
+  <data name="CpuCooledTitle" xml:space="preserve">
+    <value>O processador superaqueceu: Silencioso ativado</value>
+  </data>
+  <data name="CpuCooledText" xml:space="preserve">
+    <value>Ficou acima de {0} °C por mais de {1} segundos. Outro perfil pode ser escolhido na página Processador.</value>
+  </data>
+  <data name="CpuFieldAll" xml:space="preserve">
+    <value>Núcleos, MHz</value>
+  </data>
+  <data name="CpuFieldE" xml:space="preserve">
+    <value>Núcleos E, MHz</value>
+  </data>
+  <data name="CpuFieldP" xml:space="preserve">
+    <value>Núcleos P, MHz</value>
+  </data>
+  <data name="CpuGuardBlind" xml:space="preserve">
+    <value>A temperatura do processador não está sendo lida, então a proteção não funciona agora: veja a página Sensores.</value>
+  </data>
+  <data name="CpuGuardHint" xml:space="preserve">
+    <value>Acima de {0} °C por mais de {1} segundos, o app muda para Silencioso e mostra uma notificação. Ele não volta sozinho. Funciona com o app aberto, exceto em Normal sem limite e sem regras.</value>
+  </data>
+  <data name="CpuGuardRow" xml:space="preserve">
+    <value>Proteção contra superaquecimento</value>
+  </data>
+  <data name="CpuGuardStop" xml:space="preserve">
+    <value>Desativar a proteção</value>
+  </data>
+  <data name="CpuKeptTitle" xml:space="preserve">
+    <value>O limite de frequência continua ativo</value>
+  </data>
+  <data name="CpuKeptText" xml:space="preserve">
+    <value>{0}. Sem ele, o processador pode superaquecer, por isso ele vale em todos os perfis.</value>
+  </data>
+  <data name="CpuLimitOffHint" xml:space="preserve">
+    <value>Por padrão, o Windows não limita a frequência. Se este computador superaquece, o app pode manter um limite em todos os perfis e planos de energia que não tenham o próprio.</value>
+  </data>
+  <data name="CpuLimitOnHint" xml:space="preserve">
+    <value>Vale em todos os perfis e planos de energia sem limite próprio, mesmo com o app fechado. Sem ele, o processador pode superaquecer.</value>
+  </data>
+  <data name="CpuLimitPut" xml:space="preserve">
+    <value>Definir o limite</value>
+  </data>
+  <data name="CpuLimitRow" xml:space="preserve">
+    <value>Limite para todos os perfis</value>
+  </data>
+  <data name="CpuLimitTake" xml:space="preserve">
+    <value>Remover o limite</value>
+  </data>
+  <data name="CpuMaxSlow" xml:space="preserve">
+    <value>Com o turbo desligado, Máximo não passa de {0}.</value>
+  </data>
+  <data name="CpuMhz" xml:space="preserve">
+    <value>{0} MHz</value>
+  </data>
+  <data name="CpuNowGroup" xml:space="preserve">
+    <value>Em vigor agora</value>
+  </data>
+  <data name="CpuOffer" xml:space="preserve">
+    <value>Definir {0}</value>
+  </data>
+  <data name="CpuOpenCaution" xml:space="preserve">
+    <value>Com o turbo ligado e sem limite de frequência, o processador pode superaquecer sob carga: ventiladores barulhentos e lentidão pelo calor.</value>
+  </data>
+  <data name="CpuOpenText" xml:space="preserve">
+    <value>O plano de energia não tem limite. Se o processador superaquecer, o app pode manter um.</value>
+  </data>
+  <data name="CpuOpenTitle" xml:space="preserve">
+    <value>Turbo sem limite de frequência</value>
+  </data>
+  <data name="CpuOwnLimit" xml:space="preserve">
+    <value>Limite próprio, MHz</value>
+  </data>
+  <data name="CpuPlan" xml:space="preserve">
+    <value>Plano de energia</value>
+  </data>
+  <data name="CpuProfileCooled" xml:space="preserve">
+    <value>O processador superaqueceu: Silencioso fica em vigor até você escolher um perfil.</value>
+  </data>
+  <data name="CpuResetKeeps" xml:space="preserve">
+    <value>O limite para todos os perfis continua.</value>
+  </data>
+  <data name="CpuTurboOffNow" xml:space="preserve">
+    <value>Desligado, até {0}</value>
+  </data>
+  <data name="UndoCpuGuard" xml:space="preserve">
+    <value>alteração da proteção contra superaquecimento</value>
   </data>
 </root>

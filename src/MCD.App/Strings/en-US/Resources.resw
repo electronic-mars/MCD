@@ -2130,7 +2130,7 @@
     <value>These settings change the Windows power plan</value>
   </data>
   <data name="CpuWarning" xml:space="preserve">
-    <value>They stay in force when the app is closed. Lifting a frequency limit lets the processor run as hot as it can: louder fans, slowing down from the heat, stutters. Turning the turbo off, or keeping a program to the E-cores, makes it slower. If something feels wrong, restore the defaults below. Choose Normal before uninstalling the app.</value>
+    <value>They stay in force when the app is closed. Lifting a frequency limit lets the processor run as hot as it can: louder fans, slowing down from the heat, stutters. Turning the turbo off, or keeping a program to the E-cores, makes it slower. If something feels wrong, restore the defaults below. Before uninstalling the app, choose Normal and remove the limit for every profile.</value>
   </data>
   <data name="CpuResetRow" xml:space="preserve">
     <value>Default processor settings</value>
@@ -2145,10 +2145,10 @@
     <value>restoring the processor defaults</value>
   </data>
   <data name="CpuMaxSoftHint" xml:space="preserve">
-    <value>Windows' best performance mode, within the limits the laptop's maker set.</value>
+    <value>As shipped, only Windows' best performance mode: the turbo and the frequency limits stay as the power plan has them.</value>
   </data>
   <data name="CpuCeilingHint" xml:space="preserve">
-    <value>No limit lifts the ceiling the laptop's maker set: hotter, louder, and slowed by the heat.</value>
+    <value>Without a limit the processor runs hotter and louder under load, and the heat may slow it down.</value>
   </data>
   <data name="HideFromCaptureLabel" xml:space="preserve">
     <value>Hide bars from screen capture</value>
@@ -2248,5 +2248,92 @@
   </data>
   <data name="ServiceUpdate" xml:space="preserve">
     <value>Update service…</value>
+  </data>
+  <data name="CpuCooledTitle" xml:space="preserve">
+    <value>The processor overheated: Quiet is on</value>
+  </data>
+  <data name="CpuCooledText" xml:space="preserve">
+    <value>It was above {0} °C for more than {1} seconds. Another profile can be chosen on the Processor page.</value>
+  </data>
+  <data name="CpuFieldAll" xml:space="preserve">
+    <value>Cores, MHz</value>
+  </data>
+  <data name="CpuFieldE" xml:space="preserve">
+    <value>E-cores, MHz</value>
+  </data>
+  <data name="CpuFieldP" xml:space="preserve">
+    <value>P-cores, MHz</value>
+  </data>
+  <data name="CpuGuardBlind" xml:space="preserve">
+    <value>No processor temperature is being read, so it cannot work now: see the Sensors page.</value>
+  </data>
+  <data name="CpuGuardHint" xml:space="preserve">
+    <value>Above {0} °C for more than {1} seconds, the app switches to Quiet and shows a notification. It does not switch back by itself. Works while the app is open, except in Normal with no limit and no rules.</value>
+  </data>
+  <data name="CpuGuardRow" xml:space="preserve">
+    <value>Overheating protection</value>
+  </data>
+  <data name="CpuGuardStop" xml:space="preserve">
+    <value>Turn the protection off</value>
+  </data>
+  <data name="CpuKeptTitle" xml:space="preserve">
+    <value>The frequency limit stays on</value>
+  </data>
+  <data name="CpuKeptText" xml:space="preserve">
+    <value>{0}. Without it the processor can overheat, so it is kept in every profile.</value>
+  </data>
+  <data name="CpuLimitOffHint" xml:space="preserve">
+    <value>Windows sets no frequency limit by default. If this computer overheats, the app can keep one in every profile and power plan that has none of its own.</value>
+  </data>
+  <data name="CpuLimitOnHint" xml:space="preserve">
+    <value>Kept in every profile and power plan that has no limit of its own, and after the app is closed. Without it the processor can overheat.</value>
+  </data>
+  <data name="CpuLimitPut" xml:space="preserve">
+    <value>Set the limit</value>
+  </data>
+  <data name="CpuLimitRow" xml:space="preserve">
+    <value>Limit for every profile</value>
+  </data>
+  <data name="CpuLimitTake" xml:space="preserve">
+    <value>Remove the limit</value>
+  </data>
+  <data name="CpuMaxSlow" xml:space="preserve">
+    <value>With the turbo off, Maximum runs no faster than {0}.</value>
+  </data>
+  <data name="CpuMhz" xml:space="preserve">
+    <value>{0} MHz</value>
+  </data>
+  <data name="CpuNowGroup" xml:space="preserve">
+    <value>In force now</value>
+  </data>
+  <data name="CpuOffer" xml:space="preserve">
+    <value>Set {0}</value>
+  </data>
+  <data name="CpuOpenCaution" xml:space="preserve">
+    <value>With the turbo on and no frequency limit, the processor can overheat under load: loud fans, and slowing down from the heat.</value>
+  </data>
+  <data name="CpuOpenText" xml:space="preserve">
+    <value>The power plan has no limit. If the processor overheats, the app can keep one.</value>
+  </data>
+  <data name="CpuOpenTitle" xml:space="preserve">
+    <value>Turbo without a frequency limit</value>
+  </data>
+  <data name="CpuOwnLimit" xml:space="preserve">
+    <value>Own limit, MHz</value>
+  </data>
+  <data name="CpuPlan" xml:space="preserve">
+    <value>Power plan</value>
+  </data>
+  <data name="CpuProfileCooled" xml:space="preserve">
+    <value>The processor overheated, so Quiet is in force until you choose a profile.</value>
+  </data>
+  <data name="CpuResetKeeps" xml:space="preserve">
+    <value>The limit for every profile stays.</value>
+  </data>
+  <data name="CpuTurboOffNow" xml:space="preserve">
+    <value>Off, no faster than {0}</value>
+  </data>
+  <data name="UndoCpuGuard" xml:space="preserve">
+    <value>changing the overheating protection</value>
   </data>
 </root>

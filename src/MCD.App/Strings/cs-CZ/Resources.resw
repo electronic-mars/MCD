@@ -2130,7 +2130,7 @@
     <value>Tato nastavení mění napájecí schéma Windows</value>
   </data>
   <data name="CpuWarning" xml:space="preserve">
-    <value>Platí i po zavření aplikace. Zrušení limitu frekvence umožní procesoru běžet na maximální teplotu: hlasitější větráky, zpomalení vlivem tepla, sekání. Vypnutí Turbo nebo omezení programu na E-jádra ho zpomalí. Pokud něco nebude fungovat správně, obnovte výchozí nastavení níže. Před odinstalací aplikace vyberte Normální.</value>
+    <value>Platí i po zavření aplikace. Zrušení limitu frekvence umožní procesoru běžet na maximální teplotu: hlasitější větráky, zpomalení vlivem tepla, sekání. Vypnutí Turbo nebo omezení programu na E-jádra ho zpomalí. Pokud něco nebude fungovat správně, obnovte výchozí nastavení níže. Před odinstalací aplikace vyberte Normální a zrušte limit pro všechny profily.</value>
   </data>
   <data name="CpuResetRow" xml:space="preserve">
     <value>Výchozí nastavení procesoru</value>
@@ -2145,10 +2145,10 @@
     <value>obnovení výchozího nastavení procesoru</value>
   </data>
   <data name="CpuMaxSoftHint" xml:space="preserve">
-    <value>Nejlepší režim výkonu Windows v rámci limitů stanovených výrobcem notebooku.</value>
+    <value>Z výroby jen režim Windows „Nejlepší výkon“: turbo a limity frekvence zůstávají podle napájecího schématu.</value>
   </data>
   <data name="CpuCeilingHint" xml:space="preserve">
-    <value>Bez limitu se překročí strop stanovený výrobcem notebooku: vyšší teplota, větší hluk a zpomalení vlivem tepla.</value>
+    <value>Bez limitu je procesor při zátěži teplejší a hlučnější a teplo ho může zpomalit.</value>
   </data>
   <data name="HideFromCaptureLabel" xml:space="preserve">
     <value>Skrýt lišty při záznamu obrazovky</value>
@@ -2248,5 +2248,92 @@
   </data>
   <data name="ServiceUpdate" xml:space="preserve">
     <value>Aktualizovat službu…</value>
+  </data>
+  <data name="CpuCooledTitle" xml:space="preserve">
+    <value>Procesor se přehřál: zapnut profil Tichý</value>
+  </data>
+  <data name="CpuCooledText" xml:space="preserve">
+    <value>Teplota byla přes {0} °C déle než {1} sekund. Jiný profil lze vybrat na stránce Procesor.</value>
+  </data>
+  <data name="CpuFieldAll" xml:space="preserve">
+    <value>Jádra, MHz</value>
+  </data>
+  <data name="CpuFieldE" xml:space="preserve">
+    <value>E-jádra, MHz</value>
+  </data>
+  <data name="CpuFieldP" xml:space="preserve">
+    <value>P-jádra, MHz</value>
+  </data>
+  <data name="CpuGuardBlind" xml:space="preserve">
+    <value>Teplota procesoru se teď nečte, ochrana proto nefunguje: viz stránku Senzory.</value>
+  </data>
+  <data name="CpuGuardHint" xml:space="preserve">
+    <value>Když je teplota přes {0} °C déle než {1} sekund, aplikace přepne na Tichý a zobrazí oznámení. Zpět se sama nepřepne. Funguje, dokud je aplikace spuštěná, kromě profilu Normální bez limitu a bez pravidel.</value>
+  </data>
+  <data name="CpuGuardRow" xml:space="preserve">
+    <value>Ochrana proti přehřátí</value>
+  </data>
+  <data name="CpuGuardStop" xml:space="preserve">
+    <value>Vypnout ochranu</value>
+  </data>
+  <data name="CpuKeptTitle" xml:space="preserve">
+    <value>Limit frekvence zůstává</value>
+  </data>
+  <data name="CpuKeptText" xml:space="preserve">
+    <value>{0}. Bez něj se procesor může přehřívat, proto platí ve všech profilech.</value>
+  </data>
+  <data name="CpuLimitOffHint" xml:space="preserve">
+    <value>Windows ve výchozím stavu frekvenci neomezuje. Pokud se tento počítač přehřívá, aplikace může držet limit ve všech profilech a napájecích schématech, která nemají vlastní.</value>
+  </data>
+  <data name="CpuLimitOnHint" xml:space="preserve">
+    <value>Platí ve všech profilech a napájecích schématech bez vlastního limitu, i po zavření aplikace. Bez něj se procesor může přehřívat.</value>
+  </data>
+  <data name="CpuLimitPut" xml:space="preserve">
+    <value>Nastavit limit</value>
+  </data>
+  <data name="CpuLimitRow" xml:space="preserve">
+    <value>Limit pro všechny profily</value>
+  </data>
+  <data name="CpuLimitTake" xml:space="preserve">
+    <value>Zrušit limit</value>
+  </data>
+  <data name="CpuMaxSlow" xml:space="preserve">
+    <value>S vypnutým turbem neběží Maximum rychleji než {0}.</value>
+  </data>
+  <data name="CpuMhz" xml:space="preserve">
+    <value>{0} MHz</value>
+  </data>
+  <data name="CpuNowGroup" xml:space="preserve">
+    <value>Nyní platí</value>
+  </data>
+  <data name="CpuOffer" xml:space="preserve">
+    <value>Nastavit {0}</value>
+  </data>
+  <data name="CpuOpenCaution" xml:space="preserve">
+    <value>Se zapnutým turbem a bez limitu frekvence se procesor může při zátěži přehřívat: hlučné větráky a zpomalení vlivem tepla.</value>
+  </data>
+  <data name="CpuOpenText" xml:space="preserve">
+    <value>Napájecí schéma nemá žádný limit. Pokud se procesor přehřívá, aplikace může limit držet.</value>
+  </data>
+  <data name="CpuOpenTitle" xml:space="preserve">
+    <value>Turbo bez limitu frekvence</value>
+  </data>
+  <data name="CpuOwnLimit" xml:space="preserve">
+    <value>Vlastní limit, MHz</value>
+  </data>
+  <data name="CpuPlan" xml:space="preserve">
+    <value>Napájecí schéma</value>
+  </data>
+  <data name="CpuProfileCooled" xml:space="preserve">
+    <value>Procesor se přehřál, proto platí Tichý, dokud nevyberete profil.</value>
+  </data>
+  <data name="CpuResetKeeps" xml:space="preserve">
+    <value>Limit pro všechny profily zůstane.</value>
+  </data>
+  <data name="CpuTurboOffNow" xml:space="preserve">
+    <value>Vypnuto, nejvýše {0}</value>
+  </data>
+  <data name="UndoCpuGuard" xml:space="preserve">
+    <value>změna ochrany proti přehřátí</value>
   </data>
 </root>

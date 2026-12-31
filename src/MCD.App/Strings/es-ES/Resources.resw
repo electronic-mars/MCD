@@ -2130,7 +2130,7 @@
     <value>Esta configuración cambia el plan de energía de Windows</value>
   </data>
   <data name="CpuWarning" xml:space="preserve">
-    <value>Siguen vigentes al cerrar la app. Quitar un límite de frecuencia permite que el procesador funcione a su temperatura máxima: ventiladores más ruidosos, ralentización por el calor y tirones. Desactivar el turbo, o limitar un programa a los núcleos E, lo hace más lento. Si algo va mal, restaura los valores predeterminados de abajo. Elige Normal antes de desinstalar la app.</value>
+    <value>Siguen vigentes al cerrar la app. Quitar un límite de frecuencia permite que el procesador funcione a su temperatura máxima: ventiladores más ruidosos, ralentización por el calor y tirones. Desactivar el turbo, o limitar un programa a los núcleos E, lo hace más lento. Si algo va mal, restaura los valores predeterminados de abajo. Antes de desinstalar la app, elige Normal y quita el límite para todos los perfiles.</value>
   </data>
   <data name="CpuResetRow" xml:space="preserve">
     <value>Configuración predeterminada del procesador</value>
@@ -2145,10 +2145,10 @@
     <value>restaurando los valores predeterminados del procesador</value>
   </data>
   <data name="CpuMaxSoftHint" xml:space="preserve">
-    <value>Modo de mejor rendimiento de Windows, dentro de los límites que estableció el fabricante del portátil.</value>
+    <value>De fábrica, solo el modo «Mejor rendimiento» de Windows: el turbo y los límites de frecuencia quedan como en el plan de energía.</value>
   </data>
   <data name="CpuCeilingHint" xml:space="preserve">
-    <value>Sin límite se elimina el tope que estableció el fabricante del portátil: más temperatura, más ruido y ralentización por el calor.</value>
+    <value>Sin límite, el procesador se calienta más y hace más ruido bajo carga, y el calor puede ralentizarlo.</value>
   </data>
   <data name="HideFromCaptureLabel" xml:space="preserve">
     <value>Ocultar las barras en capturas de pantalla</value>
@@ -2248,5 +2248,92 @@
   </data>
   <data name="ServiceUpdate" xml:space="preserve">
     <value>Actualizar servicio…</value>
+  </data>
+  <data name="CpuCooledTitle" xml:space="preserve">
+    <value>El procesador se ha sobrecalentado: Silencioso activado</value>
+  </data>
+  <data name="CpuCooledText" xml:space="preserve">
+    <value>Ha estado por encima de {0} °C más de {1} segundos. Puedes elegir otro perfil en la página Procesador.</value>
+  </data>
+  <data name="CpuFieldAll" xml:space="preserve">
+    <value>Núcleos, MHz</value>
+  </data>
+  <data name="CpuFieldE" xml:space="preserve">
+    <value>Núcleos E, MHz</value>
+  </data>
+  <data name="CpuFieldP" xml:space="preserve">
+    <value>Núcleos P, MHz</value>
+  </data>
+  <data name="CpuGuardBlind" xml:space="preserve">
+    <value>Ahora no se lee la temperatura del procesador, así que la protección no funciona: consulta la página Sensores.</value>
+  </data>
+  <data name="CpuGuardHint" xml:space="preserve">
+    <value>Si el procesador pasa más de {1} segundos por encima de {0} °C, la app cambia a Silencioso y muestra una notificación. No vuelve atrás por sí sola. Funciona con la app abierta, salvo en Normal sin límite ni reglas.</value>
+  </data>
+  <data name="CpuGuardRow" xml:space="preserve">
+    <value>Protección contra sobrecalentamiento</value>
+  </data>
+  <data name="CpuGuardStop" xml:space="preserve">
+    <value>Desactivar la protección</value>
+  </data>
+  <data name="CpuKeptTitle" xml:space="preserve">
+    <value>El límite de frecuencia se mantiene</value>
+  </data>
+  <data name="CpuKeptText" xml:space="preserve">
+    <value>{0}. Sin él, el procesador puede sobrecalentarse, así que se mantiene en todos los perfiles.</value>
+  </data>
+  <data name="CpuLimitOffHint" xml:space="preserve">
+    <value>Windows no limita la frecuencia de forma predeterminada. Si este equipo se sobrecalienta, la app puede mantener un límite en todos los perfiles y planes de energía que no tengan uno propio.</value>
+  </data>
+  <data name="CpuLimitOnHint" xml:space="preserve">
+    <value>Se aplica en todos los perfiles y planes de energía sin límite propio, también con la app cerrada. Sin él, el procesador puede sobrecalentarse.</value>
+  </data>
+  <data name="CpuLimitPut" xml:space="preserve">
+    <value>Poner el límite</value>
+  </data>
+  <data name="CpuLimitRow" xml:space="preserve">
+    <value>Límite para todos los perfiles</value>
+  </data>
+  <data name="CpuLimitTake" xml:space="preserve">
+    <value>Quitar el límite</value>
+  </data>
+  <data name="CpuMaxSlow" xml:space="preserve">
+    <value>Con el turbo desactivado, Máximo no pasa de {0}.</value>
+  </data>
+  <data name="CpuMhz" xml:space="preserve">
+    <value>{0} MHz</value>
+  </data>
+  <data name="CpuNowGroup" xml:space="preserve">
+    <value>En vigor ahora</value>
+  </data>
+  <data name="CpuOffer" xml:space="preserve">
+    <value>Poner {0}</value>
+  </data>
+  <data name="CpuOpenCaution" xml:space="preserve">
+    <value>Con el turbo activado y sin límite de frecuencia, el procesador puede sobrecalentarse bajo carga: ventiladores ruidosos y ralentización por el calor.</value>
+  </data>
+  <data name="CpuOpenText" xml:space="preserve">
+    <value>El plan de energía no tiene límite. Si el procesador se sobrecalienta, la app puede mantener uno.</value>
+  </data>
+  <data name="CpuOpenTitle" xml:space="preserve">
+    <value>Turbo sin límite de frecuencia</value>
+  </data>
+  <data name="CpuOwnLimit" xml:space="preserve">
+    <value>Límite propio, MHz</value>
+  </data>
+  <data name="CpuPlan" xml:space="preserve">
+    <value>Plan de energía</value>
+  </data>
+  <data name="CpuProfileCooled" xml:space="preserve">
+    <value>El procesador se ha sobrecalentado: Silencioso seguirá activo hasta que elijas un perfil.</value>
+  </data>
+  <data name="CpuResetKeeps" xml:space="preserve">
+    <value>El límite para todos los perfiles se mantiene.</value>
+  </data>
+  <data name="CpuTurboOffNow" xml:space="preserve">
+    <value>Desactivado, hasta {0}</value>
+  </data>
+  <data name="UndoCpuGuard" xml:space="preserve">
+    <value>cambio de la protección contra sobrecalentamiento</value>
   </data>
 </root>

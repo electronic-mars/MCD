@@ -372,6 +372,9 @@ public sealed class SettingsService : IDisposable
 
         SettingsModel next = theirs with
         {
+            // What this computer's power plan had, not what a file says: lost,
+            // there would be no way back to it.
+            PlanBefore = here.PlanBefore,
             Monitors =
             [
                 .. here.Monitors.Select((mine, i) => i < filled
