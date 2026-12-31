@@ -1955,6 +1955,24 @@
   <data name="HistoryNothing" xml:space="preserve">
     <value>Nog geen gegevens.</value>
   </data>
+  <data name="ProgramsProcessor" xml:space="preserve">
+    <value>Gebruiken de processor het meest</value>
+  </data>
+  <data name="ProgramsMemory" xml:space="preserve">
+    <value>Gebruiken het meeste geheugen</value>
+  </data>
+  <data name="ProgramsCounting" xml:space="preserve">
+    <value>Bezig met tellen…</value>
+  </data>
+  <data name="ProgramsIdle" xml:space="preserve">
+    <value>Niets gebruikt de processor.</value>
+  </data>
+  <data name="Uptime" xml:space="preserve">
+    <value>Computer staat aan: {0}</value>
+  </data>
+  <data name="UptimeDays" xml:space="preserve">
+    <value>{0} d {1} u</value>
+  </data>
   <data name="PartCatalog" xml:space="preserve">
     <value>Catalogus</value>
   </data>

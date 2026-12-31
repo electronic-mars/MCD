@@ -237,3 +237,13 @@ PowerWriteACValueIndex
 PowerWriteDCValueIndex
 PowerSetActiveScheme
 LocalFree
+
+// Which programs load the machine: a file's path as people write it, and the
+// window of a program, to bring it forward.
+QueryDosDevice
+EnumWindows
+IsWindowVisible
+GetWindow
+GetWindowTextLength
+DwmGetWindowAttribute
+FindWindowEx
