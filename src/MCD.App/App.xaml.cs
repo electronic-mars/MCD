@@ -874,6 +874,14 @@ public partial class App : Application
                     });
                 }
 
+                Later(22000, () =>
+                {
+                    _settingsWindow?.RehearseUndo();
+                    _settingsWindow?.RehearseUndo();
+                    _settingsWindow?.RehearseUndo();
+                    log.LogInformation("selftest.flipped undone");
+                });
+
                 foreach ((int after, string theme) in new[] { (16000, "light"), (19000, "dark") })
                 {
                     Later(after, () =>

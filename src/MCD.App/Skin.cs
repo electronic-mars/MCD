@@ -34,6 +34,11 @@ public static class Skin
 
     private static readonly UISettings System = new();
 
+    private static readonly AccessibilitySettings Access = new();
+
+    /// <summary>High contrast has colours of its own, and they come before any style.</summary>
+    public static bool Contrast => Access.HighContrast;
+
     private static DispatcherQueue? _ui;
 
     // Kept and recoloured rather than made anew: a reading that wears

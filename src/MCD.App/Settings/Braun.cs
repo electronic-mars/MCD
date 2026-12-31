@@ -90,10 +90,14 @@ public static class Braun
     /// The accent of the style worn: the teal both programs share, or in the
     /// classic style the colour Windows is set to. See <see cref="Skin"/>.
     /// </summary>
-    public static Brush Acc => new SolidColorBrush(Skin.Accent(Dark));
+    public static Brush Acc => Skin.Contrast
+        ? (Brush)Application.Current.Resources["AccentFillColorDefaultBrush"]
+        : new SolidColorBrush(Skin.Accent(Dark));
 
     /// <summary>Text and glyphs printed on the accent.</summary>
-    public static Brush OnAcc => new SolidColorBrush(Skin.OnAccent(Dark));
+    public static Brush OnAcc => Skin.Contrast
+        ? (Brush)Application.Current.Resources["TextOnAccentFillColorPrimaryBrush"]
+        : new SolidColorBrush(Skin.OnAccent(Dark));
 
     /// <summary>A lamp that is lit.</summary>
     public static Brush Led => Paint(0xFF4ADE80, 0xFF22A45D, 0xFF86E3B2, 0xFF0B4F2D);

@@ -3583,6 +3583,9 @@ public sealed partial class SettingsWindow : Window
         return $"hidden={now.Hidden} cell={now.Cell} unplaced={_docks.Unplaced(dock.StableId).Count}";
     }
 
+    /// <summary>The last change taken back by the window's own key, for the same check.</summary>
+    public void RehearseUndo() => DoUndo();
+
     /// <summary>The style or the theme changed by the page's own key, for the unattended check.</summary>
     public void RehearseLook(string? style = null, string? theme = null) => ApplyLook(theme, style: style);
 
@@ -4154,7 +4157,7 @@ public sealed partial class SettingsWindow : Window
 
         bool acrylic = Skin.Glass
             && Microsoft.UI.Composition.SystemBackdrops.DesktopAcrylicController.IsSupported()
-            && !new Windows.UI.ViewManagement.AccessibilitySettings().HighContrast;
+            && !Skin.Contrast;
 
         if (acrylic != SystemBackdrop is not null)
         {
