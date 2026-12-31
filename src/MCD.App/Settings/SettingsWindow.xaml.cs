@@ -133,6 +133,12 @@ public sealed partial class SettingsWindow : Window
         _refresh.Tick += (_, _) => Tick();
         Closed += (_, _) => _refresh.Stop();
         Closed += (_, _) => _picture?.Dispose();
+        Closed += (_, _) =>
+        {
+            _gone = true;
+            _toast?.Stop();
+            _flash?.Stop();
+        };
 
         _toast = DispatcherQueue.CreateTimer();
         _toast.Interval = TimeSpan.FromSeconds(5);
@@ -203,8 +209,27 @@ public sealed partial class SettingsWindow : Window
         Nav.SelectedItem = Nav.MenuItems[0];
     }
 
+    private bool _gone;
+
+    /// <summary>
+    /// Does something on the next turn, unless the window has closed by then.
+    /// </summary>
+    /// <remarks>
+    /// Touching the pages of a closed window is an access violation inside the
+    /// framework, which ends the program with nothing in the log: a bar that
+    /// changed just before the window closed did exactly that.
+    /// </remarks>
+    private bool Soon(Action work, DispatcherQueuePriority priority = DispatcherQueuePriority.Normal) =>
+        DispatcherQueue.TryEnqueue(priority, () =>
+        {
+            if (!_gone)
+            {
+                work();
+            }
+        });
+
     private void OnBarsVisible(object? sender, bool visible) =>
-        DispatcherQueue.TryEnqueue(() => BarsShown(visible));
+        Soon(() => BarsShown(visible));
 
     private void BarsShown(bool visible) =>
         HideText.Text = visible
@@ -249,7 +274,7 @@ public sealed partial class SettingsWindow : Window
     /// </remarks>
     private void OnSettingsChanged(object? sender, SettingsModel now)
     {
-        if (!DispatcherQueue.TryEnqueue(() => Noticed(now)))
+        if (!Soon(() => Noticed(now)))
         {
             _seen = now;
         }
@@ -446,7 +471,7 @@ public sealed partial class SettingsWindow : Window
         // widget.
         if (widgetId is not null)
         {
-            DispatcherQueue.TryEnqueue(() =>
+            Soon(() =>
             {
                 // Laid out first: whether the settings stand beside the list
                 // or under it is known only then.
@@ -506,7 +531,7 @@ public sealed partial class SettingsWindow : Window
 
             // After the pages have been laid out, not before: the page just
             // switched to has no extent yet.
-            DispatcherQueue.TryEnqueue(() =>
+            Soon(() =>
             {
                 // Laid out first: a page just switched to reports no extent,
                 // and a scroll to "half of nothing" stays at the top.
@@ -3926,7 +3951,7 @@ public sealed partial class SettingsWindow : Window
         }
 
         // After the bar has taken the change: the list asks it for names.
-        DispatcherQueue.TryEnqueue(DispatcherQueuePriority.Low, () => Reflect(id));
+        Soon(() => Reflect(id), DispatcherQueuePriority.Low);
     }
 
     /// <summary>Takes the chosen widget off the bar.</summary>
@@ -4420,7 +4445,7 @@ public sealed partial class SettingsWindow : Window
         _log.LogInformation("settings.dock {What} monitor={Monitor}", what, stableId);
     }
 
-    private void OnCpuChanged() => DispatcherQueue.TryEnqueue(RefreshProcessor);
+    private void OnCpuChanged() => Soon(RefreshProcessor);
 
     private MonitorConfig? Dock() =>
         _settings.Current.Monitors.FirstOrDefault(m => m.StableId == _editing);
