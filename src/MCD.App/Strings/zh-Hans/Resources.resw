@@ -320,6 +320,15 @@
   <data name="UndoOptions" xml:space="preserve">
     <value>更改小组件选项</value>
   </data>
+  <data name="UndoWidgetShown" xml:space="preserve">
+    <value>显示{0}</value>
+  </data>
+  <data name="UndoWidgetHidden" xml:space="preserve">
+    <value>隐藏{0}</value>
+  </data>
+  <data name="UndoWidgetReset" xml:space="preserve">
+    <value>恢复小组件默认设置</value>
+  </data>
   <data name="UndoRemovedOne" xml:space="preserve">
     <value>移除小组件</value>
   </data>
@@ -562,6 +571,9 @@
   </data>
   <data name="WidgetOptions" xml:space="preserve">
     <value>小组件设置</value>
+  </data>
+  <data name="WidgetReset" xml:space="preserve">
+    <value>恢复默认</value>
   </data>
   <data name="RemoveRow" xml:space="preserve">
     <value>从停靠栏中移除</value>
@@ -872,6 +884,24 @@
   <data name="ListRemove" xml:space="preserve">
     <value>从停靠栏中移除</value>
   </data>
+  <data name="ListHide" xml:space="preserve">
+    <value>隐藏，保留位置和设置</value>
+  </data>
+  <data name="ListShow" xml:space="preserve">
+    <value>在栏上显示</value>
+  </data>
+  <data name="ListHidden" xml:space="preserve">
+    <value>已隐藏</value>
+  </data>
+  <data name="ListLoad" xml:space="preserve">
+    <value>负载</value>
+  </data>
+  <data name="ListTemperature" xml:space="preserve">
+    <value>温度</value>
+  </data>
+  <data name="ListBoth" xml:space="preserve">
+    <value>负载和温度</value>
+  </data>
   <data name="ListEmpty" xml:space="preserve">
     <value>此停靠栏没有小组件。</value>
   </data>
@@ -931,6 +961,12 @@
   </data>
   <data name="SensorRename.[using:Microsoft.UI.Xaml.Controls]ToolTipService/ToolTip" xml:space="preserve">
     <value>重命名此读数。</value>
+  </data>
+  <data name="SensorToBar.AutomationProperties.Name" xml:space="preserve">
+    <value>添加到栏</value>
+  </data>
+  <data name="SensorToBar.[using:Microsoft.UI.Xaml.Controls]ToolTipService/ToolTip" xml:space="preserve">
+    <value>添加到栏。</value>
   </data>
   <data name="ForgetRow" xml:space="preserve">
     <value>移除此屏幕</value>
@@ -1723,6 +1759,39 @@
   </data>
   <data name="ShortBoth" xml:space="preserve">
     <value>负载 + 温度</value>
+  </data>
+  <data name="ShortActivity" xml:space="preserve">
+    <value>活动</value>
+  </data>
+  <data name="ShortRead" xml:space="preserve">
+    <value>读取</value>
+  </data>
+  <data name="ShortWrite" xml:space="preserve">
+    <value>写入</value>
+  </data>
+  <data name="ShortVram" xml:space="preserve">
+    <value>显存</value>
+  </data>
+  <data name="ShortVramClock" xml:space="preserve">
+    <value>显存频率</value>
+  </data>
+  <data name="ShortClock" xml:space="preserve">
+    <value>频率</value>
+  </data>
+  <data name="ShortPower" xml:space="preserve">
+    <value>功耗</value>
+  </data>
+  <data name="ShortFan" xml:space="preserve">
+    <value>风扇</value>
+  </data>
+  <data name="ShortFree" xml:space="preserve">
+    <value>可用</value>
+  </data>
+  <data name="ShortUsed" xml:space="preserve">
+    <value>已用</value>
+  </data>
+  <data name="ShortCommitted" xml:space="preserve">
+    <value>已提交</value>
   </data>
   <data name="TempMissingRow" xml:space="preserve">
     <value>CPU 和内存温度</value>

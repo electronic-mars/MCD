@@ -320,6 +320,15 @@
   <data name="UndoOptions" xml:space="preserve">
     <value>ウィジェット設定の変更</value>
   </data>
+  <data name="UndoWidgetShown" xml:space="preserve">
+    <value>{0}の表示</value>
+  </data>
+  <data name="UndoWidgetHidden" xml:space="preserve">
+    <value>{0}の非表示</value>
+  </data>
+  <data name="UndoWidgetReset" xml:space="preserve">
+    <value>ウィジェットを既定に戻す操作</value>
+  </data>
   <data name="UndoRemovedOne" xml:space="preserve">
     <value>ウィジェットの削除</value>
   </data>
@@ -562,6 +571,9 @@
   </data>
   <data name="WidgetOptions" xml:space="preserve">
     <value>ウィジェット設定</value>
+  </data>
+  <data name="WidgetReset" xml:space="preserve">
+    <value>既定に戻す</value>
   </data>
   <data name="RemoveRow" xml:space="preserve">
     <value>バーから削除</value>
@@ -872,6 +884,24 @@
   <data name="ListRemove" xml:space="preserve">
     <value>バーから削除</value>
   </data>
+  <data name="ListHide" xml:space="preserve">
+    <value>非表示にする（位置と設定は保持）</value>
+  </data>
+  <data name="ListShow" xml:space="preserve">
+    <value>バーに表示</value>
+  </data>
+  <data name="ListHidden" xml:space="preserve">
+    <value>非表示</value>
+  </data>
+  <data name="ListLoad" xml:space="preserve">
+    <value>使用率</value>
+  </data>
+  <data name="ListTemperature" xml:space="preserve">
+    <value>温度</value>
+  </data>
+  <data name="ListBoth" xml:space="preserve">
+    <value>使用率と温度</value>
+  </data>
   <data name="ListEmpty" xml:space="preserve">
     <value>このバーにウィジェットはありません。</value>
   </data>
@@ -931,6 +961,12 @@
   </data>
   <data name="SensorRename.[using:Microsoft.UI.Xaml.Controls]ToolTipService/ToolTip" xml:space="preserve">
     <value>この測定値名を変更します。</value>
+  </data>
+  <data name="SensorToBar.AutomationProperties.Name" xml:space="preserve">
+    <value>バーに追加</value>
+  </data>
+  <data name="SensorToBar.[using:Microsoft.UI.Xaml.Controls]ToolTipService/ToolTip" xml:space="preserve">
+    <value>バーに追加します。</value>
   </data>
   <data name="ForgetRow" xml:space="preserve">
     <value>この画面を削除</value>
@@ -1723,6 +1759,39 @@
   </data>
   <data name="ShortBoth" xml:space="preserve">
     <value>負荷 + 温度</value>
+  </data>
+  <data name="ShortActivity" xml:space="preserve">
+    <value>使用率</value>
+  </data>
+  <data name="ShortRead" xml:space="preserve">
+    <value>読み取り</value>
+  </data>
+  <data name="ShortWrite" xml:space="preserve">
+    <value>書き込み</value>
+  </data>
+  <data name="ShortVram" xml:space="preserve">
+    <value>VRAM</value>
+  </data>
+  <data name="ShortVramClock" xml:space="preserve">
+    <value>VRAM速度</value>
+  </data>
+  <data name="ShortClock" xml:space="preserve">
+    <value>クロック</value>
+  </data>
+  <data name="ShortPower" xml:space="preserve">
+    <value>電力</value>
+  </data>
+  <data name="ShortFan" xml:space="preserve">
+    <value>ファン</value>
+  </data>
+  <data name="ShortFree" xml:space="preserve">
+    <value>空き</value>
+  </data>
+  <data name="ShortUsed" xml:space="preserve">
+    <value>使用中</value>
+  </data>
+  <data name="ShortCommitted" xml:space="preserve">
+    <value>コミット済み</value>
   </data>
   <data name="TempMissingRow" xml:space="preserve">
     <value>CPU およびメモリ温度</value>

@@ -293,6 +293,15 @@
             ContentTemplate="{StaticResource MetricTemplate}" />
     </DataTemplate>
 
+    <DataTemplate x:Key="mcd.reading" x:DataType="widgets:ReadingWidget">
+        <ContentControl
+            HorizontalAlignment="Center"
+            VerticalAlignment="Center"
+            IsTabStop="False"
+            Content="{x:Bind Front, Mode=OneWay}"
+            ContentTemplate="{StaticResource MetricTemplate}" />
+    </DataTemplate>
+
     <DataTemplate x:Key="mcd.device" x:DataType="widgets:DeviceWidget">
         <ContentControl
             HorizontalAlignment="Center"

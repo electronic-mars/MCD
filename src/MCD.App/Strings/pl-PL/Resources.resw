@@ -320,6 +320,15 @@
   <data name="UndoOptions" xml:space="preserve">
     <value>zmiana opcji widżetu</value>
   </data>
+  <data name="UndoWidgetShown" xml:space="preserve">
+    <value>pokazanie: {0}</value>
+  </data>
+  <data name="UndoWidgetHidden" xml:space="preserve">
+    <value>ukrycie: {0}</value>
+  </data>
+  <data name="UndoWidgetReset" xml:space="preserve">
+    <value>przywracanie ustawień widżetu</value>
+  </data>
   <data name="UndoRemovedOne" xml:space="preserve">
     <value>usunięcie widżetu</value>
   </data>
@@ -562,6 +571,9 @@
   </data>
   <data name="WidgetOptions" xml:space="preserve">
     <value>Ustawienia widżetu</value>
+  </data>
+  <data name="WidgetReset" xml:space="preserve">
+    <value>Przywróć domyślne</value>
   </data>
   <data name="RemoveRow" xml:space="preserve">
     <value>Usuń z paska</value>
@@ -872,6 +884,24 @@
   <data name="ListRemove" xml:space="preserve">
     <value>Usuń z paska</value>
   </data>
+  <data name="ListHide" xml:space="preserve">
+    <value>Ukryj, zachowując miejsce i ustawienia</value>
+  </data>
+  <data name="ListShow" xml:space="preserve">
+    <value>Pokaż na pasku</value>
+  </data>
+  <data name="ListHidden" xml:space="preserve">
+    <value>Ukryty</value>
+  </data>
+  <data name="ListLoad" xml:space="preserve">
+    <value>obciążenie</value>
+  </data>
+  <data name="ListTemperature" xml:space="preserve">
+    <value>temperatura</value>
+  </data>
+  <data name="ListBoth" xml:space="preserve">
+    <value>obciążenie i temperatura</value>
+  </data>
   <data name="ListEmpty" xml:space="preserve">
     <value>Ten pasek nie ma widżetów.</value>
   </data>
@@ -931,6 +961,12 @@
   </data>
   <data name="SensorRename.[using:Microsoft.UI.Xaml.Controls]ToolTipService/ToolTip" xml:space="preserve">
     <value>Zmień nazwę tego odczytu.</value>
+  </data>
+  <data name="SensorToBar.AutomationProperties.Name" xml:space="preserve">
+    <value>Dodaj do paska</value>
+  </data>
+  <data name="SensorToBar.[using:Microsoft.UI.Xaml.Controls]ToolTipService/ToolTip" xml:space="preserve">
+    <value>Dodaj do paska.</value>
   </data>
   <data name="ForgetRow" xml:space="preserve">
     <value>Usuń ten ekran</value>
@@ -1723,6 +1759,39 @@
   </data>
   <data name="ShortBoth" xml:space="preserve">
     <value>Obc + temp</value>
+  </data>
+  <data name="ShortActivity" xml:space="preserve">
+    <value>Aktywność</value>
+  </data>
+  <data name="ShortRead" xml:space="preserve">
+    <value>Odczyt</value>
+  </data>
+  <data name="ShortWrite" xml:space="preserve">
+    <value>Zapis</value>
+  </data>
+  <data name="ShortVram" xml:space="preserve">
+    <value>VRAM</value>
+  </data>
+  <data name="ShortVramClock" xml:space="preserve">
+    <value>Zegar VRAM</value>
+  </data>
+  <data name="ShortClock" xml:space="preserve">
+    <value>Zegar</value>
+  </data>
+  <data name="ShortPower" xml:space="preserve">
+    <value>Moc</value>
+  </data>
+  <data name="ShortFan" xml:space="preserve">
+    <value>Wentylator</value>
+  </data>
+  <data name="ShortFree" xml:space="preserve">
+    <value>Wolna</value>
+  </data>
+  <data name="ShortUsed" xml:space="preserve">
+    <value>Zajęta</value>
+  </data>
+  <data name="ShortCommitted" xml:space="preserve">
+    <value>Zadeklarow.</value>
   </data>
   <data name="TempMissingRow" xml:space="preserve">
     <value>Temperatura CPU i pamięci</value>

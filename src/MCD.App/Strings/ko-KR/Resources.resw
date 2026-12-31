@@ -320,6 +320,15 @@
   <data name="UndoOptions" xml:space="preserve">
     <value>위젯 옵션 변경</value>
   </data>
+  <data name="UndoWidgetShown" xml:space="preserve">
+    <value>{0} 표시</value>
+  </data>
+  <data name="UndoWidgetHidden" xml:space="preserve">
+    <value>{0} 숨기기</value>
+  </data>
+  <data name="UndoWidgetReset" xml:space="preserve">
+    <value>위젯 기본값 복원</value>
+  </data>
   <data name="UndoRemovedOne" xml:space="preserve">
     <value>위젯 제거</value>
   </data>
@@ -562,6 +571,9 @@
   </data>
   <data name="WidgetOptions" xml:space="preserve">
     <value>위젯 설정</value>
+  </data>
+  <data name="WidgetReset" xml:space="preserve">
+    <value>기본값 복원</value>
   </data>
   <data name="RemoveRow" xml:space="preserve">
     <value>바에서 제거</value>
@@ -872,6 +884,24 @@
   <data name="ListRemove" xml:space="preserve">
     <value>바에서 제거</value>
   </data>
+  <data name="ListHide" xml:space="preserve">
+    <value>숨기기(위치와 설정 유지)</value>
+  </data>
+  <data name="ListShow" xml:space="preserve">
+    <value>바에 표시</value>
+  </data>
+  <data name="ListHidden" xml:space="preserve">
+    <value>숨김</value>
+  </data>
+  <data name="ListLoad" xml:space="preserve">
+    <value>사용률</value>
+  </data>
+  <data name="ListTemperature" xml:space="preserve">
+    <value>온도</value>
+  </data>
+  <data name="ListBoth" xml:space="preserve">
+    <value>사용률과 온도</value>
+  </data>
   <data name="ListEmpty" xml:space="preserve">
     <value>이 바에 위젯이 없습니다.</value>
   </data>
@@ -931,6 +961,12 @@
   </data>
   <data name="SensorRename.[using:Microsoft.UI.Xaml.Controls]ToolTipService/ToolTip" xml:space="preserve">
     <value>이 측정값의 이름을 변경합니다.</value>
+  </data>
+  <data name="SensorToBar.AutomationProperties.Name" xml:space="preserve">
+    <value>바에 추가</value>
+  </data>
+  <data name="SensorToBar.[using:Microsoft.UI.Xaml.Controls]ToolTipService/ToolTip" xml:space="preserve">
+    <value>바에 추가합니다.</value>
   </data>
   <data name="ForgetRow" xml:space="preserve">
     <value>이 화면 제거</value>
@@ -1723,6 +1759,39 @@
   </data>
   <data name="ShortBoth" xml:space="preserve">
     <value>부하 + 온도</value>
+  </data>
+  <data name="ShortActivity" xml:space="preserve">
+    <value>활동</value>
+  </data>
+  <data name="ShortRead" xml:space="preserve">
+    <value>읽기</value>
+  </data>
+  <data name="ShortWrite" xml:space="preserve">
+    <value>쓰기</value>
+  </data>
+  <data name="ShortVram" xml:space="preserve">
+    <value>VRAM</value>
+  </data>
+  <data name="ShortVramClock" xml:space="preserve">
+    <value>VRAM 클럭</value>
+  </data>
+  <data name="ShortClock" xml:space="preserve">
+    <value>클럭</value>
+  </data>
+  <data name="ShortPower" xml:space="preserve">
+    <value>전력</value>
+  </data>
+  <data name="ShortFan" xml:space="preserve">
+    <value>팬</value>
+  </data>
+  <data name="ShortFree" xml:space="preserve">
+    <value>여유</value>
+  </data>
+  <data name="ShortUsed" xml:space="preserve">
+    <value>사용 중</value>
+  </data>
+  <data name="ShortCommitted" xml:space="preserve">
+    <value>커밋됨</value>
   </data>
   <data name="TempMissingRow" xml:space="preserve">
     <value>CPU 및 메모리 온도</value>

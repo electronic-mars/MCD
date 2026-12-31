@@ -320,6 +320,15 @@
   <data name="UndoOptions" xml:space="preserve">
     <value>widgetopties wijzigen</value>
   </data>
+  <data name="UndoWidgetShown" xml:space="preserve">
+    <value>tonen van {0}</value>
+  </data>
+  <data name="UndoWidgetHidden" xml:space="preserve">
+    <value>verbergen van {0}</value>
+  </data>
+  <data name="UndoWidgetReset" xml:space="preserve">
+    <value>standaardwaarden van een widget herstellen</value>
+  </data>
   <data name="UndoRemovedOne" xml:space="preserve">
     <value>widget verwijderen</value>
   </data>
@@ -562,6 +571,9 @@
   </data>
   <data name="WidgetOptions" xml:space="preserve">
     <value>Widgetinstellingen</value>
+  </data>
+  <data name="WidgetReset" xml:space="preserve">
+    <value>Standaard herstellen</value>
   </data>
   <data name="RemoveRow" xml:space="preserve">
     <value>Van balk verwijderen</value>
@@ -872,6 +884,24 @@
   <data name="ListRemove" xml:space="preserve">
     <value>Verwijderen uit balk</value>
   </data>
+  <data name="ListHide" xml:space="preserve">
+    <value>Verbergen, plaats en instellingen blijven</value>
+  </data>
+  <data name="ListShow" xml:space="preserve">
+    <value>Op de balk tonen</value>
+  </data>
+  <data name="ListHidden" xml:space="preserve">
+    <value>Verborgen</value>
+  </data>
+  <data name="ListLoad" xml:space="preserve">
+    <value>belasting</value>
+  </data>
+  <data name="ListTemperature" xml:space="preserve">
+    <value>temperatuur</value>
+  </data>
+  <data name="ListBoth" xml:space="preserve">
+    <value>belasting en temperatuur</value>
+  </data>
   <data name="ListEmpty" xml:space="preserve">
     <value>Deze balk heeft geen widgets.</value>
   </data>
@@ -931,6 +961,12 @@
   </data>
   <data name="SensorRename.[using:Microsoft.UI.Xaml.Controls]ToolTipService/ToolTip" xml:space="preserve">
     <value>Hernoem deze meting.</value>
+  </data>
+  <data name="SensorToBar.AutomationProperties.Name" xml:space="preserve">
+    <value>Aan een balk toevoegen</value>
+  </data>
+  <data name="SensorToBar.[using:Microsoft.UI.Xaml.Controls]ToolTipService/ToolTip" xml:space="preserve">
+    <value>Aan een balk toevoegen.</value>
   </data>
   <data name="ForgetRow" xml:space="preserve">
     <value>Dit scherm verwijderen</value>
@@ -1723,6 +1759,39 @@
   </data>
   <data name="ShortBoth" xml:space="preserve">
     <value>Belast +°</value>
+  </data>
+  <data name="ShortActivity" xml:space="preserve">
+    <value>Activiteit</value>
+  </data>
+  <data name="ShortRead" xml:space="preserve">
+    <value>Lezen</value>
+  </data>
+  <data name="ShortWrite" xml:space="preserve">
+    <value>Schrijven</value>
+  </data>
+  <data name="ShortVram" xml:space="preserve">
+    <value>VRAM</value>
+  </data>
+  <data name="ShortVramClock" xml:space="preserve">
+    <value>VRAM-klok</value>
+  </data>
+  <data name="ShortClock" xml:space="preserve">
+    <value>Kloksnelheid</value>
+  </data>
+  <data name="ShortPower" xml:space="preserve">
+    <value>Vermogen</value>
+  </data>
+  <data name="ShortFan" xml:space="preserve">
+    <value>Ventilator</value>
+  </data>
+  <data name="ShortFree" xml:space="preserve">
+    <value>Vrij</value>
+  </data>
+  <data name="ShortUsed" xml:space="preserve">
+    <value>In gebruik</value>
+  </data>
+  <data name="ShortCommitted" xml:space="preserve">
+    <value>Toegezegd</value>
   </data>
   <data name="TempMissingRow" xml:space="preserve">
     <value>CPU- en geheugentemperatuur</value>

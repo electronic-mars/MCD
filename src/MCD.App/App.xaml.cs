@@ -847,6 +847,16 @@ public partial class App : Application
                 Later(18000, Flip);
             }
 
+            // A widget hidden and brought back with the list's own key.
+            if (Environment.GetEnvironmentVariable("MCD_SELFTEST_FLIP") == "hide")
+            {
+                foreach (int after in new[] { 4000, 9000 })
+                {
+                    Later(after, () => log.LogInformation(
+                        "selftest.flipped {Said}", _settingsWindow?.RehearseHide()));
+                }
+            }
+
             // A widget chosen on the widgets page, and a switch in its own
             // settings pressed - the whole way through, page included.
             if (Environment.GetEnvironmentVariable("MCD_SELFTEST_FLIP") == "editswitch")

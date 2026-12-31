@@ -320,6 +320,15 @@
   <data name="UndoOptions" xml:space="preserve">
     <value>pencere öğesi seçeneklerini değiştirme</value>
   </data>
+  <data name="UndoWidgetShown" xml:space="preserve">
+    <value>göster: {0}</value>
+  </data>
+  <data name="UndoWidgetHidden" xml:space="preserve">
+    <value>gizle: {0}</value>
+  </data>
+  <data name="UndoWidgetReset" xml:space="preserve">
+    <value>widget'ı sıfırlama</value>
+  </data>
   <data name="UndoRemovedOne" xml:space="preserve">
     <value>pencere öğesini kaldırma</value>
   </data>
@@ -562,6 +571,9 @@
   </data>
   <data name="WidgetOptions" xml:space="preserve">
     <value>Pencere öğesi ayarları</value>
+  </data>
+  <data name="WidgetReset" xml:space="preserve">
+    <value>Varsayılana dön</value>
   </data>
   <data name="RemoveRow" xml:space="preserve">
     <value>Çubuktan kaldır</value>
@@ -872,6 +884,24 @@
   <data name="ListRemove" xml:space="preserve">
     <value>Çubuktan kaldır</value>
   </data>
+  <data name="ListHide" xml:space="preserve">
+    <value>Gizle, yeri ve ayarları kalsın</value>
+  </data>
+  <data name="ListShow" xml:space="preserve">
+    <value>Çubukta göster</value>
+  </data>
+  <data name="ListHidden" xml:space="preserve">
+    <value>Gizli</value>
+  </data>
+  <data name="ListLoad" xml:space="preserve">
+    <value>yük</value>
+  </data>
+  <data name="ListTemperature" xml:space="preserve">
+    <value>sıcaklık</value>
+  </data>
+  <data name="ListBoth" xml:space="preserve">
+    <value>yük ve sıcaklık</value>
+  </data>
   <data name="ListEmpty" xml:space="preserve">
     <value>Bu çubukta pencere öğesi yok.</value>
   </data>
@@ -931,6 +961,12 @@
   </data>
   <data name="SensorRename.[using:Microsoft.UI.Xaml.Controls]ToolTipService/ToolTip" xml:space="preserve">
     <value>Bu okumayı yeniden adlandır.</value>
+  </data>
+  <data name="SensorToBar.AutomationProperties.Name" xml:space="preserve">
+    <value>Çubuğa ekle</value>
+  </data>
+  <data name="SensorToBar.[using:Microsoft.UI.Xaml.Controls]ToolTipService/ToolTip" xml:space="preserve">
+    <value>Çubuğa ekle.</value>
   </data>
   <data name="ForgetRow" xml:space="preserve">
     <value>Bu ekranı kaldır</value>
@@ -1723,6 +1759,39 @@
   </data>
   <data name="ShortBoth" xml:space="preserve">
     <value>Yük + Sıcak</value>
+  </data>
+  <data name="ShortActivity" xml:space="preserve">
+    <value>Etkinlik</value>
+  </data>
+  <data name="ShortRead" xml:space="preserve">
+    <value>Okuma</value>
+  </data>
+  <data name="ShortWrite" xml:space="preserve">
+    <value>Yazma</value>
+  </data>
+  <data name="ShortVram" xml:space="preserve">
+    <value>VRAM</value>
+  </data>
+  <data name="ShortVramClock" xml:space="preserve">
+    <value>VRAM hızı</value>
+  </data>
+  <data name="ShortClock" xml:space="preserve">
+    <value>Saat hızı</value>
+  </data>
+  <data name="ShortPower" xml:space="preserve">
+    <value>Güç</value>
+  </data>
+  <data name="ShortFan" xml:space="preserve">
+    <value>Fan</value>
+  </data>
+  <data name="ShortFree" xml:space="preserve">
+    <value>Boş</value>
+  </data>
+  <data name="ShortUsed" xml:space="preserve">
+    <value>Kullanılan</value>
+  </data>
+  <data name="ShortCommitted" xml:space="preserve">
+    <value>Ayrılan</value>
   </data>
   <data name="TempMissingRow" xml:space="preserve">
     <value>CPU ve bellek sıcaklığı</value>

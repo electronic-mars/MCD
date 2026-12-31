@@ -47,7 +47,7 @@ public sealed class AwakeWidget(WidgetContext context, WidgetConfig entry)
     /// </summary>
     public static void Gone(SettingsModel settings)
     {
-        if (KeepAwake.On && !settings.Monitors.Any(m => m.Enabled && m.Widgets.Any(w => w.TypeId == Type)))
+        if (KeepAwake.On && !settings.Monitors.Any(m => m.Enabled && m.Widgets.Any(w => w.TypeId == Type && !w.Hidden)))
         {
             KeepAwake.Stop();
         }
@@ -59,7 +59,8 @@ public sealed class AwakeWidget(WidgetContext context, WidgetConfig entry)
         // just to be measured, when one is carried over a bar, and carrying
         // one past a bar and letting go elsewhere switched the machine to
         // staying awake with no cup anywhere to say so.
-        if (!_decided)
+        // Nor when it is only the picture of a hidden one on the settings page.
+        if (!_decided && !Entry.Hidden)
         {
             _decided = true;
             KeepAwake.Start(null);

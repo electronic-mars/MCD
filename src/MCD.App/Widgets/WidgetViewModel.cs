@@ -114,7 +114,11 @@ public abstract partial class WidgetViewModel : ObservableObject, IDisposable
     protected double ReadingFont => Dock.DockMetrics.ReadingFont(Density, Context.Size);
 
     /// <summary>The settings entry this widget was built from.</summary>
-    public WidgetConfig Entry { get; }
+    /// <remarks>
+    /// Set again by the settings page when its editor writes: the editor stays
+    /// on the page, and its next change has to start from the last one.
+    /// </remarks>
+    public WidgetConfig Entry { get; set; }
 
     public string InstanceId => Entry.InstanceId;
 

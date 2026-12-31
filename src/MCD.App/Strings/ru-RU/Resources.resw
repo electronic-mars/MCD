@@ -320,6 +320,15 @@
   <data name="UndoOptions" xml:space="preserve">
     <value>настройки виджета</value>
   </data>
+  <data name="UndoWidgetShown" xml:space="preserve">
+    <value>показ: {0}</value>
+  </data>
+  <data name="UndoWidgetHidden" xml:space="preserve">
+    <value>скрытие: {0}</value>
+  </data>
+  <data name="UndoWidgetReset" xml:space="preserve">
+    <value>сброс настроек виджета</value>
+  </data>
   <data name="UndoRemovedOne" xml:space="preserve">
     <value>удаление</value>
   </data>
@@ -562,6 +571,9 @@
   </data>
   <data name="WidgetOptions" xml:space="preserve">
     <value>Настройки виджета</value>
+  </data>
+  <data name="WidgetReset" xml:space="preserve">
+    <value>Вернуть как было</value>
   </data>
   <data name="RemoveRow" xml:space="preserve">
     <value>Убрать с панели</value>
@@ -872,6 +884,24 @@
   <data name="ListRemove" xml:space="preserve">
     <value>Убрать с панели</value>
   </data>
+  <data name="ListHide" xml:space="preserve">
+    <value>Спрятать, сохранив место и настройки</value>
+  </data>
+  <data name="ListShow" xml:space="preserve">
+    <value>Показать на панели</value>
+  </data>
+  <data name="ListHidden" xml:space="preserve">
+    <value>Спрятан</value>
+  </data>
+  <data name="ListLoad" xml:space="preserve">
+    <value>загрузка</value>
+  </data>
+  <data name="ListTemperature" xml:space="preserve">
+    <value>температура</value>
+  </data>
+  <data name="ListBoth" xml:space="preserve">
+    <value>загрузка и температура</value>
+  </data>
   <data name="ListEmpty" xml:space="preserve">
     <value>На этой панели пока ничего нет.</value>
   </data>
@@ -931,6 +961,12 @@
   </data>
   <data name="SensorRename.[using:Microsoft.UI.Xaml.Controls]ToolTipService/ToolTip" xml:space="preserve">
     <value>Переименовать показание</value>
+  </data>
+  <data name="SensorToBar.AutomationProperties.Name" xml:space="preserve">
+    <value>Добавить на панель</value>
+  </data>
+  <data name="SensorToBar.[using:Microsoft.UI.Xaml.Controls]ToolTipService/ToolTip" xml:space="preserve">
+    <value>На панель.</value>
   </data>
   <data name="ForgetRow" xml:space="preserve">
     <value>Забыть этот экран</value>
@@ -1723,6 +1759,39 @@
   </data>
   <data name="ShortBoth" xml:space="preserve">
     <value>Загрузка + t°</value>
+  </data>
+  <data name="ShortActivity" xml:space="preserve">
+    <value>Загрузка</value>
+  </data>
+  <data name="ShortRead" xml:space="preserve">
+    <value>Чтение</value>
+  </data>
+  <data name="ShortWrite" xml:space="preserve">
+    <value>Запись</value>
+  </data>
+  <data name="ShortVram" xml:space="preserve">
+    <value>Видеопамять</value>
+  </data>
+  <data name="ShortVramClock" xml:space="preserve">
+    <value>Частота VRAM</value>
+  </data>
+  <data name="ShortClock" xml:space="preserve">
+    <value>Частота</value>
+  </data>
+  <data name="ShortPower" xml:space="preserve">
+    <value>Мощность</value>
+  </data>
+  <data name="ShortFan" xml:space="preserve">
+    <value>Вентилятор</value>
+  </data>
+  <data name="ShortFree" xml:space="preserve">
+    <value>Свободно</value>
+  </data>
+  <data name="ShortUsed" xml:space="preserve">
+    <value>Занято</value>
+  </data>
+  <data name="ShortCommitted" xml:space="preserve">
+    <value>Выделено</value>
   </data>
   <data name="TempMissingRow" xml:space="preserve">
     <value>Температура процессора и памяти</value>

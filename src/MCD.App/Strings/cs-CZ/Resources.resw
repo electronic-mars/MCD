@@ -320,6 +320,15 @@
   <data name="UndoOptions" xml:space="preserve">
     <value>změna možností widgetu</value>
   </data>
+  <data name="UndoWidgetShown" xml:space="preserve">
+    <value>zobrazení: {0}</value>
+  </data>
+  <data name="UndoWidgetHidden" xml:space="preserve">
+    <value>skrytí: {0}</value>
+  </data>
+  <data name="UndoWidgetReset" xml:space="preserve">
+    <value>obnovení nastavení widgetu</value>
+  </data>
   <data name="UndoRemovedOne" xml:space="preserve">
     <value>odebrání widgetu</value>
   </data>
@@ -562,6 +571,9 @@
   </data>
   <data name="WidgetOptions" xml:space="preserve">
     <value>Nastavení widgetu</value>
+  </data>
+  <data name="WidgetReset" xml:space="preserve">
+    <value>Obnovit výchozí</value>
   </data>
   <data name="RemoveRow" xml:space="preserve">
     <value>Odebrat z panelu</value>
@@ -872,6 +884,24 @@
   <data name="ListRemove" xml:space="preserve">
     <value>Odebrat z panelu</value>
   </data>
+  <data name="ListHide" xml:space="preserve">
+    <value>Skrýt, místo a nastavení zůstanou</value>
+  </data>
+  <data name="ListShow" xml:space="preserve">
+    <value>Zobrazit na liště</value>
+  </data>
+  <data name="ListHidden" xml:space="preserve">
+    <value>Skryto</value>
+  </data>
+  <data name="ListLoad" xml:space="preserve">
+    <value>zatížení</value>
+  </data>
+  <data name="ListTemperature" xml:space="preserve">
+    <value>teplota</value>
+  </data>
+  <data name="ListBoth" xml:space="preserve">
+    <value>zatížení a teplota</value>
+  </data>
   <data name="ListEmpty" xml:space="preserve">
     <value>Tento panel nemá žádné widgety.</value>
   </data>
@@ -931,6 +961,12 @@
   </data>
   <data name="SensorRename.[using:Microsoft.UI.Xaml.Controls]ToolTipService/ToolTip" xml:space="preserve">
     <value>Přejmenovat tuto hodnotu.</value>
+  </data>
+  <data name="SensorToBar.AutomationProperties.Name" xml:space="preserve">
+    <value>Přidat na lištu</value>
+  </data>
+  <data name="SensorToBar.[using:Microsoft.UI.Xaml.Controls]ToolTipService/ToolTip" xml:space="preserve">
+    <value>Přidat na lištu.</value>
   </data>
   <data name="ForgetRow" xml:space="preserve">
     <value>Odebrat tuto obrazovku</value>
@@ -1723,6 +1759,39 @@
   </data>
   <data name="ShortBoth" xml:space="preserve">
     <value>Zátěž+tepl.</value>
+  </data>
+  <data name="ShortActivity" xml:space="preserve">
+    <value>Aktivita</value>
+  </data>
+  <data name="ShortRead" xml:space="preserve">
+    <value>Čtení</value>
+  </data>
+  <data name="ShortWrite" xml:space="preserve">
+    <value>Zápis</value>
+  </data>
+  <data name="ShortVram" xml:space="preserve">
+    <value>VRAM</value>
+  </data>
+  <data name="ShortVramClock" xml:space="preserve">
+    <value>Takt VRAM</value>
+  </data>
+  <data name="ShortClock" xml:space="preserve">
+    <value>Takt</value>
+  </data>
+  <data name="ShortPower" xml:space="preserve">
+    <value>Příkon</value>
+  </data>
+  <data name="ShortFan" xml:space="preserve">
+    <value>Ventilátor</value>
+  </data>
+  <data name="ShortFree" xml:space="preserve">
+    <value>Volná</value>
+  </data>
+  <data name="ShortUsed" xml:space="preserve">
+    <value>Využitá</value>
+  </data>
+  <data name="ShortCommitted" xml:space="preserve">
+    <value>Přidělená</value>
   </data>
   <data name="TempMissingRow" xml:space="preserve">
     <value>Teplota CPU a paměti</value>

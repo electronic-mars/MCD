@@ -482,7 +482,8 @@ public sealed class DockWindowManager : IDisposable
     public IReadOnlyList<WidgetConfig> Quiet(string stableId) =>
         _windows.TryGetValue(stableId, out DockWindow? window) ? window.Quiet : [];
 
-    private WidgetContext Context(MonitorConfig? config = null)
+    /// <summary>What a widget of this bar is built from; the settings page draws its picture with the same.</summary>
+    public WidgetContext Context(MonitorConfig? config = null)
     {
         AppSettings app = _settings.Current.App;
 
@@ -804,6 +805,7 @@ public sealed class DockWindowManager : IDisposable
             text.Append('|').Append(widget.InstanceId)
                 .Append(':').Append(widget.TypeId)
                 .Append(':').Append(widget.Cell)
+                .Append(':').Append(widget.Hidden)
                 .Append(':').Append(widget.Config?.GetRawText());
         }
 

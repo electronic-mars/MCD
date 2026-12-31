@@ -1538,7 +1538,7 @@ public sealed partial class DockWindow : Window
 
         foreach (WidgetConfig entry in Config.Widgets)
         {
-            if (MakeHost(entry) is not { } made)
+            if (entry.Hidden || MakeHost(entry) is not { } made)
             {
                 continue;
             }
@@ -1978,7 +1978,7 @@ public sealed partial class DockWindow : Window
                 continue;
             }
 
-            if (MakeHost(entry) is not { } made)
+            if (entry.Hidden || MakeHost(entry) is not { } made)
             {
                 continue;
             }
@@ -2008,6 +2008,7 @@ public sealed partial class DockWindow : Window
     /// </remarks>
     private static bool Same(WidgetConfig a, WidgetConfig b) =>
         a.TypeId == b.TypeId
+        && a.Hidden == b.Hidden
         && string.Equals(
             a.Config?.GetRawText() ?? string.Empty,
             b.Config?.GetRawText() ?? string.Empty,
@@ -2027,7 +2028,7 @@ public sealed partial class DockWindow : Window
     public IReadOnlyList<WidgetConfig> Unplaced =>
     [
         .. Config.Widgets.Where(
-            w => !_placed.Any(p => p.InstanceId == w.InstanceId) && !Waiting(w.InstanceId))
+            w => !w.Hidden && !_placed.Any(p => p.InstanceId == w.InstanceId) && !Waiting(w.InstanceId))
     ];
 
     /// <summary>

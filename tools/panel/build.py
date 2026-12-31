@@ -387,7 +387,7 @@ FILES = [
 DEV = [
     ("MCD_SELFTEST=1", "Программа сама себя закрывает через MCD_SELFTEST_SECONDS и прогоняет репетицию: окна, меню, перестройку панелей."),
     ("MCD_DATA_DIR", "Свой каталог настроек: проверка на копии, не трогая живые настройки."),
-    ("MCD_SELFTEST_FLIP", "density, bars, press, switch, editswitch, glyphs: нажатия, которые делает человек, без человека."),
+    ("MCD_SELFTEST_FLIP", "density, bars, press, switch, editswitch, hide, glyphs: нажатия, которые делает человек, без человека."),
     ("MCD_SELFTEST_PAGE", "Обойти и сфотографировать страницы настроек."),
     ("MCD_CLAUDE_USAGE", "Свой файл лимитов вместо файла приложения Claude: проверка виджета на придуманных цифрах."),
 ]

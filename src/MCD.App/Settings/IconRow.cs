@@ -107,6 +107,8 @@ public sealed partial class IconRow : ObservableObject
 
     public static Geometry Pencil => Draw("Pen");
 
+    public static Geometry Plus => Draw("Plus");
+
     public static Geometry Draw(string name)
     {
         string path = IconLibrary.Paths.TryGetValue(name, out string? found)
