@@ -84,7 +84,7 @@ public static class IconPicker
 
         var groups = new ComboBox
         {
-            MinWidth = 200,
+            HorizontalAlignment = HorizontalAlignment.Stretch,
             ItemsSource = ids.Select(id => $"{GroupName(id)} ({members[id].Count})").ToList(),
             SelectedIndex = Math.Max(
                 0,
@@ -94,7 +94,6 @@ public static class IconPicker
         var search = new TextBox
         {
             PlaceholderText = Loc.Tr("IconSearch", "Search by name"),
-            MinWidth = 150,
             HorizontalAlignment = HorizontalAlignment.Stretch,
         };
 
@@ -151,10 +150,12 @@ public static class IconPicker
         groups.SelectionChanged += (_, _) => Fill();
         search.TextChanged += (_, _) => Fill();
 
-        var header = new Grid { ColumnSpacing = 8 };
-        header.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
-        header.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
-        Grid.SetColumn(search, 1);
+        // One under the other: beside the name of a group the search had no
+        // room left, and its right end was cut off.
+        var header = new Grid { RowSpacing = 8 };
+        header.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+        header.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+        Grid.SetRow(search, 1);
         header.Children.Add(groups);
         header.Children.Add(search);
 
