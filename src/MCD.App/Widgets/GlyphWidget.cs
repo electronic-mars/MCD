@@ -44,6 +44,27 @@ public abstract partial class GlyphWidget(WidgetContext context, WidgetConfig en
     [ObservableProperty]
     public partial double Alert { get; set; }
 
+    /// <summary>1 while the drawing wears a dot: it is on by itself, nobody pressed it.</summary>
+    [ObservableProperty]
+    public partial double Marked { get; set; }
+
+    /// <summary>A figure beside the drawing, for the widgets that have one to show.</summary>
+    [ObservableProperty]
+    public partial string Figure { get; set; } = string.Empty;
+
+    [ObservableProperty]
+    public partial Visibility FigureShown { get; set; } = Visibility.Collapsed;
+
+    [ObservableProperty]
+    public partial double FigureSize { get; set; } = 12;
+
+    /// <summary>The room kept for the figure, whatever it says now, so nothing beside it moves.</summary>
+    [ObservableProperty]
+    public partial double FigureWidth { get; set; }
+
+    [ObservableProperty]
+    public partial Thickness FigureMargin { get; set; }
+
     /// <summary>The hover: what it says, and what a press does.</summary>
     [ObservableProperty]
     public partial string Detail { get; set; } = string.Empty;

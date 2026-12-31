@@ -1553,6 +1553,87 @@
   <data name="AwakeSummaryOff" xml:space="preserve">
     <value>L'ordinateur peut se mettre en veille</value>
   </data>
+  <data name="AwakeMenu15" xml:space="preserve">
+    <value>Le garder éveillé pendant 15 minutes</value>
+  </data>
+  <data name="AwakeMenu240" xml:space="preserve">
+    <value>Le garder éveillé pendant quatre heures</value>
+  </data>
+  <data name="AwakeMenu480" xml:space="preserve">
+    <value>Le garder éveillé pendant huit heures</value>
+  </data>
+  <data name="AwakeMenuUntil" xml:space="preserve">
+    <value>Le garder éveillé jusqu'à une heure précise</value>
+  </data>
+  <data name="AwakeWhileProgram" xml:space="preserve">
+    <value>Éveillé tant que {0} est en cours d'exécution</value>
+  </data>
+  <data name="AwakeWhileSecond" xml:space="preserve">
+    <value>Éveillé tant qu'un second écran est connecté</value>
+  </data>
+  <data name="AwakeWhileMains" xml:space="preserve">
+    <value>Éveillé tant que l'ordinateur est branché sur secteur</value>
+  </data>
+  <data name="AwakeScreenTip" xml:space="preserve">
+    <value>L'écran peut s'éteindre</value>
+  </data>
+  <data name="AwakePausedTip" xml:space="preserve">
+    <value>Désactivé à la main jusqu'à ce que la condition se présente à nouveau</value>
+  </data>
+  <data name="AwakeLowTip" xml:space="preserve">
+    <value>La batterie est à {0} % ou moins</value>
+  </data>
+  <data name="AwakePressHeader" xml:space="preserve">
+    <value>Un clic garde l'ordinateur éveillé</value>
+  </data>
+  <data name="AwakePressForever" xml:space="preserve">
+    <value>Jusqu'à la désactivation</value>
+  </data>
+  <data name="AwakeHoursOnly" xml:space="preserve">
+    <value>{0} h</value>
+  </data>
+  <data name="AwakeScreenHeader" xml:space="preserve">
+    <value>Laisser l'écran s'éteindre</value>
+  </data>
+  <data name="AwakeScreenHint" xml:space="preserve">
+    <value>L'ordinateur reste éveillé et l'écran s'éteint selon les réglages de Windows. Les applications de messagerie peuvent alors vous indiquer comme absent.</value>
+  </data>
+  <data name="AwakeTimeHeader" xml:space="preserve">
+    <value>Afficher le temps restant sur la barre</value>
+  </data>
+  <data name="AwakeTimeHint" xml:space="preserve">
+    <value>Heures et minutes à côté de la tasse, ou ∞ si aucune fin n'est fixée.</value>
+  </data>
+  <data name="AwakeBatteryHeader" xml:space="preserve">
+    <value>Désactiver quand la batterie est faible</value>
+  </data>
+  <data name="AwakeBatteryNever" xml:space="preserve">
+    <value>Ne pas désactiver</value>
+  </data>
+  <data name="AwakeBatteryHint" xml:space="preserve">
+    <value>Uniquement sur batterie. Un clic permet toujours de réactiver.</value>
+  </data>
+  <data name="AwakeConditionsHeader" xml:space="preserve">
+    <value>Activer automatiquement</value>
+  </data>
+  <data name="AwakeConditionsHint" xml:space="preserve">
+    <value>Un point dans la tasse signifie qu'une condition garde l'ordinateur éveillé ; survolez-la pour voir laquelle. Si une condition est définie, la tasse ne s'active plus au démarrage du programme.</value>
+  </data>
+  <data name="AwakeProgramHeader" xml:space="preserve">
+    <value>Tant qu'un programme est en cours d'exécution</value>
+  </data>
+  <data name="AwakeProgramNone" xml:space="preserve">
+    <value>Aucun programme</value>
+  </data>
+  <data name="AwakeProgramPick" xml:space="preserve">
+    <value>Choisir un fichier…</value>
+  </data>
+  <data name="AwakeSecondHeader" xml:space="preserve">
+    <value>Tant qu'un second écran est connecté</value>
+  </data>
+  <data name="AwakeMainsHeader" xml:space="preserve">
+    <value>Tant que l'ordinateur est branché sur secteur</value>
+  </data>
   <data name="MicOffTip" xml:space="preserve">
     <value>Microphone coupé · Cliquez pour le réactiver</value>
   </data>

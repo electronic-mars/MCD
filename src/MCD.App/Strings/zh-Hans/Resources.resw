@@ -1553,6 +1553,87 @@
   <data name="AwakeSummaryOff" xml:space="preserve">
     <value>计算机可以进入睡眠状态</value>
   </data>
+  <data name="AwakeMenu15" xml:space="preserve">
+    <value>保持唤醒 15 分钟</value>
+  </data>
+  <data name="AwakeMenu240" xml:space="preserve">
+    <value>保持唤醒 4 小时</value>
+  </data>
+  <data name="AwakeMenu480" xml:space="preserve">
+    <value>保持唤醒 8 小时</value>
+  </data>
+  <data name="AwakeMenuUntil" xml:space="preserve">
+    <value>保持唤醒到指定时间</value>
+  </data>
+  <data name="AwakeWhileProgram" xml:space="preserve">
+    <value>{0} 运行期间保持唤醒</value>
+  </data>
+  <data name="AwakeWhileSecond" xml:space="preserve">
+    <value>连接第二个屏幕期间保持唤醒</value>
+  </data>
+  <data name="AwakeWhileMains" xml:space="preserve">
+    <value>接通电源期间保持唤醒</value>
+  </data>
+  <data name="AwakeScreenTip" xml:space="preserve">
+    <value>屏幕可能会关闭</value>
+  </data>
+  <data name="AwakePausedTip" xml:space="preserve">
+    <value>已手动关闭，直到条件再次出现</value>
+  </data>
+  <data name="AwakeLowTip" xml:space="preserve">
+    <value>电池电量为 {0}% 或更低</value>
+  </data>
+  <data name="AwakePressHeader" xml:space="preserve">
+    <value>单击后保持唤醒</value>
+  </data>
+  <data name="AwakePressForever" xml:space="preserve">
+    <value>直到关闭</value>
+  </data>
+  <data name="AwakeHoursOnly" xml:space="preserve">
+    <value>{0} 小时</value>
+  </data>
+  <data name="AwakeScreenHeader" xml:space="preserve">
+    <value>允许屏幕关闭</value>
+  </data>
+  <data name="AwakeScreenHint" xml:space="preserve">
+    <value>计算机保持唤醒，屏幕会按 Windows 的设置关闭。此时聊天应用可能会将您显示为离开。</value>
+  </data>
+  <data name="AwakeTimeHeader" xml:space="preserve">
+    <value>在栏上显示剩余时间</value>
+  </data>
+  <data name="AwakeTimeHint" xml:space="preserve">
+    <value>在杯子旁显示小时和分钟；未设定结束时间时显示 ∞。</value>
+  </data>
+  <data name="AwakeBatteryHeader" xml:space="preserve">
+    <value>电量低时关闭</value>
+  </data>
+  <data name="AwakeBatteryNever" xml:space="preserve">
+    <value>不关闭</value>
+  </data>
+  <data name="AwakeBatteryHint" xml:space="preserve">
+    <value>仅在使用电池时生效。之后单击仍可重新开启。</value>
+  </data>
+  <data name="AwakeConditionsHeader" xml:space="preserve">
+    <value>按条件自动开启</value>
+  </data>
+  <data name="AwakeConditionsHint" xml:space="preserve">
+    <value>杯中的圆点表示某个条件正在让计算机保持唤醒；将指针悬停在上面可查看是哪一个。设置条件后，程序启动时杯子不再自动开启。</value>
+  </data>
+  <data name="AwakeProgramHeader" xml:space="preserve">
+    <value>程序运行期间</value>
+  </data>
+  <data name="AwakeProgramNone" xml:space="preserve">
+    <value>无程序</value>
+  </data>
+  <data name="AwakeProgramPick" xml:space="preserve">
+    <value>选择文件…</value>
+  </data>
+  <data name="AwakeSecondHeader" xml:space="preserve">
+    <value>连接第二个屏幕期间</value>
+  </data>
+  <data name="AwakeMainsHeader" xml:space="preserve">
+    <value>接通电源期间</value>
+  </data>
   <data name="MicOffTip" xml:space="preserve">
     <value>麦克风已静音 · 点击以取消静音</value>
   </data>

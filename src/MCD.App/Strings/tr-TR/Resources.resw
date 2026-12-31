@@ -1553,6 +1553,87 @@
   <data name="AwakeSummaryOff" xml:space="preserve">
     <value>Bilgisayar uyku moduna girebilir</value>
   </data>
+  <data name="AwakeMenu15" xml:space="preserve">
+    <value>15 dakika boyunca uyanık tut</value>
+  </data>
+  <data name="AwakeMenu240" xml:space="preserve">
+    <value>Dört saat boyunca uyanık tut</value>
+  </data>
+  <data name="AwakeMenu480" xml:space="preserve">
+    <value>Sekiz saat boyunca uyanık tut</value>
+  </data>
+  <data name="AwakeMenuUntil" xml:space="preserve">
+    <value>Belirli bir saate kadar uyanık tut</value>
+  </data>
+  <data name="AwakeWhileProgram" xml:space="preserve">
+    <value>{0} çalıştığı sürece uyanık</value>
+  </data>
+  <data name="AwakeWhileSecond" xml:space="preserve">
+    <value>İkinci ekran bağlı olduğu sürece uyanık</value>
+  </data>
+  <data name="AwakeWhileMains" xml:space="preserve">
+    <value>Prize takılı olduğu sürece uyanık</value>
+  </data>
+  <data name="AwakeScreenTip" xml:space="preserve">
+    <value>Ekran kapanabilir</value>
+  </data>
+  <data name="AwakePausedTip" xml:space="preserve">
+    <value>Koşul yeniden başlayana kadar elle kapatıldı</value>
+  </data>
+  <data name="AwakeLowTip" xml:space="preserve">
+    <value>Pil düzeyi %{0} veya altında</value>
+  </data>
+  <data name="AwakePressHeader" xml:space="preserve">
+    <value>Tıklamak bilgisayarı uyanık tutar</value>
+  </data>
+  <data name="AwakePressForever" xml:space="preserve">
+    <value>Kapatılana kadar</value>
+  </data>
+  <data name="AwakeHoursOnly" xml:space="preserve">
+    <value>{0} sa</value>
+  </data>
+  <data name="AwakeScreenHeader" xml:space="preserve">
+    <value>Ekranın kapanmasına izin ver</value>
+  </data>
+  <data name="AwakeScreenHint" xml:space="preserve">
+    <value>Bilgisayar uyanık kalır, ekran ise Windows ayarlarına göre kararır. Sohbet uygulamaları bu durumda sizi uzakta gösterebilir.</value>
+  </data>
+  <data name="AwakeTimeHeader" xml:space="preserve">
+    <value>Kalan süreyi çubukta göster</value>
+  </data>
+  <data name="AwakeTimeHint" xml:space="preserve">
+    <value>Fincanın yanında saat ve dakika, bitiş belirlenmemişse ∞.</value>
+  </data>
+  <data name="AwakeBatteryHeader" xml:space="preserve">
+    <value>Pil azaldığında kapat</value>
+  </data>
+  <data name="AwakeBatteryNever" xml:space="preserve">
+    <value>Kapatma</value>
+  </data>
+  <data name="AwakeBatteryHint" xml:space="preserve">
+    <value>Yalnızca pille çalışırken. Tıklayarak yeniden açabilirsiniz.</value>
+  </data>
+  <data name="AwakeConditionsHeader" xml:space="preserve">
+    <value>Kendiliğinden açılsın</value>
+  </data>
+  <data name="AwakeConditionsHint" xml:space="preserve">
+    <value>Fincandaki nokta, bilgisayarı bir koşulun uyanık tuttuğunu gösterir; hangisi olduğunu görmek için üzerine gelin. Bir koşul ayarlıysa fincan, program başladığında artık açılmaz.</value>
+  </data>
+  <data name="AwakeProgramHeader" xml:space="preserve">
+    <value>Bir program çalışırken</value>
+  </data>
+  <data name="AwakeProgramNone" xml:space="preserve">
+    <value>Program yok</value>
+  </data>
+  <data name="AwakeProgramPick" xml:space="preserve">
+    <value>Dosya seç…</value>
+  </data>
+  <data name="AwakeSecondHeader" xml:space="preserve">
+    <value>İkinci ekran bağlıyken</value>
+  </data>
+  <data name="AwakeMainsHeader" xml:space="preserve">
+    <value>Prize takılıyken</value>
+  </data>
   <data name="MicOffTip" xml:space="preserve">
     <value>Mikrofon sessize alındı · Sesi açmak için tıklayın</value>
   </data>

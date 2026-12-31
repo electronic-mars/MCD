@@ -1553,6 +1553,87 @@
   <data name="AwakeSummaryOff" xml:space="preserve">
     <value>Комп’ютер може заснути</value>
   </data>
+  <data name="AwakeMenu15" xml:space="preserve">
+    <value>Не давати засинати на 15 хвилин</value>
+  </data>
+  <data name="AwakeMenu240" xml:space="preserve">
+    <value>Не давати засинати на 4 години</value>
+  </data>
+  <data name="AwakeMenu480" xml:space="preserve">
+    <value>Не давати засинати на 8 годин</value>
+  </data>
+  <data name="AwakeMenuUntil" xml:space="preserve">
+    <value>Не давати засинати до певного часу</value>
+  </data>
+  <data name="AwakeWhileProgram" xml:space="preserve">
+    <value>Сон заборонено, поки працює {0}</value>
+  </data>
+  <data name="AwakeWhileSecond" xml:space="preserve">
+    <value>Сон заборонено, поки підключено другий екран</value>
+  </data>
+  <data name="AwakeWhileMains" xml:space="preserve">
+    <value>Сон заборонено, поки комп’ютер працює від мережі</value>
+  </data>
+  <data name="AwakeScreenTip" xml:space="preserve">
+    <value>Екран може згаснути</value>
+  </data>
+  <data name="AwakePausedTip" xml:space="preserve">
+    <value>Вимкнено вручну, доки умова не настане знову</value>
+  </data>
+  <data name="AwakeLowTip" xml:space="preserve">
+    <value>Заряд акумулятора {0} % або менше</value>
+  </data>
+  <data name="AwakePressHeader" xml:space="preserve">
+    <value>Клацання забороняє сон</value>
+  </data>
+  <data name="AwakePressForever" xml:space="preserve">
+    <value>До вимкнення</value>
+  </data>
+  <data name="AwakeHoursOnly" xml:space="preserve">
+    <value>{0} год</value>
+  </data>
+  <data name="AwakeScreenHeader" xml:space="preserve">
+    <value>Дозволити екрану гаснути</value>
+  </data>
+  <data name="AwakeScreenHint" xml:space="preserve">
+    <value>Комп’ютер не засне, а екран згасне за налаштуваннями Windows. Месенджери при цьому можуть показати, що ви відійшли.</value>
+  </data>
+  <data name="AwakeTimeHeader" xml:space="preserve">
+    <value>Показувати на панелі, скільки залишилося</value>
+  </data>
+  <data name="AwakeTimeHint" xml:space="preserve">
+    <value>Години й хвилини поруч із чашкою або ∞, якщо час не задано.</value>
+  </data>
+  <data name="AwakeBatteryHeader" xml:space="preserve">
+    <value>Вимикати за низького заряду</value>
+  </data>
+  <data name="AwakeBatteryNever" xml:space="preserve">
+    <value>Не вимикати</value>
+  </data>
+  <data name="AwakeBatteryHint" xml:space="preserve">
+    <value>Лише під час роботи від акумулятора. Клацання й після цього знову заборонить сон.</value>
+  </data>
+  <data name="AwakeConditionsHeader" xml:space="preserve">
+    <value>Вмикатися за умовою</value>
+  </data>
+  <data name="AwakeConditionsHint" xml:space="preserve">
+    <value>Крапка в чашці означає, що сон заборонено за умовою; за якою саме — видно в підказці при наведенні. Якщо умову задано, під час запуску програми чашка сама не вмикається.</value>
+  </data>
+  <data name="AwakeProgramHeader" xml:space="preserve">
+    <value>Поки працює програма</value>
+  </data>
+  <data name="AwakeProgramNone" xml:space="preserve">
+    <value>Без програми</value>
+  </data>
+  <data name="AwakeProgramPick" xml:space="preserve">
+    <value>Вибрати файл…</value>
+  </data>
+  <data name="AwakeSecondHeader" xml:space="preserve">
+    <value>Поки підключено другий екран</value>
+  </data>
+  <data name="AwakeMainsHeader" xml:space="preserve">
+    <value>Поки комп’ютер працює від мережі</value>
+  </data>
   <data name="MicOffTip" xml:space="preserve">
     <value>Мікрофон вимкнено · Клацніть, щоб увімкнути</value>
   </data>

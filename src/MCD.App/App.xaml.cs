@@ -841,6 +841,41 @@ public partial class App : Application
                 Later(18000, Flip);
             }
 
+            // The cup's own settings, then its menu, each left open to be
+            // photographed, with an hour and a bit on the clock.
+            if (Environment.GetEnvironmentVariable("MCD_SELFTEST_FLIP") == "awake")
+            {
+                (Mcd.Core.Monitors.MonitorInfo Monitor, string Id)? cup = _docks?.Plans
+                    .Where(p => p.ShouldShow)
+                    .SelectMany(p => p.Config.Widgets
+                        .Where(w => w.TypeId == Mcd.App.Widgets.AwakeWidget.Type)
+                        .Select(w => (p.Monitor, w.InstanceId)))
+                    .Cast<(Mcd.Core.Monitors.MonitorInfo, string)?>()
+                    .FirstOrDefault();
+
+                Later(4000, () =>
+                {
+                    if (cup is { } at)
+                    {
+                        ShowSettings(at.Monitor, at.Id);
+                    }
+
+                    log.LogInformation("selftest.awake editor={Shown}", cup is not null);
+                });
+
+                Later(9000, () =>
+                {
+                    Mcd.Interop.Machine.KeepAwake.Start(TimeSpan.FromMinutes(85));
+                    log.LogInformation(
+                        "selftest.awake timed said={Said}",
+                        _docks?.Widgets(Mcd.App.Widgets.AwakeWidget.Type)
+                            .OfType<Mcd.App.Widgets.GlyphWidget>().FirstOrDefault()?.Detail);
+                });
+
+                Later(13000, () => log.LogInformation(
+                    "selftest.awake menu={Shown}", _docks?.OpenMenu(Mcd.App.Widgets.AwakeWidget.Type)));
+            }
+
             // A widget chosen on the widgets page, and a switch in its own
             // settings pressed - the whole way through, page included.
             if (Environment.GetEnvironmentVariable("MCD_SELFTEST_FLIP") == "editswitch")

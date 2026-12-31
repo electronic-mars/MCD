@@ -208,6 +208,13 @@ WindowFromPoint
 GetAncestor
 GetClassName
 
+// The programs with a window open, to choose one from.
+EnumWindows
+IsWindowVisible
+GetWindowTextLength
+GetWindow
+GET_WINDOW_CMD
+
 // Which logical processors are performance cores and which are efficient
 // ones, and keeping a program to one kind: the CPU sets a process may use,
 // changed through the limited right that any program of the same person has.
