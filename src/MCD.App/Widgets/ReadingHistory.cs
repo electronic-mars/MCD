@@ -99,13 +99,20 @@ public static class ReadingHistory
     /// The panel for one or more readings: per reading its name, the line of
     /// the last hour, and the lowest, the average and the highest over it.
     /// </summary>
-    public static FrameworkElement Panel(IEnumerable<(string Name, SensorDescriptor Sensor)> readings)
+    /// <param name="below">What stands under the charts, if anything.</param>
+    public static FrameworkElement Panel(
+        IEnumerable<(string Name, SensorDescriptor Sensor)> readings, FrameworkElement? below = null)
     {
         var stack = new StackPanel { Spacing = 14, Width = 280 };
 
         foreach ((string name, SensorDescriptor sensor) in readings)
         {
             stack.Children.Add(Chart(name, sensor, Of(sensor.Key)));
+        }
+
+        if (below is not null)
+        {
+            stack.Children.Add(below);
         }
 
         return stack;
@@ -137,7 +144,9 @@ public static class ReadingHistory
         title.Children.Add(now);
         block.Children.Add(title);
 
-        const double wide = 280, tall = 64;
+        // The scale stands beside the chart rather than in it: a processor at
+        // rest draws its line along the very bottom, through any figure there.
+        const double scale = 54, wide = 280 - scale, tall = 64;
 
         var canvas = new Canvas
         {
@@ -146,14 +155,26 @@ public static class ReadingHistory
             Background = Palette.Get("SubtleFillColorSecondaryBrush"),
         };
 
+        var plot = new Grid();
+        plot.Children.Add(canvas);
+        canvas.HorizontalAlignment = HorizontalAlignment.Left;
+
         if (known.Length > 1)
         {
             double low = known.Min(), high = known.Max();
 
             // A flat line in the middle rather than a line glued to the floor
             // when nothing moved; and a little air above and below otherwise.
-            double floor = sensor.Kind == SensorKind.Load ? 0 : low - Math.Max(1, (high - low) * 0.15);
+            double floor = sensor.Kind == SensorKind.Load ? 0
+                : Math.Max(Math.Min(0, low), low - Math.Max(1, (high - low) * 0.15));
             double ceiling = sensor.Kind == SensorKind.Load ? Math.Max(100, high) : high + Math.Max(1, (high - low) * 0.15);
+
+            // Whole figures, so that the scale says exactly where it stands: a
+            // line half way between "38" and "40" would otherwise be 38 too.
+            if (sensor.Unit != "GHz")
+            {
+                (floor, ceiling) = (Math.Floor(floor), Math.Ceiling(ceiling));
+            }
 
             var line = new Microsoft.UI.Xaml.Shapes.Polyline
             {
@@ -181,11 +202,27 @@ public static class ReadingHistory
             }
 
             canvas.Children.Add(line);
+
+            foreach ((double value, VerticalAlignment at) in new[]
+            {
+                (ceiling, VerticalAlignment.Top),
+                (floor, VerticalAlignment.Bottom),
+            })
+            {
+                plot.Children.Add(new TextBlock
+                {
+                    Text = Say(value),
+                    FontSize = 11,
+                    Opacity = 0.6,
+                    HorizontalAlignment = HorizontalAlignment.Right,
+                    VerticalAlignment = at,
+                });
+            }
         }
 
-        block.Children.Add(canvas);
+        block.Children.Add(plot);
 
-        var axis = new Grid();
+        var axis = new Grid { Width = wide, HorizontalAlignment = HorizontalAlignment.Left };
         axis.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
         axis.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
 

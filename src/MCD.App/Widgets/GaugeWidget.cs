@@ -545,7 +545,7 @@ public sealed class GaugeWidget(WidgetContext context, WidgetConfig entry)
             }
         }
 
-        return lines.Count > 0 ? ReadingHistory.Panel(lines) : null;
+        return lines.Count > 0 ? ReadingHistory.Panel(lines, ProgramList.For(Reading.Id)) : null;
     }
 }
 

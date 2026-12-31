@@ -1805,6 +1805,24 @@
   <data name="HistoryNothing" xml:space="preserve">
     <value>Ainda não há dados.</value>
   </data>
+  <data name="ProgramsProcessor" xml:space="preserve">
+    <value>Os que mais usam o processador</value>
+  </data>
+  <data name="ProgramsMemory" xml:space="preserve">
+    <value>Os que mais usam memória</value>
+  </data>
+  <data name="ProgramsCounting" xml:space="preserve">
+    <value>Calculando…</value>
+  </data>
+  <data name="ProgramsIdle" xml:space="preserve">
+    <value>Nada está usando o processador.</value>
+  </data>
+  <data name="Uptime" xml:space="preserve">
+    <value>Computador ligado há: {0}</value>
+  </data>
+  <data name="UptimeDays" xml:space="preserve">
+    <value>{0} d {1} h</value>
+  </data>
   <data name="PartCatalog" xml:space="preserve">
     <value>Catálogo</value>
   </data>

@@ -1805,6 +1805,24 @@
   <data name="HistoryNothing" xml:space="preserve">
     <value>Henüz veri yok.</value>
   </data>
+  <data name="ProgramsProcessor" xml:space="preserve">
+    <value>İşlemciyi en çok kullananlar</value>
+  </data>
+  <data name="ProgramsMemory" xml:space="preserve">
+    <value>En çok bellek kullananlar</value>
+  </data>
+  <data name="ProgramsCounting" xml:space="preserve">
+    <value>Hesaplanıyor…</value>
+  </data>
+  <data name="ProgramsIdle" xml:space="preserve">
+    <value>İşlemciyi kullanan bir şey yok.</value>
+  </data>
+  <data name="Uptime" xml:space="preserve">
+    <value>Bilgisayarın çalışma süresi: {0}</value>
+  </data>
+  <data name="UptimeDays" xml:space="preserve">
+    <value>{0} gün {1} sa</value>
+  </data>
   <data name="PartCatalog" xml:space="preserve">
     <value>Katalog</value>
   </data>

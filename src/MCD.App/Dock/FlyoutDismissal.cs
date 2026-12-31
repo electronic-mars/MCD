@@ -119,6 +119,9 @@ public static class FlyoutDismissal
         }
     }
 
+    /// <summary>Puts every open panel away, for one that has done what it was opened for.</summary>
+    public static void CloseAll() => Pressed(onBar: false);
+
     private static void Begin(FlyoutBase flyout)
     {
         if (!Open.Contains(flyout))
