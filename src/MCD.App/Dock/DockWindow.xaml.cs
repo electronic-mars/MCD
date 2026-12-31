@@ -602,6 +602,18 @@ public sealed partial class DockWindow : Window
         AskForSettings(_hosts.Count > 0 ? _hosts[0].Entry.InstanceId : null);
     }
 
+    /// <summary>The menu a right click on the first widget of this kind opens. For the self-test.</summary>
+    public bool OpenMenu(string typeId)
+    {
+        if (_hosts.FirstOrDefault(h => h.Entry.TypeId == typeId) is not { } host)
+        {
+            return false;
+        }
+
+        ShowMenu(host, host.TransformToVisual(Root).TransformPoint(new Point(4, 4)));
+        return true;
+    }
+
     /// <summary>
     /// Asks for the settings window, on the turn after the click.
     /// </summary>

@@ -84,6 +84,40 @@ public static unsafe class DisplayConfigApi
     }
 
     /// <summary>
+    /// How many screens are showing something, two that mirror each other
+    /// counted as two. 0 while the desk is being rearranged.
+    /// </summary>
+    public static int CountActive()
+    {
+        uint pathCount = 0;
+        uint modeCount = 0;
+
+        return PInvoke.GetDisplayConfigBufferSizes(
+                QUERY_DISPLAY_CONFIG_FLAGS.QDC_ONLY_ACTIVE_PATHS, &pathCount, &modeCount) == 0
+            ? CountTargets(pathCount, modeCount)
+            : 0;
+    }
+
+    private static int CountTargets(uint pathCount, uint modeCount)
+    {
+        var paths = new DISPLAYCONFIG_PATH_INFO[pathCount];
+        var modes = new DISPLAYCONFIG_MODE_INFO[modeCount];
+
+        fixed (DISPLAYCONFIG_PATH_INFO* pathPtr = paths)
+        fixed (DISPLAYCONFIG_MODE_INFO* modePtr = modes)
+        {
+            // The first call only bounds the count; this one gives it.
+            return PInvoke.QueryDisplayConfig(
+                QUERY_DISPLAY_CONFIG_FLAGS.QDC_ONLY_ACTIVE_PATHS,
+                &pathCount, pathPtr,
+                &modeCount, modePtr,
+                null) == 0
+                ? (int)pathCount
+                : 0;
+        }
+    }
+
+    /// <summary>
     /// The GDI names of the outputs that are a laptop's own panel.
     /// </summary>
     /// <remarks>

@@ -1589,6 +1589,87 @@
   <data name="AwakeSummaryOff" xml:space="preserve">
     <value>컴퓨터가 절전 모드로 전환될 수 있음</value>
   </data>
+  <data name="AwakeMenu15" xml:space="preserve">
+    <value>15분 동안 깨어 있기</value>
+  </data>
+  <data name="AwakeMenu240" xml:space="preserve">
+    <value>4시간 동안 깨어 있기</value>
+  </data>
+  <data name="AwakeMenu480" xml:space="preserve">
+    <value>8시간 동안 깨어 있기</value>
+  </data>
+  <data name="AwakeMenuUntil" xml:space="preserve">
+    <value>지정한 시각까지 깨어 있기</value>
+  </data>
+  <data name="AwakeWhileProgram" xml:space="preserve">
+    <value>{0} 실행 중에는 깨어 있음</value>
+  </data>
+  <data name="AwakeWhileSecond" xml:space="preserve">
+    <value>두 번째 화면이 연결된 동안 깨어 있음</value>
+  </data>
+  <data name="AwakeWhileMains" xml:space="preserve">
+    <value>전원에 연결된 동안 깨어 있음</value>
+  </data>
+  <data name="AwakeScreenTip" xml:space="preserve">
+    <value>화면이 꺼질 수 있음</value>
+  </data>
+  <data name="AwakePausedTip" xml:space="preserve">
+    <value>조건이 다시 시작될 때까지 직접 꺼 둠</value>
+  </data>
+  <data name="AwakeLowTip" xml:space="preserve">
+    <value>배터리가 {0}% 이하임</value>
+  </data>
+  <data name="AwakePressHeader" xml:space="preserve">
+    <value>클릭하면 깨어 있는 시간</value>
+  </data>
+  <data name="AwakePressForever" xml:space="preserve">
+    <value>끌 때까지</value>
+  </data>
+  <data name="AwakeHoursOnly" xml:space="preserve">
+    <value>{0}시간</value>
+  </data>
+  <data name="AwakeScreenHeader" xml:space="preserve">
+    <value>화면이 꺼지도록 허용</value>
+  </data>
+  <data name="AwakeScreenHint" xml:space="preserve">
+    <value>컴퓨터는 깨어 있고 화면은 Windows 설정에 따라 꺼집니다. 이때 채팅 앱에 '자리 비움'으로 표시될 수 있습니다.</value>
+  </data>
+  <data name="AwakeTimeHeader" xml:space="preserve">
+    <value>막대에 남은 시간 표시</value>
+  </data>
+  <data name="AwakeTimeHint" xml:space="preserve">
+    <value>컵 옆에 시간과 분을 표시하며, 끝나는 시각이 없으면 ∞로 표시합니다.</value>
+  </data>
+  <data name="AwakeBatteryHeader" xml:space="preserve">
+    <value>배터리가 부족하면 끄기</value>
+  </data>
+  <data name="AwakeBatteryNever" xml:space="preserve">
+    <value>끄지 않음</value>
+  </data>
+  <data name="AwakeBatteryHint" xml:space="preserve">
+    <value>배터리로 작동할 때만 적용됩니다. 그 후에도 클릭하면 다시 켜집니다.</value>
+  </data>
+  <data name="AwakeConditionsHeader" xml:space="preserve">
+    <value>조건에 따라 자동으로 켜기</value>
+  </data>
+  <data name="AwakeConditionsHint" xml:space="preserve">
+    <value>컵 안의 점은 조건 때문에 컴퓨터가 깨어 있다는 뜻입니다. 어떤 조건인지는 포인터를 올리면 볼 수 있습니다. 조건을 설정하면 프로그램을 시작할 때 컵이 자동으로 켜지지 않습니다.</value>
+  </data>
+  <data name="AwakeProgramHeader" xml:space="preserve">
+    <value>프로그램이 실행되는 동안</value>
+  </data>
+  <data name="AwakeProgramNone" xml:space="preserve">
+    <value>프로그램 없음</value>
+  </data>
+  <data name="AwakeProgramPick" xml:space="preserve">
+    <value>파일 선택…</value>
+  </data>
+  <data name="AwakeSecondHeader" xml:space="preserve">
+    <value>두 번째 화면이 연결된 동안</value>
+  </data>
+  <data name="AwakeMainsHeader" xml:space="preserve">
+    <value>전원에 연결된 동안</value>
+  </data>
   <data name="MicOffTip" xml:space="preserve">
     <value>마이크 음소거됨 · 클릭하여 음소거 해제</value>
   </data>

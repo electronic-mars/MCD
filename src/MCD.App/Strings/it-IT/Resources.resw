@@ -1589,6 +1589,87 @@
   <data name="AwakeSummaryOff" xml:space="preserve">
     <value>Il computer può andare in sospensione</value>
   </data>
+  <data name="AwakeMenu15" xml:space="preserve">
+    <value>Mantieni attivo per 15 minuti</value>
+  </data>
+  <data name="AwakeMenu240" xml:space="preserve">
+    <value>Mantieni attivo per quattro ore</value>
+  </data>
+  <data name="AwakeMenu480" xml:space="preserve">
+    <value>Mantieni attivo per otto ore</value>
+  </data>
+  <data name="AwakeMenuUntil" xml:space="preserve">
+    <value>Mantieni attivo fino a un orario</value>
+  </data>
+  <data name="AwakeWhileProgram" xml:space="preserve">
+    <value>Attivo mentre {0} è in esecuzione</value>
+  </data>
+  <data name="AwakeWhileSecond" xml:space="preserve">
+    <value>Attivo mentre è collegato un secondo schermo</value>
+  </data>
+  <data name="AwakeWhileMains" xml:space="preserve">
+    <value>Attivo mentre è collegata l'alimentazione</value>
+  </data>
+  <data name="AwakeScreenTip" xml:space="preserve">
+    <value>Lo schermo può spegnersi</value>
+  </data>
+  <data name="AwakePausedTip" xml:space="preserve">
+    <value>Disattivato a mano finché la condizione non si ripresenta</value>
+  </data>
+  <data name="AwakeLowTip" xml:space="preserve">
+    <value>La batteria è al {0}% o meno</value>
+  </data>
+  <data name="AwakePressHeader" xml:space="preserve">
+    <value>Un clic mantiene attivo il computer</value>
+  </data>
+  <data name="AwakePressForever" xml:space="preserve">
+    <value>Fino a disattivazione</value>
+  </data>
+  <data name="AwakeHoursOnly" xml:space="preserve">
+    <value>{0} h</value>
+  </data>
+  <data name="AwakeScreenHeader" xml:space="preserve">
+    <value>Consenti allo schermo di spegnersi</value>
+  </data>
+  <data name="AwakeScreenHint" xml:space="preserve">
+    <value>Il computer resta attivo e lo schermo si spegne come impostato in Windows. Le app di chat potrebbero allora mostrarti come assente.</value>
+  </data>
+  <data name="AwakeTimeHeader" xml:space="preserve">
+    <value>Mostra il tempo rimanente sulla barra</value>
+  </data>
+  <data name="AwakeTimeHint" xml:space="preserve">
+    <value>Ore e minuti accanto alla tazza, oppure ∞ se non è impostata una fine.</value>
+  </data>
+  <data name="AwakeBatteryHeader" xml:space="preserve">
+    <value>Disattiva con batteria scarica</value>
+  </data>
+  <data name="AwakeBatteryNever" xml:space="preserve">
+    <value>Non disattivare</value>
+  </data>
+  <data name="AwakeBatteryHint" xml:space="preserve">
+    <value>Solo quando il computer è a batteria. Un clic lo riattiva comunque.</value>
+  </data>
+  <data name="AwakeConditionsHeader" xml:space="preserve">
+    <value>Attiva automaticamente</value>
+  </data>
+  <data name="AwakeConditionsHint" xml:space="preserve">
+    <value>Un punto nella tazza indica che una condizione mantiene attivo il computer; passa il puntatore per vedere quale. Se è impostata una condizione, la tazza non si attiva più all'avvio del programma.</value>
+  </data>
+  <data name="AwakeProgramHeader" xml:space="preserve">
+    <value>Mentre un programma è in esecuzione</value>
+  </data>
+  <data name="AwakeProgramNone" xml:space="preserve">
+    <value>Nessun programma</value>
+  </data>
+  <data name="AwakeProgramPick" xml:space="preserve">
+    <value>Scegli un file…</value>
+  </data>
+  <data name="AwakeSecondHeader" xml:space="preserve">
+    <value>Mentre è collegato un secondo schermo</value>
+  </data>
+  <data name="AwakeMainsHeader" xml:space="preserve">
+    <value>Mentre è collegata l'alimentazione</value>
+  </data>
   <data name="MicOffTip" xml:space="preserve">
     <value>Microfono disattivato · Clicca per attivare</value>
   </data>

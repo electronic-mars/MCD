@@ -1589,6 +1589,87 @@
   <data name="AwakeSummaryOff" xml:space="preserve">
     <value>Сон разрешён</value>
   </data>
+  <data name="AwakeMenu15" xml:space="preserve">
+    <value>Запретить сон на 15 минут</value>
+  </data>
+  <data name="AwakeMenu240" xml:space="preserve">
+    <value>Запретить сон на 4 часа</value>
+  </data>
+  <data name="AwakeMenu480" xml:space="preserve">
+    <value>Запретить сон на 8 часов</value>
+  </data>
+  <data name="AwakeMenuUntil" xml:space="preserve">
+    <value>Запретить сон до заданного времени</value>
+  </data>
+  <data name="AwakeWhileProgram" xml:space="preserve">
+    <value>Сон запрещён, пока работает {0}</value>
+  </data>
+  <data name="AwakeWhileSecond" xml:space="preserve">
+    <value>Сон запрещён, пока подключён второй экран</value>
+  </data>
+  <data name="AwakeWhileMains" xml:space="preserve">
+    <value>Сон запрещён, пока компьютер работает от сети</value>
+  </data>
+  <data name="AwakeScreenTip" xml:space="preserve">
+    <value>Экран может погаснуть</value>
+  </data>
+  <data name="AwakePausedTip" xml:space="preserve">
+    <value>Отключено вручную, пока условие не наступит снова</value>
+  </data>
+  <data name="AwakeLowTip" xml:space="preserve">
+    <value>Заряд батареи {0} % или меньше</value>
+  </data>
+  <data name="AwakePressHeader" xml:space="preserve">
+    <value>Щелчок запрещает сон</value>
+  </data>
+  <data name="AwakePressForever" xml:space="preserve">
+    <value>До отключения</value>
+  </data>
+  <data name="AwakeHoursOnly" xml:space="preserve">
+    <value>{0} ч</value>
+  </data>
+  <data name="AwakeScreenHeader" xml:space="preserve">
+    <value>Разрешить экрану гаснуть</value>
+  </data>
+  <data name="AwakeScreenHint" xml:space="preserve">
+    <value>Компьютер не уснёт, а экран погаснет по настройкам Windows. Мессенджеры при этом могут показать, что вы отошли.</value>
+  </data>
+  <data name="AwakeTimeHeader" xml:space="preserve">
+    <value>Показывать на панели, сколько осталось</value>
+  </data>
+  <data name="AwakeTimeHint" xml:space="preserve">
+    <value>Часы и минуты рядом с чашкой или ∞, если срок не задан.</value>
+  </data>
+  <data name="AwakeBatteryHeader" xml:space="preserve">
+    <value>Отключать при низком заряде</value>
+  </data>
+  <data name="AwakeBatteryNever" xml:space="preserve">
+    <value>Не отключать</value>
+  </data>
+  <data name="AwakeBatteryHint" xml:space="preserve">
+    <value>Только при работе от батареи. Щелчок и после этого снова запретит сон.</value>
+  </data>
+  <data name="AwakeConditionsHeader" xml:space="preserve">
+    <value>Включаться по условию</value>
+  </data>
+  <data name="AwakeConditionsHint" xml:space="preserve">
+    <value>Точка в чашке означает, что сон запрещён по условию; по какому — видно в подсказке при наведении. Если условие задано, при запуске программы чашка сама не включается.</value>
+  </data>
+  <data name="AwakeProgramHeader" xml:space="preserve">
+    <value>Пока работает программа</value>
+  </data>
+  <data name="AwakeProgramNone" xml:space="preserve">
+    <value>Без программы</value>
+  </data>
+  <data name="AwakeProgramPick" xml:space="preserve">
+    <value>Выбрать файл…</value>
+  </data>
+  <data name="AwakeSecondHeader" xml:space="preserve">
+    <value>Пока подключён второй экран</value>
+  </data>
+  <data name="AwakeMainsHeader" xml:space="preserve">
+    <value>Пока компьютер работает от сети</value>
+  </data>
   <data name="MicOffTip" xml:space="preserve">
     <value>Микрофон выключен · щелчок включает</value>
   </data>

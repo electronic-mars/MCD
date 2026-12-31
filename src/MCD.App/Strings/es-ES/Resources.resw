@@ -1589,6 +1589,87 @@
   <data name="AwakeSummaryOff" xml:space="preserve">
     <value>El equipo puede entrar en suspensión</value>
   </data>
+  <data name="AwakeMenu15" xml:space="preserve">
+    <value>Mantener despierto durante 15 minutos</value>
+  </data>
+  <data name="AwakeMenu240" xml:space="preserve">
+    <value>Mantener despierto durante cuatro horas</value>
+  </data>
+  <data name="AwakeMenu480" xml:space="preserve">
+    <value>Mantener despierto durante ocho horas</value>
+  </data>
+  <data name="AwakeMenuUntil" xml:space="preserve">
+    <value>Mantener despierto hasta una hora</value>
+  </data>
+  <data name="AwakeWhileProgram" xml:space="preserve">
+    <value>Despierto mientras {0} esté en ejecución</value>
+  </data>
+  <data name="AwakeWhileSecond" xml:space="preserve">
+    <value>Despierto mientras haya una segunda pantalla conectada</value>
+  </data>
+  <data name="AwakeWhileMains" xml:space="preserve">
+    <value>Despierto mientras esté conectado a la corriente</value>
+  </data>
+  <data name="AwakeScreenTip" xml:space="preserve">
+    <value>La pantalla puede apagarse</value>
+  </data>
+  <data name="AwakePausedTip" xml:space="preserve">
+    <value>Desactivado a mano hasta que la condición vuelva a darse</value>
+  </data>
+  <data name="AwakeLowTip" xml:space="preserve">
+    <value>La batería está al {0} % o menos</value>
+  </data>
+  <data name="AwakePressHeader" xml:space="preserve">
+    <value>Un clic mantiene el equipo despierto</value>
+  </data>
+  <data name="AwakePressForever" xml:space="preserve">
+    <value>Hasta desactivar</value>
+  </data>
+  <data name="AwakeHoursOnly" xml:space="preserve">
+    <value>{0} h</value>
+  </data>
+  <data name="AwakeScreenHeader" xml:space="preserve">
+    <value>Permitir que la pantalla se apague</value>
+  </data>
+  <data name="AwakeScreenHint" xml:space="preserve">
+    <value>El equipo sigue despierto y la pantalla se apaga según la configuración de Windows. Las apps de chat pueden mostrarte entonces como ausente.</value>
+  </data>
+  <data name="AwakeTimeHeader" xml:space="preserve">
+    <value>Mostrar el tiempo restante en la barra</value>
+  </data>
+  <data name="AwakeTimeHint" xml:space="preserve">
+    <value>Horas y minutos junto a la taza, o ∞ si no hay un final fijado.</value>
+  </data>
+  <data name="AwakeBatteryHeader" xml:space="preserve">
+    <value>Desactivar con batería baja</value>
+  </data>
+  <data name="AwakeBatteryNever" xml:space="preserve">
+    <value>No desactivar</value>
+  </data>
+  <data name="AwakeBatteryHint" xml:space="preserve">
+    <value>Solo cuando funciona con batería. Un clic lo vuelve a activar.</value>
+  </data>
+  <data name="AwakeConditionsHeader" xml:space="preserve">
+    <value>Activar por sí solo</value>
+  </data>
+  <data name="AwakeConditionsHint" xml:space="preserve">
+    <value>Un punto en la taza indica que una condición mantiene el equipo despierto; pasa el cursor por encima para ver cuál. Si hay una condición, la taza ya no se activa al iniciar el programa.</value>
+  </data>
+  <data name="AwakeProgramHeader" xml:space="preserve">
+    <value>Mientras un programa esté en ejecución</value>
+  </data>
+  <data name="AwakeProgramNone" xml:space="preserve">
+    <value>Ningún programa</value>
+  </data>
+  <data name="AwakeProgramPick" xml:space="preserve">
+    <value>Elegir un archivo…</value>
+  </data>
+  <data name="AwakeSecondHeader" xml:space="preserve">
+    <value>Mientras haya una segunda pantalla conectada</value>
+  </data>
+  <data name="AwakeMainsHeader" xml:space="preserve">
+    <value>Mientras esté conectado a la corriente</value>
+  </data>
   <data name="MicOffTip" xml:space="preserve">
     <value>Micrófono silenciado · Haz clic para activarlo</value>
   </data>

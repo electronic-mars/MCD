@@ -1589,6 +1589,87 @@
   <data name="AwakeSummaryOff" xml:space="preserve">
     <value>Komputer może przejść w tryb uśpienia</value>
   </data>
+  <data name="AwakeMenu15" xml:space="preserve">
+    <value>Utrzymaj czuwanie przez 15 minut</value>
+  </data>
+  <data name="AwakeMenu240" xml:space="preserve">
+    <value>Utrzymaj czuwanie przez cztery godziny</value>
+  </data>
+  <data name="AwakeMenu480" xml:space="preserve">
+    <value>Utrzymaj czuwanie przez osiem godzin</value>
+  </data>
+  <data name="AwakeMenuUntil" xml:space="preserve">
+    <value>Utrzymaj czuwanie do wybranej godziny</value>
+  </data>
+  <data name="AwakeWhileProgram" xml:space="preserve">
+    <value>Czuwanie, dopóki działa {0}</value>
+  </data>
+  <data name="AwakeWhileSecond" xml:space="preserve">
+    <value>Czuwanie, dopóki podłączony jest drugi ekran</value>
+  </data>
+  <data name="AwakeWhileMains" xml:space="preserve">
+    <value>Czuwanie, dopóki komputer jest zasilany z sieci</value>
+  </data>
+  <data name="AwakeScreenTip" xml:space="preserve">
+    <value>Ekran może się wyłączyć</value>
+  </data>
+  <data name="AwakePausedTip" xml:space="preserve">
+    <value>Wyłączono ręcznie, dopóki warunek nie wystąpi ponownie</value>
+  </data>
+  <data name="AwakeLowTip" xml:space="preserve">
+    <value>Poziom baterii to {0}% lub mniej</value>
+  </data>
+  <data name="AwakePressHeader" xml:space="preserve">
+    <value>Kliknięcie zapobiega uśpieniu</value>
+  </data>
+  <data name="AwakePressForever" xml:space="preserve">
+    <value>Do wyłączenia</value>
+  </data>
+  <data name="AwakeHoursOnly" xml:space="preserve">
+    <value>{0} godz.</value>
+  </data>
+  <data name="AwakeScreenHeader" xml:space="preserve">
+    <value>Pozwól ekranowi się wyłączyć</value>
+  </data>
+  <data name="AwakeScreenHint" xml:space="preserve">
+    <value>Komputer nie zostanie uśpiony, a ekran zgaśnie zgodnie z ustawieniami systemu Windows. Aplikacje do czatowania mogą wtedy pokazać, że Cię nie ma.</value>
+  </data>
+  <data name="AwakeTimeHeader" xml:space="preserve">
+    <value>Pokazuj pozostały czas na pasku</value>
+  </data>
+  <data name="AwakeTimeHint" xml:space="preserve">
+    <value>Godziny i minuty obok filiżanki albo ∞, gdy nie ustawiono końca.</value>
+  </data>
+  <data name="AwakeBatteryHeader" xml:space="preserve">
+    <value>Wyłącz przy niskim poziomie baterii</value>
+  </data>
+  <data name="AwakeBatteryNever" xml:space="preserve">
+    <value>Nie wyłączaj</value>
+  </data>
+  <data name="AwakeBatteryHint" xml:space="preserve">
+    <value>Tylko podczas pracy na baterii. Kliknięcie włączy czuwanie ponownie.</value>
+  </data>
+  <data name="AwakeConditionsHeader" xml:space="preserve">
+    <value>Włączaj automatycznie</value>
+  </data>
+  <data name="AwakeConditionsHint" xml:space="preserve">
+    <value>Kropka w filiżance oznacza, że czuwanie wynika z warunku; najedź kursorem, aby zobaczyć, z którego. Gdy ustawiono warunek, filiżanka nie włącza się już przy starcie programu.</value>
+  </data>
+  <data name="AwakeProgramHeader" xml:space="preserve">
+    <value>Dopóki działa program</value>
+  </data>
+  <data name="AwakeProgramNone" xml:space="preserve">
+    <value>Brak programu</value>
+  </data>
+  <data name="AwakeProgramPick" xml:space="preserve">
+    <value>Wybierz plik…</value>
+  </data>
+  <data name="AwakeSecondHeader" xml:space="preserve">
+    <value>Dopóki podłączony jest drugi ekran</value>
+  </data>
+  <data name="AwakeMainsHeader" xml:space="preserve">
+    <value>Dopóki komputer jest zasilany z sieci</value>
+  </data>
   <data name="MicOffTip" xml:space="preserve">
     <value>Mikrofon wyciszony · Kliknij, aby wyłączyć wyciszenie</value>
   </data>

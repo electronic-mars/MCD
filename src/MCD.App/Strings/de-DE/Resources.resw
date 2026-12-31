@@ -1589,6 +1589,87 @@
   <data name="AwakeSummaryOff" xml:space="preserve">
     <value>Der Computer kann in den Energiesparmodus wechseln</value>
   </data>
+  <data name="AwakeMenu15" xml:space="preserve">
+    <value>15 Minuten wach halten</value>
+  </data>
+  <data name="AwakeMenu240" xml:space="preserve">
+    <value>Vier Stunden wach halten</value>
+  </data>
+  <data name="AwakeMenu480" xml:space="preserve">
+    <value>Acht Stunden wach halten</value>
+  </data>
+  <data name="AwakeMenuUntil" xml:space="preserve">
+    <value>Bis zu einer Uhrzeit wach halten</value>
+  </data>
+  <data name="AwakeWhileProgram" xml:space="preserve">
+    <value>Wach, solange {0} läuft</value>
+  </data>
+  <data name="AwakeWhileSecond" xml:space="preserve">
+    <value>Wach, solange ein zweiter Bildschirm angeschlossen ist</value>
+  </data>
+  <data name="AwakeWhileMains" xml:space="preserve">
+    <value>Wach, solange das Netzteil angeschlossen ist</value>
+  </data>
+  <data name="AwakeScreenTip" xml:space="preserve">
+    <value>Der Bildschirm darf sich ausschalten</value>
+  </data>
+  <data name="AwakePausedTip" xml:space="preserve">
+    <value>Von Hand ausgeschaltet, bis die Bedingung erneut eintritt</value>
+  </data>
+  <data name="AwakeLowTip" xml:space="preserve">
+    <value>Der Akku ist bei {0} % oder darunter</value>
+  </data>
+  <data name="AwakePressHeader" xml:space="preserve">
+    <value>Ein Klick hält den Computer wach</value>
+  </data>
+  <data name="AwakePressForever" xml:space="preserve">
+    <value>Bis zum Ausschalten</value>
+  </data>
+  <data name="AwakeHoursOnly" xml:space="preserve">
+    <value>{0} Std.</value>
+  </data>
+  <data name="AwakeScreenHeader" xml:space="preserve">
+    <value>Bildschirm darf sich ausschalten</value>
+  </data>
+  <data name="AwakeScreenHint" xml:space="preserve">
+    <value>Der Computer bleibt wach, der Bildschirm wird wie in Windows eingestellt dunkel. Chat-Apps zeigen Sie dann möglicherweise als abwesend an.</value>
+  </data>
+  <data name="AwakeTimeHeader" xml:space="preserve">
+    <value>Restzeit auf der Leiste anzeigen</value>
+  </data>
+  <data name="AwakeTimeHint" xml:space="preserve">
+    <value>Stunden und Minuten neben der Tasse oder ∞, wenn kein Ende festgelegt ist.</value>
+  </data>
+  <data name="AwakeBatteryHeader" xml:space="preserve">
+    <value>Bei niedrigem Akkustand ausschalten</value>
+  </data>
+  <data name="AwakeBatteryNever" xml:space="preserve">
+    <value>Nicht ausschalten</value>
+  </data>
+  <data name="AwakeBatteryHint" xml:space="preserve">
+    <value>Nur im Akkubetrieb. Ein Klick schaltet es danach wieder ein.</value>
+  </data>
+  <data name="AwakeConditionsHeader" xml:space="preserve">
+    <value>Von selbst einschalten</value>
+  </data>
+  <data name="AwakeConditionsHint" xml:space="preserve">
+    <value>Ein Punkt in der Tasse bedeutet, dass eine Bedingung den Computer wach hält; welche, zeigt der Tooltip. Ist eine Bedingung festgelegt, schaltet sich die Tasse beim Programmstart nicht mehr ein.</value>
+  </data>
+  <data name="AwakeProgramHeader" xml:space="preserve">
+    <value>Solange ein Programm läuft</value>
+  </data>
+  <data name="AwakeProgramNone" xml:space="preserve">
+    <value>Kein Programm</value>
+  </data>
+  <data name="AwakeProgramPick" xml:space="preserve">
+    <value>Datei auswählen…</value>
+  </data>
+  <data name="AwakeSecondHeader" xml:space="preserve">
+    <value>Solange ein zweiter Bildschirm angeschlossen ist</value>
+  </data>
+  <data name="AwakeMainsHeader" xml:space="preserve">
+    <value>Solange das Netzteil angeschlossen ist</value>
+  </data>
   <data name="MicOffTip" xml:space="preserve">
     <value>Mikrofon stummgeschaltet · Klicken zum Aufheben der Stummschaltung</value>
   </data>
