@@ -172,7 +172,7 @@ public static class ReadingHistory
 
         // The scale stands beside the chart rather than in it: a processor at
         // rest draws its line along the very bottom, through any figure there.
-        const double wide = Wide - 54;
+        const double wide = Wide - 64;
 
         Canvas canvas = Field();
         canvas.Width = wide;

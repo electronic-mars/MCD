@@ -51,6 +51,9 @@ public sealed class AwakeWidget(WidgetContext context, WidgetConfig entry)
     /// </summary>
     private static bool _decided;
 
+    /// <summary>Whether a bar that is on has a cup on it that is not hidden.</summary>
+    private static bool _onBars;
+
     /// <summary>What a plain press starts, in minutes; 0 for "until turned off".</summary>
     private static readonly int[] Spans = [0, 15, 30, 60, 120, 240, 480];
 
@@ -84,8 +87,9 @@ public sealed class AwakeWidget(WidgetContext context, WidgetConfig entry)
         ];
 
         KeepAwake.Follow(AwakeRules.Together(cups));
+        _onBars = cups.Length > 0;
 
-        if (cups.Length == 0 && KeepAwake.On)
+        if (!_onBars && KeepAwake.On)
         {
             KeepAwake.Stop();
         }
@@ -109,8 +113,9 @@ public sealed class AwakeWidget(WidgetContext context, WidgetConfig entry)
         // just to be measured, when one is carried over a bar, and carrying
         // one past a bar and letting go elsewhere switched the machine to
         // staying awake with no cup anywhere to say so.
-        // Nor when it is only the picture of a hidden one on the settings page.
-        if (!_decided && !Entry.Hidden)
+        // Nor when it is only the picture on the settings page of one that is
+        // hidden, or on a bar that is switched off.
+        if (!_decided && _onBars)
         {
             _decided = true;
             KeepAwake.Start(Span, byItself: true);
