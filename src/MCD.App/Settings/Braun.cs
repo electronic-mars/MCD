@@ -397,14 +397,14 @@ public static class Braun
     /// One key of a glass rail: words alone, and a white pill under the
     /// chosen one. A lamp before the word where the thing can be on or off.
     /// </summary>
-    private static Button Pill(string label, bool? lit, bool chosen, Action click)
+    private static Button Pill(string label, bool? lit, bool chosen, Action click, double side = 12)
     {
         var line = new StackPanel
         {
             Orientation = Orientation.Horizontal,
             Spacing = 7,
             HorizontalAlignment = HorizontalAlignment.Center,
-            Margin = new Thickness(12, 6, 12, 7),
+            Margin = new Thickness(side, 6, side, 7),
         };
 
         Brush ink = chosen ? Paint(Dark ? 0xFF15181Eu : 0xFF1B1B1Bu) : Tx2;
@@ -647,7 +647,7 @@ public static class Braun
             if (Glass)
             {
                 int at = i;
-                row.Children.Add(Pill(labels[i], null, on, () => pick(at)));
+                row.Children.Add(Pill(labels[i], null, on, () => pick(at), wide ? 7 : 12));
                 continue;
             }
 
@@ -722,10 +722,13 @@ public static class Braun
     /// </remarks>
     private static Grid Spread(StackPanel row, IReadOnlyList<string> labels)
     {
+        // The keys of a glass rail stand side by side.
+        double gap = Glass ? 0 : 4;
+
         var grid = new Grid
         {
-            ColumnSpacing = 4,
-            RowSpacing = 4,
+            ColumnSpacing = gap,
+            RowSpacing = gap,
             HorizontalAlignment = HorizontalAlignment.Stretch,
         };
 
@@ -745,7 +748,7 @@ public static class Braun
             // At least one to a line, never more than there are, and never so
             // many that the longest of them has to be cut.
             int fits = room > 1
-                ? Math.Clamp((int)((room + 4) / (needed + 4)), 1, keys.Count)
+                ? Math.Clamp((int)((room + gap) / (needed + gap)), 1, keys.Count)
                 : keys.Count;
 
             // Balanced rather than filled: five keys where four fit go three
@@ -823,7 +826,7 @@ public static class Braun
         }
 
         // The caption's own margins either side of the word.
-        return widest + (Glass ? 24 : 8);
+        return widest + (Glass ? 14 : 8);
     }
 
     /// <summary>

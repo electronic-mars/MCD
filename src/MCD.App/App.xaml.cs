@@ -861,15 +861,25 @@ public partial class App : Application
                 Later(18000, Flip);
             }
 
-            // The three styles, one after another, by the page's own key.
+            // The three styles, one after another, and the theme under glass
+            // there and back, by the page's own keys.
             if (Environment.GetEnvironmentVariable("MCD_SELFTEST_FLIP") == "style")
             {
                 foreach ((int after, string style) in new[] { (4000, "glass"), (7000, "classic"), (10000, "standard"), (13000, "glass") })
                 {
                     Later(after, () =>
                     {
-                        _settingsWindow?.RehearseStyle(style);
+                        _settingsWindow?.RehearseLook(style: style);
                         log.LogInformation("selftest.flipped {Style}", style);
+                    });
+                }
+
+                foreach ((int after, string theme) in new[] { (16000, "light"), (19000, "dark") })
+                {
+                    Later(after, () =>
+                    {
+                        _settingsWindow?.RehearseLook(theme: theme);
+                        log.LogInformation("selftest.flipped {Theme}", theme);
                     });
                 }
             }
