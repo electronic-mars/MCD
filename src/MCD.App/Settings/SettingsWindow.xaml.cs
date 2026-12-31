@@ -1247,6 +1247,12 @@ public sealed partial class SettingsWindow : Window
     {
         SettingsModel current = _settings.Current;
 
+        // The window this is being set from follows it too, or the person is
+        // choosing a theme while looking at the old one. Before the write: the
+        // toast it puts up is painted in the theme the window is in.
+        Root.RequestedTheme = Appearance.Of(theme ?? current.App.Theme);
+        Braun.Theme = Root.ActualTheme;
+
         Write(
             current with
             {
@@ -1261,9 +1267,6 @@ public sealed partial class SettingsWindow : Window
             WriteReason.UserAction,
             Loc.Tr("UndoLook", "changing the appearance"));
 
-        // The window this is being set from follows it too, or the person is
-        // choosing a theme while looking at the old one.
-        Root.RequestedTheme = Appearance.Of(_settings.Current.App.Theme);
         RefreshLook();
 
         _log.LogInformation(
